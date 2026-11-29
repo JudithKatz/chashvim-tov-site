@@ -1151,7 +1151,7 @@ function renderLatest(){
   $('latestBtn').innerHTML='<i>'+ICON.play+'</i><span><small>הפרק החדש · '+esc(numLabel(e))+'</small><b>'+esc(e.title)+'</b></span>';
 }
 function renderNews(){
-  $('newsBox').innerHTML=EMBED?'<iframe src="'+NEWS_IFRAME+'" title="הרשמה לניוזלטר" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation-by-user-activation" loading="lazy"></iframe>':
+  $('newsBox').innerHTML=true?'<iframe src="'+NEWS_IFRAME+'" title="הרשמה לניוזלטר" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation-by-user-activation" loading="lazy"></iframe>':
     '<a class="btn solid" href="'+NEWS_PAGE+'" target="_blank" rel="noopener">להרשמה לניוזלטר</a>';
 }
 function renderRail(){
@@ -1220,7 +1220,6 @@ const SPOT_NUM={"1":"3wTjNS7QqqGedPMEok3Y15","2":"68tOyR3Rs3biIaalpSrr7B","3":"4
 const SPOT_TXT=[["חוגג 200","0KlHAxQPjIdNN9GyjAoLxQ"],["פרק חירום","5r9WPh24ODJQQkDux74Veu"],["לחיות את החיים עד הסוף","0gJA8LT2Nl5zaFdEgZsr0m"],["להשתחרר מביקורת עצמית","1wwa9fuqZg7oaH7pAgvldE"],["להפסיק לחפור","5F7ewmf7dxUJP5UFAdtYGj"],["להתעשר בזמן","4jMKbUrjUkmBSh9nNPtEkP"],["פרדוקס האושר","3L7Z6EvevFT6Hu9aDXcHl6"],["18 דברים שלמדתי","4uzmBeKjPKXOLbzE8IsfyE"]];
 function spotFor(e){var id=null;if(e.num&&SPOT_NUM[e.num])id=SPOT_NUM[e.num];else{for(var i=0;i<SPOT_TXT.length;i++)if((e.title||'').indexOf(SPOT_TXT[i][0])>-1){id=SPOT_TXT[i][1];break}}return id?'https://open.spotify.com/episode/'+id:SPOTIFY}
 function openNews(){
-  if(!EMBED){window.open(NEWS_PAGE,'_blank','noopener');return}
   var m=$('newsModal');if(!m.dataset.ok){$('newsBody').innerHTML='<iframe src="'+NEWS_IFRAME+'" title="הרשמה לניוזלטר" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation-by-user-activation"></iframe>';m.dataset.ok=1}
   m.hidden=false;
 }
