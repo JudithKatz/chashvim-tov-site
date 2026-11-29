@@ -133,8 +133,12 @@ h2{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;color
 .latest .now2 i svg{width:14px;height:14px}
 .latest .now2 small{display:block;font-size:13px;color:var(--muted);font-family:var(--font-display);font-weight:700}
 .latest .now2 b{display:block;font-family:var(--font-display);font-size:17px;line-height:1.3}
-.latest .mem{font-size:14px;color:var(--ink)}
-.latest .mem a{color:var(--head);font-weight:700}
+.latest .mem{display:flex;align-items:center;gap:16px;background:var(--head);color:#fff;text-decoration:none;border-radius:18px;padding:12px 14px 12px 20px;box-shadow:0 6px 18px rgba(49,17,62,.18);transition:transform .15s}
+.latest .mem:hover{transform:translateY(-1px)}
+.latest .mem small{display:block;font-family:var(--font-display);font-weight:700;font-size:12px;color:#F2C46B;letter-spacing:.02em}
+.latest .mem b{display:block;font-family:var(--font-display);font-size:18px;line-height:1.25}
+.latest .mem .mj{flex:none;background:#F2C46B;color:#31113E;font-family:var(--font-display);font-weight:800;font-size:15px;border-radius:999px;padding:9px 18px}
+@media(max-width:640px){.latest .mem{width:100%;justify-content:space-between}}
 /* feel chooser */
 .feel{background:linear-gradient(135deg,var(--v2),var(--v3));color:#fff;border-radius:22px;padding:26px 24px}
 .feel h2{color:#fff}
@@ -398,7 +402,6 @@ html.embed #cmMore{display:none}
     <div class="now"><button class="nowcap" id="nowcap"></button><div class="bars" id="bars" aria-hidden="true"></div></div>
   </div>
 </header>
-<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
 <section class="facts" aria-label="על הפודקאסט">
   <div class="wrap">
@@ -409,48 +412,11 @@ html.embed #cmMore{display:none}
   </div>
 </section>
 
-<div class="latest"><div class="wrap"><button class="now2" id="latestBtn"></button><div class="mem">מנויי הערוץ ביוטיוב שומעים כל פרק 48 שעות לפני כולם · <a href="https://www.youtube.com/channel/UCxqPAF-cgfUZl2K6JW59nfA/join" target="_blank" rel="noopener">להצטרפות</a></div></div></div>
+<div class="latest"><div class="wrap"><button class="now2" id="latestBtn"></button><a class="mem" href="https://www.youtube.com/channel/UCxqPAF-cgfUZl2K6JW59nfA/join" target="_blank" rel="noopener"><span class="mt"><small>מועדון המנויים ביוטיוב</small><b>כל פרק 48 שעות לפני כולם</b></span><span class="mj">להצטרפות</span></a></div></div>
 
 <main class="wrap">
   <section class="sec start" id="startSec" hidden></section>
-  <section class="sec">
-    <div class="feel">
-      <p class="eyebrow">שלושה פרקים בשבילך</p><h2>מה הכי מעסיק אותך כרגע?</h2>
-      <div class="chips2" id="feel" role="group" aria-label="מה מעסיק אותך"></div>
-      <div class="recs" id="recs" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><div><p class="eyebrow">מאיפה להתחיל</p><h2>מה הכי מעניין אותך?</h2></div></div>
-    <div class="paths" id="paths"></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><div><p class="eyebrow">ישבו מול המיקרופון</p><h2>אורחים שהיו כאן</h2></div></div>
-    <div class="guests" id="guests"></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><div><p class="eyebrow">מהיום הראשון</p><h2>הפרקים שהכי אהבתם</h2></div></div>
-    <ol class="favs" id="favs"></ol>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><div><p class="eyebrow">מהתגובות שלכם</p><h2>מה כתבתם לנו</h2></div></div>
-    <div class="comments" id="comments"></div>
-    <button class="cm-more" id="cmMore" type="button">עוד תגובות</button>
-  </section>
-
-  <section class="sec">
-    <div class="news">
-      <div><p class="eyebrow">הניוזלטר</p><h2>הכלים מהפודקאסט, ישר למייל</h2>
-        <p>יותר מ־16,000 איש מקבלים ממני כלים פרקטיים מהמקום שבו המחקר והשטח נפגשים, וגם עדכון על כל פרק חדש.</p></div>
-      <div class="box" id="newsBox"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="library">
+    <section class="sec" id="library">
     <div class="sec-head"><div><p class="eyebrow">הספרייה</p><h2>כל הפרקים</h2></div>
       <div class="tabs" role="group" aria-label="תצוגה" id="mode">
         <button data-v="listen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>להאזנה <small id="cAll"></small></button>
@@ -477,8 +443,33 @@ html.embed #cmMore{display:none}
     <button class="cm-more" id="listMore" type="button" hidden></button>
     <div class="pager" id="pager" hidden><button type="button" id="pgPrev">הקודמים &#8594;</button><span id="pgTx"></span><button type="button" id="pgNext">&#8592; הבאים</button></div>
   </section>
-  <section class="sec" aria-label="עוד ממה שכתבתם">
-    <div class="sec-head"><div><p class="eyebrow">מיוטיוב ומספוטיפיי</p><h2>עוד ממה שכתבתם</h2></div></div>
+  <section class="sec">
+    <div class="feel">
+      <p class="eyebrow">שלושה פרקים בשבילך</p><h2>מה הכי מעסיק אותך כרגע?</h2>
+      <div class="chips2" id="feel" role="group" aria-label="מה מעסיק אותך"></div>
+      <div class="recs" id="recs" aria-live="polite"></div>
+    </div>
+  </section>
+
+    <section class="sec">
+    <div class="sec-head"><div><p class="eyebrow">ישבו מול המיקרופון</p><h2>אורחים שהיו כאן</h2></div></div>
+    <div class="guests" id="guests"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><div><p class="eyebrow">מהיום הראשון</p><h2>הפרקים שהכי אהבתם</h2></div></div>
+    <ol class="favs" id="favs"></ol>
+  </section>
+
+      <section class="sec">
+    <div class="news">
+      <div><p class="eyebrow">הניוזלטר</p><h2>הכלים מהפודקאסט, ישר למייל</h2>
+        <p>יותר מ־16,000 איש מקבלים ממני כלים פרקטיים מהמקום שבו המחקר והשטח נפגשים, וגם עדכון על כל פרק חדש.</p></div>
+      <div class="box" id="newsBox"></div>
+    </div>
+  </section>
+  <section class="sec" aria-label="מה כתבתם לנו">
+    <div class="sec-head"><div><p class="eyebrow">מיוטיוב ומספוטיפיי</p><h2>מה כתבתם לנו</h2></div></div>
   </section>
 </main>
 <div class="rail" id="rail"></div>
@@ -907,7 +898,7 @@ const APPEAR_ALL='https://www.judithkatz.me/co-podcast';
 
 const YT_STATIC=new Set(["PRithqhLMDc", "AsbWAfBZZRw", "YJ4Rus4XdXA", "2tRy-dlihLA", "kldlnZ9pTWs", "44slki2J3gY", "01NqY7vgKJI", "0a-v4AYRGLA", "dJZqnpZkv7A", "6VtfaKVx2Cc", "Je3_hDYGbc8", "HbpXvUWjraY", "nlrhuJ4bom0", "tWmYZFQDlDI", "NAlW2RPW_qA", "6GY9p5vHor4", "CJnGjsQidys", "0FkDlvYyylI", "lSu9_ZE7XLY", "NGzFH8m6Fg0", "htQfKvJrMUQ", "P0wzBZ_78dk", "U1f5jM-dQY0", "4LXsUP-f__8", "-_SxEK7O2Ew", "_rIaj_1MhGA", "aL_QJf6cA0Y", "KMcF05g8ZYc", "sh-8Sn18ZqU", "fENWu2vP3Ao", "QmBMqMzsKkM", "eKTNsFpFH_k", "fsyAwcOTYZA", "uMXYctvK904", "mwaba031cf4", "1pDW_Mqlg-M", "8xUcu-kDQKc", "khZL8eOjHlE", "GAwZU4LOKyU", "nnGUDLuLwNc", "CG9nnKDf0gY", "DvTC4zvMAZQ", "kGhMYlNOGcI", "uS5jxlECOso", "8hAi-NCARy0", "O_k2yUyM0d4", "-dJisoYk9xU", "Uu03cLMKjp8", "HNPRGEpBMH4", "GxMEKj8hopE", "j2OzNo8stFo", "AiQiVIfoEnI", "YQGlHRmi1kM", "0doW6YwYe-o", "UUtL8Ohu0hI", "ZXAfWSiAVAc", "QY4lvbu0pQo", "W_wCT5APPJk", "D3sWH75DcUA", "DsqKZ5xEDBE", "pZLm24YvzWk", "pa8QMXYgVao", "CWCTHVGKjNk", "CtYUZO4Wyjo", "lmMYKXdOVSA", "cJAqFirwkwY", "mzVcfEVQAms", "W2dTPy1hsMA", "ACQ7FP6EdYM", "nulh6wndjjU", "3_5Kk8tJTbI", "f1ro0O0NBMc", "zFbTaWMJEkc", "Vgp9yJJbXow", "3-VSJQRGBaY", "QxqRI29xE8I", "TLc-YNd3ya8", "V-aKSdzxcVo", "bXdCdPwoBIo", "4c_PQOsVBhw", "IEhrfrxtf1Q", "Lh1nb6DqWiM", "WWWlGzwSuUQ", "esbQ4Iuc8DA", "g_YrMO1OMrg", "z9iuum48XWw", "ZDPvl5zRGo4", "hj8eVanaTB8", "7bfOvICvxAE", "JOUCPsuC6c4", "dY6m1XLjdSk", "zmarOI7sc1w", "IbHzip-dEMs", "4donun_9VJk", "eNNmGjnDnsg", "yfsYVhkef_4", "vTtII3Xt23g", "PhkXTnvZPPk", "6FlazlwVvBs", "LJ4m_FQmxSU", "3r0voF-wUlo", "TOaiGiy7k58", "z7ASKIxOTTE", "ThTUwI8eR1U", "KcgSx_ZppXM", "pAE-gpptcbk", "W0b9yB0iw_c", "jIroqhIZvqk", "xw2H9p8ruXM", "HmNlY3t46bo", "YyeJzTWEVcc", "2o3RcymYACw", "PM930D14hwo", "RCtbULjG99w", "fLGXszncabA", "Vnd1cfk18YA", "TK4NNEy4Y30", "Q16o1ex4rwY", "m_qQ-uJ70o0", "8meTTVLqJx8", "xrZDmujJaZw", "SdBMVviFciY", "dkThOstTs4o", "2FHv6fGtDiw", "wzAFvLTIZ48", "Rto4k05HkQs", "NBaSdfEtYZo", "-BwnJ4J70X4", "n00mfhvoThc", "seT2P-gby_A", "Saq3yTHAz7Q", "XLXflA86BJU", "XklzyoiRucs", "evIw6XDJYS4", "fdd0031V0sU", "iTm077JaMQM", "mhgsUNvXa1s", "FkBqCj5ULdU", "XRgPV1qoiH8", "wrwTktjUe_U", "t8G8lFOXwS4", "5I_byvgnMhA", "nI6gDZJd1bA","rS9fPNv2A04"]);
 
-const TOPN=[81,1,27,25,43,150,212,21,35,6];
+const TOPN=[81,1,27,25,43];
 const PHOTOS=[["https://static.wixstatic.com/media/102468_ab12bb27142c43b0aeb82a98587a9cd2~mv2.jpg", "יהודית כץ", 0, "מאחורי המיקרופון"], ["https://static.wixstatic.com/media/102468_5ee7c8fb95434104abe6dca1243ab127~mv2.jpg", "", 178, ""], ["https://static.wixstatic.com/media/102468_70195d48037140d5be967b92a7bfe585~mv2.jpg", "הילה קורח", 193, ""], ["https://static.wixstatic.com/media/102468_aca8b08b4049421ead5b0d2d9b49a5a3~mv2.jpg", "", 188, ""], ["https://static.wixstatic.com/media/102468_e498b6113d07457b89f7ef3364b0ea66~mv2.jpg", "מסיבת הפודקאסט", 0, "2024"], ["https://static.wixstatic.com/media/102468_7e3b326f490642d58f0adaff75c720d0~mv2.jpg", "", 177, ""], ["https://static.wixstatic.com/media/102468_cc5822a6897245a19bc81e7ee7909128~mv2.jpg", "", 199, ""], ["https://static.wixstatic.com/media/102468_9be3422d85eb4cd6ac7076add1d0de5c~mv2.jpg", "", 192, ""], ["https://static.wixstatic.com/media/102468_c4d84a91d08747e0965a13abf59f278e~mv2.jpg", "", 197, ""], ["https://static.wixstatic.com/media/102468_ffad1cc9cdb345cd862477a646733ad3~mv2.jpg", "", 194, ""], ["https://static.wixstatic.com/media/102468_099c31c8a6f54261a9cc26da5871d4fe~mv2.jpg", "", 186, ""], ["https://static.wixstatic.com/media/102468_f3cc73afbaaa43e096c650076ee2db17~mv2.jpg", "מסיבת הפודקאסט", 0, "2025"]];
 
 </script>
@@ -1026,7 +1017,7 @@ function renderReel(){
   var r=$('reel');if(r.childNodes.length){showSlide(reelI);return}
   r.innerHTML=PHOTOS.map(function(p,i){var l=slideLabel(p);return '<div class="slide'+(i===0?' on':'')+'"><img src="'+p[0]+'" alt="'+esc(l.name)+'"'+(i>1?' loading="lazy"':'')+'></div>'}).join('');
   $('bars').innerHTML=PHOTOS.map(function(){return '<i></i>'}).join('');
-  $('ticker').innerHTML=(function(){var t=PATHS.map(function(p){return '<span>'+esc(p.name)+'</span>'}).join('');return t+t})();
+  if($('ticker'))$('ticker').innerHTML=(function(){var t=PATHS.map(function(p){return '<span>'+esc(p.name)+'</span>'}).join('');return t+t})();
   clearInterval(reelT);reelI=0;showSlide(0);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)reelT=setInterval(function(){showSlide((reelI+1)%PHOTOS.length)},REEL_MS);
 }
@@ -1056,6 +1047,7 @@ function renderFavs(){
 var AVC=['#7A3E9D','#B85C38','#2F7A6B','#3E5BA9','#9D3E6E','#6B6B2F'];
 var cmAll=false;
 function renderComments(){
+  if(!$('comments'))return;
   var list=cmAll?COMMENTS:COMMENTS.slice(0,8);$('cmMore').hidden=cmAll||COMMENTS.length<=8;
   $('comments').innerHTML=list.map(function(c,i){var e=byNum(c[0]);
     return '<figure class="cm"><div class="who"><span class="av" style="background:'+AVC[i%AVC.length]+'">'+esc(c[1].charAt(0))+'</span><div><b>'+esc(c[1])+'</b><small>תגובה ב'+esc(c[2])+'</small></div></div>'+
@@ -1086,6 +1078,7 @@ function renderStart(r){
   sec.innerHTML=h;sec.hidden=!h;
 }
 function renderPaths(){
+  if(!$('paths'))return;
   $('paths').innerHTML=PATHS.map(function(p){
     var eps=p.eps.map(byNum).filter(Boolean);
     var bars=eps.map(function(e){return '<i class="'+(S.done[e.key]?'on':'')+'"></i>'}).join('');
