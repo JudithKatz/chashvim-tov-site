@@ -389,6 +389,9 @@ html.embed #cmMore{display:none}
 .ep-sub button[aria-pressed="true"]{color:var(--done)}
 .ep-sub svg{width:14px;height:14px}
 .tools .copyt{margin-top:10px;border:0;background:none;padding:0;color:var(--head);font-family:var(--font-display);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline}
+.desc p{margin:0;white-space:pre-line}
+.desc[data-clamp] p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.desc .more-t{margin-top:6px;border:0;background:none;padding:0;color:var(--head);font-family:var(--font-display);font-weight:700;font-size:15px;cursor:pointer;text-decoration:underline}
 </style>
 
 <header class="hero">
@@ -1178,7 +1181,7 @@ function renderAll(){renderFeel();renderLatest();renderNews();renderAppear();ren
 var openKey=null, lastFocus=null;
 function related(e){
   var pool=EPS.filter(function(x){return x.key!==e.key&&x.cats.some(function(c){return e.cats.indexOf(c)>=0})});
-  pool.sort(function(a,b){return (b.views||0)-(a.views||0)});return pool.slice(0,4);
+  pool.sort(function(a,b){return (b.views||0)-(a.views||0)});return pool.slice(0,3);
 }
 function openPage(k,quiet){
   var e=byKey(k);if(!e)return;
@@ -1194,17 +1197,17 @@ function openPage(k,quiet){
       (e.vid?'<a class="btn" href="https://www.youtube.com/watch?v='+e.yt+'" target="_blank" rel="noopener">ביוטיוב</a>':'')+
       '<a class="btn" href="'+spotFor(e)+'" target="_blank" rel="noopener">בספוטיפיי</a></div>'+
       '<div class="ep-sub"><button data-share="'+esc(e.key)+'">שיתוף הפרק</button><span>·</span><button data-done="'+esc(e.key)+'" aria-pressed="'+d+'">'+ICON.check+(d?'שמעתי':'סימון ששמעתי')+'</button></div>'+
-      '<p class="ep-early">רוצים לשמוע את הפרק הבא 48 שעות לפני כולם? <a href="'+JOIN_URL+'" target="_blank" rel="noopener">להצטרפות למועדון ביוטיוב</a></p></div>'+
+      '</div>'+
     '<div class="info"><p class="eyebrow">'+esc(numLabel(e))+' · '+fmtDate(e.date)+' · '+e.mins+' דק׳</p><h1 id="epTitle">'+esc(e.title)+'</h1>'+
       (e.guest?'<p class="gst">עם '+esc(e.guest)+'</p>':'')+
-      '<div class="meta">'+e.cats.map(function(c){return '<span class="tag">'+catName(c)+'</span>'}).join('')+'</div>'+
       (e.num&&TOOLS[e.num]?'<div class="tools"><h3>מה לוקחים מהפרק</h3><ul>'+TOOLS[e.num].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><button class="copyt" data-copytools="'+esc(e.key)+'">שמירת הכלים</button></div>':'')+
-      '<p class="desc">'+esc(e.full||e.sum)+'</p>'+
+      '<div class="desc" data-clamp="1"><p>'+esc(e.full||e.sum)+'</p><button class="more-t" hidden>לקרוא עוד</button></div>'+
       '<div class="toolmail"><p>רוצים כלים פרקטיים מהפודקאסט ועדכון על כל פרק חדש, ישר למייל? יותר מ־16,000 איש כבר שם.</p><button class="btn solid" data-news="1">להצטרפות לניוזלטר</button></div>'+
       
       (rel.length?'<div class="more"><h3>עוד בנושא</h3><ul>'+rel.map(function(x){return '<li><button class="open" data-open="'+esc(x.key)+'">'+ph(x,x.guest||numLabel(x),'',1)+'<b>'+esc(x.title)+'</b></button></li>'}).join('')+'</ul></div>':'')+
     '</div>';
   $('page').hidden=false;document.body.style.overflow='hidden';$('page').scrollTop=0;
+  (function(){var dv=$('epBody').querySelector('.desc'),p=dv&&dv.querySelector('p'),bt=dv&&dv.querySelector('.more-t');if(!p)return;if(p.scrollHeight>p.clientHeight+4){bt.hidden=false;bt.onclick=function(){dv.removeAttribute('data-clamp');bt.hidden=true}}})();
   if(!quiet){try{history.replaceState(null,'',e.num?'#ep'+e.num:location.pathname+location.search)}catch(x){}$('pageBack').focus()}
   syncPlay();
 }
