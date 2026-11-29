@@ -1178,7 +1178,7 @@ function openPage(k,quiet){
   if(!quiet)lastFocus=document.activeElement;
   openKey=k;
   var d=!!S.done[e.key], media;
-  if(e.vid&&EMBED){media='<div class="frame"><iframe src="https://www.youtube.com/embed/'+e.yt+'?rel=0&playsinline=1'+(location.origin&&location.origin.indexOf('http')===0?'&origin='+encodeURIComponent(location.origin):'')+'" title="'+esc(e.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'}
+  if(e.vid&&(EMBED||!/claude/.test(location.hostname))){media='<div class="frame"><iframe src="https://www.youtube.com/embed/'+e.yt+'?rel=0&playsinline=1'+(location.origin&&location.origin.indexOf('http')===0?'&origin='+encodeURIComponent(location.origin):'')+'" title="'+esc(e.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'}
   else if(e.vid){media='<div class="frame">'+img(e.yt,e.title,'hqdefault')+'<div class="fb"><p>בתצוגה המקדימה הזו אי אפשר להטמיע וידאו. באתר עצמו הפרק מתנגן כאן.</p><p><a class="btn peach" href="https://www.youtube.com/watch?v='+e.yt+'" target="_blank" rel="noopener">לצפייה ביוטיוב</a></p></div></div>'}
   else{media='<div class="frame"><img src="'+LOGO_SRC+'" alt="" style="object-fit:contain;padding:12%"><button class="big" data-play="'+esc(e.key)+'" aria-label="השמעת הפרק"><i>'+ICON.play+'</i></button></div>'}
   var rel=related(e);
