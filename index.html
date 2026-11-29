@@ -11,9 +11,9 @@
 <style>
 /* Layout: deep violet hero with a crossfading reel of studio stills; a short band of facts; guests, all-time favorites, paths, listener comments; the library with listen / watch views; each episode opens its own page; audio player docked to the bottom */
 :root{
-  --v1:#4A1672; --v2:#2B0A47; --v3:#170527; --brand:#530668; --peach:#ECB078; --sky:#0088CB;
+  --v1:#4E1A5C; --v2:#31113E; --v3:#1E0A26; --brand:#530668; --peach:#ECB078; --sky:#0088CB;
   --bg:#F6F2F9; --surface:#FFFFFF; --ink:#211330; --muted:#5D5068; --line:#E4DAEC; --soft:#EEE6F4;
-  --head:#3E0F5E; --eyebrow:#974901; --on-dark:#FFFFFF; --on-dark-muted:#D6C8E4; --done:#2E7D5B;
+  --head:#3D1249; --eyebrow:#974901; --on-dark:#FFFFFF; --on-dark-muted:#D6C8E4; --done:#2E7D5B;
   --font-display:"Heebo","Assistant",Arial,sans-serif;
   --font-body:"Alef","Heebo",Arial,sans-serif;
   --r:16px; --r-lg:22px; --r-sm:10px;
@@ -48,7 +48,7 @@ h2{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;color
 .slide:nth-child(even).on img{animation-name:kb2}
 @keyframes kb{from{transform:scale(1.04) translateX(0)}to{transform:scale(1.14) translateX(-1.5%)}}
 @keyframes kb2{from{transform:scale(1.14) translateX(-1.5%)}to{transform:scale(1.04) translateX(1%)}}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(20,5,36,.92) 0%,rgba(20,5,36,.72) 38%,rgba(20,5,36,.15) 72%,rgba(20,5,36,.05) 100%),linear-gradient(to top,rgba(20,5,36,.85) 0%,rgba(20,5,36,0) 45%)}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(30,10,38,.92) 0%,rgba(30,10,38,.72) 38%,rgba(30,10,38,.15) 72%,rgba(30,10,38,.05) 100%),linear-gradient(to top,rgba(30,10,38,.85) 0%,rgba(30,10,38,0) 45%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-block:40px 34px;pointer-events:none}
 .hero .wrap > *{pointer-events:auto}
 .htext{max-width:620px}
@@ -60,11 +60,11 @@ h2{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;color
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-family:var(--font-display);font-weight:700;font-size:15px;text-decoration:none;border:0}
 .btn.peach{background:var(--peach);color:#2A1206}
-.btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(20,5,36,.25);backdrop-filter:blur(4px)}
+.btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(30,10,38,.25);backdrop-filter:blur(4px)}
 .btn.ghost:hover{border-color:var(--peach);color:var(--peach)}
 .btn svg{width:16px;height:16px}
 .now{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;flex-wrap:wrap}
-.nowcap{display:inline-flex;align-items:center;gap:10px;border:0;background:rgba(20,5,36,.55);backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:8px 16px 8px 10px;font-family:var(--font-display);font-size:15px;max-width:100%}
+.nowcap{display:inline-flex;align-items:center;gap:10px;border:0;background:rgba(30,10,38,.55);backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:8px 16px 8px 10px;font-family:var(--font-display);font-size:15px;max-width:100%}
 .nowcap i{width:28px;height:28px;border-radius:50%;background:var(--peach);color:#2A1206;display:grid;place-items:center;flex:none}
 .nowcap i svg{width:12px;height:12px}
 .nowcap b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -133,11 +133,13 @@ h2{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;color
 .latest .now2 i svg{width:14px;height:14px}
 .latest .now2 small{display:block;font-size:13px;color:var(--muted);font-family:var(--font-display);font-weight:700}
 .latest .now2 b{display:block;font-family:var(--font-display);font-size:17px;line-height:1.3}
-.latest .mem{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--v2),var(--v3));color:#fff;text-decoration:none;border-radius:var(--r);padding:10px 10px 10px 18px}
-.latest .mem small{display:block;font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--peach)}
-.latest .mem b{display:block;font-family:var(--font-display);font-weight:700;font-size:17px;line-height:1.3}
-.latest .mem .btn{flex:none;pointer-events:none}
-@media(max-width:640px){.latest .mem{width:100%;justify-content:space-between}}
+.early{display:inline-flex;align-items:center;gap:10px;margin-top:16px;color:var(--on-dark-muted);text-decoration:none;font-size:15px;line-height:1.4}
+.early i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--peach);box-shadow:0 0 0 4px rgba(236,176,120,.25)}
+.early b{color:#fff;font-weight:700}
+.early u{color:var(--peach);text-decoration:none;font-family:var(--font-display);font-weight:700;white-space:nowrap}
+.early:hover u{text-decoration:underline}
+.ep-early{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.ep-early a{color:var(--head);font-weight:700}
 /* feel chooser */
 .feel{background:linear-gradient(135deg,var(--v2),var(--v3));color:#fff;border-radius:var(--r-lg);padding:26px 24px}
 .feel h2{color:#fff}
@@ -295,7 +297,7 @@ html.embed #cmMore{display:none}
 .card{display:grid;gap:8px;align-content:start}
 .card .open .ph{border-radius:var(--r);aspect-ratio:16/9}
 .card .pl{position:absolute;inset:0;display:grid;place-items:center}
-.card .pl i{width:54px;height:54px;border-radius:50%;background:rgba(43,10,71,.85);display:grid;place-items:center;color:#fff}
+.card .pl i{width:54px;height:54px;border-radius:50%;background:rgba(49,17,62,.85);display:grid;place-items:center;color:#fff}
 .card .pl svg{width:20px;height:20px}
 .card .ph.noimg .pl{display:none}
 .card .ct{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.35;margin:0}
@@ -357,7 +359,7 @@ html.embed #cmMore{display:none}
 
 @media (max-width:860px){
   .hero{min-height:82svh}
-  .shade{background:linear-gradient(to top,rgba(20,5,36,.95) 0%,rgba(20,5,36,.7) 50%,rgba(20,5,36,.2) 100%)}
+  .shade{background:linear-gradient(to top,rgba(30,10,38,.95) 0%,rgba(30,10,38,.7) 50%,rgba(30,10,38,.2) 100%)}
   .now{margin-top:26px}.bars{order:-1;max-width:none;flex-basis:100%}
   .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .favs{grid-template-columns:1fr}
@@ -398,6 +400,7 @@ html.embed #cmMore{display:none}
         <a class="btn ghost" href="https://podcasts.apple.com/il/podcast/id1189744258" target="_blank" rel="noopener">Apple Podcasts</a>
         <a class="btn ghost" href="https://youtube.com/playlist?list=PLcN5IwVnBP0BzIoiYBiP8632LEX_BykZ_" target="_blank" rel="noopener">יוטיוב</a>
       </div>
+      <a class="early" href="https://www.youtube.com/channel/UCxqPAF-cgfUZl2K6JW59nfA/join" target="_blank" rel="noopener"><i></i><span><b>מנויי יוטיוב שומעים כל פרק 48 שעות לפני כולם.</b> <u>להצטרפות למועדון ←</u></span></a>
     </div>
     <div class="now"><button class="nowcap" id="nowcap"></button><div class="bars" id="bars" aria-hidden="true"></div></div>
   </div>
@@ -412,11 +415,18 @@ html.embed #cmMore{display:none}
   </div>
 </section>
 
-<div class="latest"><div class="wrap"><button class="now2" id="latestBtn"></button><a class="mem" href="https://www.youtube.com/channel/UCxqPAF-cgfUZl2K6JW59nfA/join" target="_blank" rel="noopener"><span class="mt"><small>מועדון המנויים ביוטיוב</small><b>כל פרק 48 שעות לפני כולם</b></span><span class="btn peach">להצטרפות</span></a></div></div>
+<div class="latest"><div class="wrap"><button class="now2" id="latestBtn"></button></div></div>
 
 <main class="wrap">
   <section class="sec start" id="startSec" hidden></section>
-    <section class="sec" id="library">
+    <section class="sec">
+    <div class="feel">
+      <p class="eyebrow">שלושה פרקים בשבילך</p><h2>מה הכי מעסיק אותך כרגע?</h2>
+      <div class="chips2" id="feel" role="group" aria-label="מה מעסיק אותך"></div>
+      <div class="recs" id="recs" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="sec" id="library">
     <div class="sec-head"><div><p class="eyebrow">הספרייה</p><h2>כל הפרקים</h2></div>
       <div class="tabs" role="group" aria-label="תצוגה" id="mode">
         <button data-v="listen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>להאזנה <small id="cAll"></small></button>
@@ -444,19 +454,6 @@ html.embed #cmMore{display:none}
     <div class="pager" id="pager" hidden><button type="button" id="pgPrev">הקודמים &#8594;</button><span id="pgTx"></span><button type="button" id="pgNext">&#8592; הבאים</button></div>
   </section>
   <section class="sec">
-    <div class="feel">
-      <p class="eyebrow">שלושה פרקים בשבילך</p><h2>מה הכי מעסיק אותך כרגע?</h2>
-      <div class="chips2" id="feel" role="group" aria-label="מה מעסיק אותך"></div>
-      <div class="recs" id="recs" aria-live="polite"></div>
-    </div>
-  </section>
-
-    <section class="sec">
-    <div class="sec-head"><div><p class="eyebrow">ישבו מול המיקרופון</p><h2>אורחים שהיו כאן</h2></div></div>
-    <div class="guests" id="guests"></div>
-  </section>
-
-  <section class="sec">
     <div class="sec-head"><div><p class="eyebrow">מהיום הראשון</p><h2>הפרקים שהכי אהבתם</h2></div></div>
     <ol class="favs" id="favs"></ol>
   </section>
@@ -480,6 +477,10 @@ html.embed #cmMore{display:none}
     <div class="appear" id="appear"></div>
   </section>
 
+  <section class="sec">
+    <div class="sec-head"><div><p class="eyebrow">ישבו מול המיקרופון</p><h2>אורחים שהיו כאן</h2></div></div>
+    <div class="guests" id="guests"></div>
+  </section>
   <section class="sec">
     <div class="sponsor"><div><p class="eyebrow">לאנשי מותג</p><h2>חסות בקולה של יהודית</h2><p>19 מיליון האזנות וצפיות, וקהל נאמן כבר עשר שנים. רוצים לחבר את המותג שלכם לחושבים טוב?</p></div>
       <div class="acts"><a class="btn peach" href="https://wa.me/972505260526?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A6%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%A1%D7%95%D7%AA%20%D7%95%D7%A9%D7%99%D7%AA%D7%95%D7%A4%D7%99%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%D7%91%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98%20%22%D7%97%D7%95%D7%A9%D7%91%D7%99%D7%9D%20%D7%98%D7%95%D7%91%22" target="_blank" rel="noopener">לדבר עם ניצן בוואטסאפ</a><a class="btn ghost" href="/sponsor/">כל הנתונים והדוגמאות</a></div></div>
@@ -1187,7 +1188,7 @@ function openPage(k,quiet){
       (e.vid?'<a class="btn" href="https://www.youtube.com/watch?v='+e.yt+'" target="_blank" rel="noopener">ביוטיוב</a>':'')+
       '<a class="btn" href="'+spotFor(e)+'" target="_blank" rel="noopener">בספוטיפיי</a>'+
       '<button class="btn" data-share="'+esc(e.key)+'">שיתוף</button>'+
-      '<button class="btn" data-done="'+esc(e.key)+'" aria-pressed="'+d+'">'+ICON.check+(d?'שמעתי':'סימון ששמעתי')+'</button></div></div>'+
+      '<button class="btn" data-done="'+esc(e.key)+'" aria-pressed="'+d+'">'+ICON.check+(d?'שמעתי':'סימון ששמעתי')+'</button></div><p class="ep-early">רוצים לשמוע את הפרק הבא 48 שעות לפני כולם? <a href="'+JOIN_URL+'" target="_blank" rel="noopener">להצטרפות למועדון ביוטיוב</a></p></div>'+
     '<div class="info"><p class="eyebrow">'+esc(numLabel(e))+' · '+fmtDate(e.date)+' · '+e.mins+' דק׳</p><h1 id="epTitle">'+esc(e.title)+'</h1>'+
       (e.guest?'<p class="gst">עם '+esc(e.guest)+'</p>':'')+
       '<div class="meta">'+e.cats.map(function(c){return '<span class="tag">'+catName(c)+'</span>'}).join('')+'</div>'+

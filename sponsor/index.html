@@ -10,9 +10,9 @@
 /* VOICE: warm, confident, numbers first, the way Judith talks
    IDEA: a printed media kit from the studio: one big photo, then the numbers set like a poster
    PICTURE: Judith behind the mic, full bleed, aubergine wash
-   COLOUR and TYPE: same tokens as the hub (violet #2B0A47, lavender bg, peach #ECB078); Heebo 900 headings, Alef body
+   COLOUR and TYPE: same tokens as the hub (aubergine #31113E, peach #ECB078); Heebo 900 headings, Alef body
    LAYOUT: hero with the headline number, number band, audience topics as bars, formats, voices, contact */
-:root{--bg:#F6F2F9;--card:#FFFFFF;--ink:#211330;--mut:#5D5068;--line:#E4DAEC;--gold:#974901;--au:#2B0A47;--au2:#170527;--cr:#FFFFFF;--g:#ECB078;--head:#3E0F5E;--r:16px;--r-lg:22px}
+:root{--bg:#F6F2F9;--card:#FFFFFF;--ink:#211330;--mut:#5D5068;--line:#E4DAEC;--gold:#974901;--au:#31113E;--au2:#1E0A26;--cr:#FFFFFF;--g:#ECB078;--head:#3D1249;--r:16px;--r-lg:22px}
 
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Alef',Arial,sans-serif;overflow-x:clip}
@@ -21,7 +21,7 @@ h1,h2,h3,.n{font-family:'Heebo',Arial,sans-serif}
 .in{max-width:1120px;margin:0 auto}
 .hero{position:relative;background:var(--au);color:var(--cr);min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(43,10,71,.96) 0%,rgba(43,10,71,.85) 42%,rgba(43,10,71,.15) 80%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(49,17,62,.96) 0%,rgba(49,17,62,.85) 42%,rgba(49,17,62,.15) 80%)}
 .hero .in{position:relative;z-index:1;width:100%}
 .hero .k{font:700 15px 'Heebo',sans-serif;color:var(--g);margin:0 0 6px}
 .hero h1{font-size:clamp(38px,6vw,72px);line-height:1.02;font-weight:900;margin:0 0 14px;max-width:12ch;text-wrap:balance}
@@ -76,8 +76,14 @@ blockquote cite{display:block;margin-top:10px;font:600 14px 'Heebo',sans-serif;c
 footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mut);text-align:center}
 :focus-visible{outline:3px solid var(--g);outline-offset:3px}
 @media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:last-child{grid-column:1/-1}.two,.quotes,.pl,.aud{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hero{min-height:560px}.hero::after{background:linear-gradient(to top,rgba(43,10,71,.97) 0%,rgba(43,10,71,.85) 55%,rgba(43,10,71,.2) 100%)}.bar{grid-template-columns:7.6em minmax(0,1fr) 2.4em;font-size:14px}}
+@media(max-width:600px){.hero{min-height:560px}.hero::after{background:linear-gradient(to top,rgba(49,17,62,.97) 0%,rgba(49,17,62,.85) 55%,rgba(49,17,62,.2) 100%)}.bar{grid-template-columns:7.6em minmax(0,1fr) 2.4em;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.bar i b{transition:width 1s ease}}
+.formbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,4vw,40px)}
+.formbox .ft{position:sticky;top:24px}
+.formbox iframe{width:100%;height:1180px;border:0;border-radius:var(--r);background:#fff}
+.formbox .alt{color:var(--mut);margin:0;line-height:1.8}
+.formbox .alt a{color:var(--head);font-weight:700}
+@media(max-width:860px){.formbox{grid-template-columns:minmax(0,1fr)}.formbox .ft{position:static}.formbox iframe{height:1300px}}
 </style>
 </head>
 <body>
@@ -108,28 +114,17 @@ footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mut);text-align:cen
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
-  <div style="max-width:760px">
-    <h2>הנושאים בפודקאסט</h2>
-    <p class="lead">כמה פרקים יש בכל נושא. מותג שמתחבר לאחד מהם פוגש קהל שכבר מתעניין בדיוק בזה.</p>
-    <div class="bars" id="bars"></div>
-  </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="in">
   <div class="voice">
     <div>
       <h2>חסות בקולה של יהודית</h2>
       <p>המותג שלכם נכנס לפרק בקולה של יהודית עצמה, כחלק מהשיחה, מול קהל שסומך עליה כבר עשר שנים.</p>
       <ul class="incl">
-        <li>יהודית מציגה את המותג בקולה, עד 60 שניות, ב־15 הדקות הראשונות של הפרק</li>
-        <li>הופעה בכל הפלטפורמות: אפליקציות האודיו, הווידאו בספוטיפיי והפרק המלא ביוטיוב</li>
-        <li>קישור אליכם בתיאור הפרק בכל הפלטפורמות</li>
-        <li>ספונסר יחיד בפרק, בלי מודעות נוספות לצידכם</li>
-        <li>החסות נשארת בפרק לצמיתות וממשיכה להישמע גם בשנים הבאות</li>
-        <li>עבודה ישירה מול יהודית, בלי רשת ובלי תיווך, ודוח ביצועים אחרי 30 יום</li>
+        <li>יהודית מציגה את המותג בקולה, עד 60 שניות, ב־15 הדקות הראשונות</li>
+        <li>באודיו, בווידאו ובפרק המלא ביוטיוב, עם קישור אליכם בתיאור הפרק</li>
+        <li>ספונסר יחיד בפרק, והחסות נשארת בו לצמיתות</li>
       </ul>
     </div>
-    <a class="btn" href="https://wa.me/972505260526" target="_blank" rel="noopener">לתת חסות לפודקאסט</a>
+    <a class="btn" href="#form">לתת חסות לפודקאסט</a>
   </div>
   <div class="past">
     <h3>כבר נתנו חסות לחושבים טוב</h3>
@@ -145,12 +140,17 @@ footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mut);text-align:cen
   <div class="quotes" id="quotes"></div>
 </div></section>
 
-<section class="band contact" id="contact"><div class="in">
-  <h2>רוצים לדבר על חסות?</h2>
-  <p>ניצן מנהלת את שיתופי הפעולה של חושבים טוב. כתבו לה בוואטסאפ, והיא תחזור אליכם עם הצעה שמתאימה לכם.</p>
-  <div class="cta"><a class="btn" href="https://wa.me/972505260526" target="_blank" rel="noopener">וואטסאפ לניצן</a></div>
-  <p class="meta">טלפון: <span dir="ltr">050-526-0526</span> · מייל: <a href="mailto:office@judithkatz.me">office@judithkatz.me</a></p>
+<section class="band" id="form"><div class="in">
+  <div class="formbox">
+    <div class="ft">
+      <h2>בואו נבדוק התאמה</h2>
+      <p class="lead">כמה פרטים קצרים על המותג שלכם. יהודית עוברת על כל פנייה, וניצן חוזרת אליכם.</p>
+      <p class="alt">מעדיפים לדבר ישירות? <a href="https://wa.me/972505260526" target="_blank" rel="noopener">וואטסאפ לניצן</a><br>טלפון: <span dir="ltr">050-526-0526</span> · <a href="mailto:office@judithkatz.me">office@judithkatz.me</a></p>
+    </div>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfQYZxm9sveA-SoBJPmt1KLP6RFUYCaXgB3Ft406yX_Sr_Thw/viewform?embedded=true" title="טופס הצעה לחסות" loading="lazy"></iframe>
+  </div>
 </div></section>
+
 <footer>הנתונים מתוך ספוטיפיי, יוטיוב ו־Simplecast, נכונים לאוקטובר–נובמבר 2026.</footer>
 
 <script>
@@ -159,10 +159,6 @@ const T=[['אושר ומשמעות',65],['רגשות וחוסן',43],['מוח, �
 const G=['ד״ר טל בן שחר','ד״ר מיכה גודמן','ד״ר חיים שפירא','פרופ׳ יורם יובל','אשכול נבו','איתי אנגל','יובל אברמוביץ׳','הילה קורח','מרים פרץ','עדי אשכנזי','גברת רביע','תמיר מנדובסקי','דן אריאלי','פרופ׳ מריו ליביו'];
 const Q=[['אני מאזינה לפודקאסט בפעם הרביעית, ובעזרתכן ובעזרתי יצאתי מאזור הנוחות בתחום הפחד ועשיתי את הבלתי אפשרי.','סיגלית כהן, על פרק 35'],['יום אחרי שאיתמר הוציא את הפרק בעמוד אצלו התחלתי להתנקות. כמעט חצי שנה! חזרתי לחיות!','אמיר סובעי, על פרק 211'],['כיף לשמוע אנשים שאשכרה שווים את זמן ההאזנה.','Always_Wonder, על פרק 211']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-T.splice(6);const max=T[0][1];
-const bars=document.getElementById('bars');
-bars.innerHTML=T.map(t=>'<div class="bar"><span>'+esc(t[0])+'</span><i><b style="width:0" data-w="'+Math.round(t[1]/max*100)+'"></b></i><em>'+t[1]+'</em></div>').join('');
-requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('b').forEach(b=>b.style.width=b.dataset.w+'%')));
 document.getElementById('quotes').innerHTML=Q.map(q=>'<blockquote>„'+esc(q[0])+'“<cite>'+esc(q[1])+'</cite></blockquote>').join('');
 }
 </script>
