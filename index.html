@@ -382,6 +382,13 @@ html.embed #cmMore{display:none}
 .sitenav a:hover{opacity:1;background:rgba(0,0,0,.45)}
 .sitefoot{text-align:center;padding:28px 16px 40px;color:var(--muted);font-size:14px}
 .sitefoot a{color:inherit}
+.bookline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:18px 24px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--ink);text-decoration:none}
+.bookline span{display:flex;flex-direction:column}
+.bookline small{font-size:13px;color:var(--eyebrow);font-weight:700;letter-spacing:.04em}
+.bookline b{font-family:'Heebo',sans-serif;font-weight:900;font-size:24px;color:var(--head)}
+.bookline em{font-style:normal;color:var(--muted);font-size:17px;flex:1 1 220px}
+.bookline u{text-decoration:none;font-weight:700;color:var(--peach)}
+.bookline:hover{border-color:var(--peach)}
 .sponsor .acts{display:flex;flex-wrap:wrap;gap:10px}
 .ep-sub{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:14px}
 .ep-sub button{border:0;background:none;padding:0;color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
@@ -518,11 +525,14 @@ html.dark .desc .more-t,html.dark .tools .copyt,html.dark .ep-early a{color:var(
     <div class="guests" id="guests"></div>
   </section>
   <section class="sec">
+    <a class="bookline" href="https://www.judithkatz.me/thebook" target="_blank" rel="noopener"><span><small>הספר</small><b>חושבים טוב</b></span><em>הכלים מהפודקאסט, מסודרים בספר אחד</em><u>לפרטים על הספר ←</u></a>
+  </section>
+  <section class="sec">
     <div class="sponsor"><div><p class="eyebrow">לאנשי מותג</p><h2>חסות בקולה של יהודית</h2><p>19 מיליון האזנות וצפיות, וקהל נאמן כבר עשר שנים. רוצים לחבר את המותג שלכם לחושבים טוב?</p></div>
       <div class="acts"><a class="btn peach" href="https://wa.me/972505260526?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A6%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%A1%D7%95%D7%AA%20%D7%95%D7%A9%D7%99%D7%AA%D7%95%D7%A4%D7%99%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%D7%91%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98%20%22%D7%97%D7%95%D7%A9%D7%91%D7%99%D7%9D%20%D7%98%D7%95%D7%91%22" target="_blank" rel="noopener">לדבר איתנו בוואטסאפ</a><a class="btn ghost" href="/sponsor/">לפרטים על חסות בפודקאסט</a></div></div>
   </section>
 </main>
-<footer class="sitefoot">חושבים טוב · <a href="https://www.judithkatz.me/">judithkatz.me</a> · <a href="/sponsor/">חסויות ושיתופי פעולה</a></footer>
+<footer class="sitefoot">חושבים טוב · <a href="https://www.judithkatz.me/">judithkatz.me</a> · <a href="https://www.judithkatz.me/thebook" target="_blank" rel="noopener">הספר</a> · <a href="/sponsor/">חסויות ושיתופי פעולה</a></footer>
 
 <div class="page" id="page" hidden role="dialog" aria-modal="true" aria-labelledby="epTitle">
   <div class="top"><div class="wrap"><button class="back" id="pageBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>חזרה לכל הפרקים</button><img src="https://static.wixstatic.com/media/102468_c86cf02baf3046f886f2e812c9ed332e~mv2.jpg/v1/fill/w_200,h_200,al_c,q_85/logo.jpg" alt="" width="36" height="36" style="border-radius:8px"></div></div>
