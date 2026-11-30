@@ -73,7 +73,7 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mut);font-size:14px}
 const ITEMS=[
  ['גבולות ההגיון','עם עידן שלי','מה עושים כשמגשימים מטרות ועדיין מרגישים ריקנות, ואיך יוצרים סביבה שתומכת בהרגלים טובים.','https://open.spotify.com/episode/3Hu8jsmGqAIXagyWSnBIPq','https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f30357ef6381157026c5eff62'],
  ['הפודקאסט של דניאל דושי','פרק 140','הראיון הכי ארוך שעשיתי, כמעט שעתיים וחצי: טיפול פסיכולוגי, נרקיסיזם, זוגיות, הורות ומה עוזר לי ביום-יום.','https://open.spotify.com/episode/6aE9WEL8vmatASSPoSo4Fn','https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1feaa8f76ef0e980f9f199e0f7'],
- ['כשאהיה גדול','','איך הגעתי לעולם הפסיכולוגיה החיובית, האתגרים של התקופה שאחרי 7.10, וטיפים למי שמתלבט במה לעסוק.','https://open.spotify.com/episode/6gKB3iPKdnJoJgo09w0u6u','https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f50a2fcb0d482b2bd091450d8'],
+ ['כשאהיה גדול','','איך הגעתי לעולם הפסיכולוגיה החיובית, האתגרים של התקופה שאחרי 7 באוקטובר, וטיפים למי שמתלבט במה לעסוק.','https://open.spotify.com/episode/6gKB3iPKdnJoJgo09w0u6u','https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f50a2fcb0d482b2bd091450d8'],
  ['הפודקאסט של איתי סגל','','"אושר הוא תופעת לוואי של כל כך הרבה דברים אחרים".','https://open.spotify.com/episode/5fsPqiFuk8TeF2EC2i1ws1','https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f75c3f2c5c20c157fb0c2520d'],
  ['פופקורן','עם ליאור פרנקל','איך לקבל החלטות?','https://open.spotify.com/episode/5I0qxqbwbpGO6wSKmftDhQ','https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fc1709c0d4dcf84467850379b'],
  ['פופקורן','עם ליאור פרנקל','איך לקבל ביקורת ולהישאר בחיים?','https://open.spotify.com/episode/3nmwlfYI6X7wzvNSzMkfsf','https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1feb030110aa8ba0829ab4fa5d'],
@@ -115,7 +115,7 @@ grid.innerHTML=ITEMS.map((a,i)=>{
 const ids=[...new Set([...grid.querySelectorAll('[data-it]')].map(e=>e.dataset.it).filter(Boolean))];
 if(ids.length){fetch('https://itunes.apple.com/lookup?id='+ids.join(',')).then(r=>r.json()).then(j=>{
   const m={};(j.results||[]).forEach(x=>{m[x.collectionId]=x.artworkUrl600||x.artworkUrl100});
-  grid.querySelectorAll('[data-it]').forEach(e=>{const u=m[e.dataset.it];if(u){const im=new Image();im.alt='';im.loading='lazy';im.onload=()=>{e.textContent='';e.appendChild(im)};im.src=u}});
+  grid.querySelectorAll('[data-it]').forEach(e=>{const u=m[e.dataset.it];if(u){const im=new Image();im.alt='';im.onload=()=>{e.textContent='';e.appendChild(im)};im.src=u}});
 }).catch(()=>{})}
 </script>
 </body>
