@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יהודית מתארחת · חושבים טוב</title>
+<meta name="description" content="כל הפודקאסטים שיהודית כץ התארחה בהם: שיחות על פסיכולוגיה חיובית, הרגלים, החלטות, זוגיות ועל הדרך שלה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Heebo:wght@400;600;800;900&display=swap">
+<style>
+:root{--bg:#1A0821;--card:#26102F;--ink:#F7EEF4;--mut:#C8B5CE;--line:rgba(255,255,255,.10);--peach:#ECB078;--head:#FFFFFF;--au:#3A1449;--au2:#22092B;--r:16px;--r-lg:22px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Alef',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Heebo',Arial,sans-serif;color:var(--head)}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.top a{text-decoration:none;font:700 15px 'Heebo',sans-serif;color:var(--mut)}
+.top a:hover{color:var(--peach)}
+.hero{background:linear-gradient(135deg,var(--au),var(--au2));border-bottom:1px solid var(--line)}
+.hero .in{padding-top:8px;padding-bottom:clamp(32px,5vw,60px)}
+.k{font:700 15px 'Heebo',sans-serif;color:var(--peach);margin:0 0 6px}
+h1{font-size:clamp(36px,5.6vw,64px);line-height:1.04;font-weight:900;margin:0 0 12px}
+.hero p{max-width:56ch;margin:0;color:var(--mut);font-size:clamp(17px,1.6vw,20px)}
+.count{margin-top:18px;font:700 15px 'Heebo',sans-serif;color:var(--ink)}
+.count b{color:var(--peach);font-size:22px}
+main{padding:clamp(28px,4vw,48px) 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--peach);transform:translateY(-2px)}
+.art{width:76px;height:76px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#5A2068,#2A0C33);display:grid;place-items:center;font:900 28px 'Heebo',sans-serif;color:var(--peach)}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{margin:0;font-size:19px;line-height:1.25;font-weight:800}
+.card .host{display:block;color:var(--peach);font:600 14px 'Heebo',sans-serif;margin-top:2px}
+.card p{margin:8px 0 0;color:var(--mut);font-size:16px;line-height:1.5}
+.card .go{display:block;margin-top:8px;font:700 14px 'Heebo',sans-serif;color:var(--ink)}
+.more{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--au),var(--au2));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,4vw,36px)}
+.more h2{margin:0 0 6px;font-size:clamp(24px,3vw,32px)}
+.more p{margin:0;color:var(--mut);max-width:52ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--peach);color:#2A1206;font:700 16px 'Heebo',sans-serif;text-decoration:none}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid rgba(255,255,255,.35)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+footer{text-align:center;padding:28px 16px 40px;color:var(--mut);font-size:14px}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:64px minmax(0,1fr)}.art{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <nav class="top"><a href="/">→ חושבים טוב</a><a href="/sponsor/">חסויות</a></nav>
+    <p class="k">מהצד השני של המיקרופון</p>
+    <h1>יהודית מתארחת</h1>
+    <p>בדרך כלל אני שואלת את השאלות. כאן אספתי את השיחות שבהן מישהו אחר שאל אותי: על פסיכולוגיה חיובית, הרגלים, החלטות, זוגיות, ועל הדרך שעשיתי עם הפודקאסט והספר.</p>
+    <p class="count"><b id="n"></b> שיחות בפודקאסטים אחרים</p>
+  </div>
+</header>
+
+<main class="in">
+  <div class="grid" id="grid"></div>
+
+  <section class="more">
+    <div><h2>רוצים לארח את יהודית?</h2><p>לשיחה בפודקאסט, ראיון או פאנל, כתבו לנו ונחזור אליכם.</p></div>
+    <div class="acts"><a class="btn" href="https://wa.me/972505260526" target="_blank" rel="noopener">לדבר איתנו בוואטסאפ</a><a class="btn o" href="mailto:office@judithkatz.me">office@judithkatz.me</a></div>
+  </section>
+</main>
+
+<footer>חושבים טוב · <a href="/">לכל הפרקים</a> · <a href="https://www.judithkatz.me/">judithkatz.me</a></footer>
+
+<script>
+/* [show, host, description, link, image (url or iTunes collection id or '')] */
+const ITEMS=[
+ ['גבולות ההגיון','עם עידן שלי','מה עושים כשמגשימים מטרות ועדיין מרגישים ריקנות, ואיך יוצרים סביבה שתומכת בהרגלים טובים.','https://open.spotify.com/episode/3Hu8jsmGqAIXagyWSnBIPq','https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f30357ef6381157026c5eff62'],
+ ['הפודקאסט של דניאל דושי','פרק 140','הראיון הכי ארוך שעשיתי, כמעט שעתיים וחצי: טיפול פסיכולוגי, נרקיסיזם, זוגיות, הורות ומה עוזר לי ביום-יום.','https://open.spotify.com/episode/6aE9WEL8vmatASSPoSo4Fn','https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1feaa8f76ef0e980f9f199e0f7'],
+ ['כשאהיה גדול','','איך הגעתי לעולם הפסיכולוגיה החיובית, האתגרים של התקופה שאחרי 7.10, וטיפים למי שמתלבט במה לעסוק.','https://open.spotify.com/episode/6gKB3iPKdnJoJgo09w0u6u','https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f50a2fcb0d482b2bd091450d8'],
+ ['הפודקאסט של איתי סגל','','"אושר הוא תופעת לוואי של כל כך הרבה דברים אחרים".','https://open.spotify.com/episode/5fsPqiFuk8TeF2EC2i1ws1','https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f75c3f2c5c20c157fb0c2520d'],
+ ['פופקורן','עם ליאור פרנקל','איך לקבל החלטות?','https://open.spotify.com/episode/5I0qxqbwbpGO6wSKmftDhQ','https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fc1709c0d4dcf84467850379b'],
+ ['פופקורן','עם ליאור פרנקל','איך לקבל ביקורת ולהישאר בחיים?','https://open.spotify.com/episode/3nmwlfYI6X7wzvNSzMkfsf','https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1feb030110aa8ba0829ab4fa5d'],
+ ['בריאה ומאושרת','עם פאולה רוזנברג','איך לעזור למוח שלנו לחשוב על הטוב?','https://open.spotify.com/episode/6ZIfCfNjVdDz2CZWJNsWpT','https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fd702a464c86055df11475275'],
+ ['תחושת בטן','עם מתן חכימי','איך לא לתת להשוואות להשפיע עלינו?','https://creators.spotify.com/pod/profile/matan-hakimi/episodes/65-e1dkp5d','https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/8637842/8637842-1642869695584-f7a5d4bc037a1.jpg'],
+ ['אנשי הקשב','עם ד״ר שירלי הרשקו','איך חיים חיים טובים עם הפרעת קשב: כלים לדחיינות, ביקורת, חמלה עצמית, מוטיבציה והרגלים.','https://www.drshirleyhershko.com/%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98/episode/21ff3a88/88','1564601882'],
+ ['למילים יש כוח','עם יפית בשבקין','שיחה על הכוח של המילים שאנחנו אומרים לעצמנו ולאחרים.','https://anchor.fm/yafit-bashevkin/episodes/ep-e192q7p','1522190546'],
+ ['בובקאסט','עם תמר גורן ואביגיל קובארי','פסיכולוגיה חיובית לכבוד השנה החדשה: סיור מהיר בכלים הפרקטיים לחיים טובים ומשמעותיים.','https://creators.spotify.com/pod/profile/boobcast2/episodes/21--e16r0kh','1529742164'],
+ ['נשים מדברות','עם מעין רוגק ווסטלר','איך הופכים את הקלישאה "לחיות חיים מאושרים" לחוויה אמיתית, ואיך משלבים אמהות, קריירה ושפיות.','https://www.buzzsprout.com/646297/6807283',''],
+ ['Top Speaker','עם חי שגיא','מאחורי הקלעים של הכל: איך התחיל מסע הפסיכולוגיה החיובית, מאיפה הגיע הפודקאסט ואיך ספר נולד.','https://fb.watch/2vjBVk4djY/',''],
+ ['Think&Drink Different','עם ד"ר ג׳רמי פוגל','מהו המנבא החזק ביותר לאושר, למה אנחנו דוחים את הדברים החשובים, ואיך בונים הרגלים יציבים.','https://soundcloud.com/tuval-rosenwasser/ozou8nkp6kfv','1443790891'],
+ ['מר מחר','עם ד"ר עוז גוטרמן וניב פרן','מתי הטכנולוגיה עוזרת לאושר שלנו ומתי היא פוגמת בו, ולמה קשה לנו להישאר בהווה.','https://apple.co/3rwpzLo',''],
+ ['פותחים','עם חגי גולדובסקי ויוסי פורקוש','אופטימיות, המדדים לאושר וכלים מעשיים להבין מה עושה אותנו מאושרים.','https://bit.ly/2KDmdFc',''],
+ ['ביסמוט ויפרח','עם כנרת יפרח והדר ביסמוט','למה אנחנו מדלגים על הצלחות ומתעכבים על כישלונות, ואיך מאמנים את המוח אחרת.','https://www.bismut-yifrah.co.il/post/s1e41','1470482341'],
+ ['Med.Talk','מבית טקדה','מה זה בכלל מיינדפולנס, ואיך מתרגלים אותו ביום-יום.','https://omny.fm/shows/med-talk-takeda/4857c966-abc3-4587-a8a7-ac230097eeae','1487972344'],
+ ['Med.Talk','מבית טקדה','מהו אושר, ואפשר להיות מאושרים גם עם מחלה כרונית?','https://bit.ly/3jtqoiE','1487972344'],
+ ['הביולוגיה של הווינרים','עם איתן עזריה','החיסון לנפש: איך מחזקים חוסן נפשי בפועל.','https://eitanazaria.co.il/podcast034/','1459790231'],
+ ['מאחורי המיקרופון','עם דנית בן דוד','מאחורי הקלעים של "חושבים טוב": איך נולד הפודקאסט, איך אני בוחרת אורחים ומתכוננת לראיונות.','https://open.spotify.com/episode/2H5S1l7rn6OEjTLpeSkyah','1506602216'],
+ ['MINDSET','עם שלומי חסטר','שגשוג: שישה אלמנטים לחיים שראוי לחיות, מרגשות חיוביים ועד משמעות.','https://mindset.org.il/%D7%A9%D7%92%D7%A9%D7%95%D7%92-%D7%90%D7%99%D7%9A-%D7%9C%D7%99%D7%A6%D7%95%D7%A8-%D7%97%D7%99%D7%99%D7%9D-%D7%A9%D7%A8%D7%90%D7%95%D7%99-%D7%9C%D7%97%D7%99%D7%95%D7%AA-%D7%99%D7%94%D7%95%D7%93/','1435535145'],
+ ['יחסינו לאן','עם פאולה וליאון רוזנברג','על האומץ להיות פגיעים בזוגיות, ולמה דווקא פגיעות היא המפתח.','https://www.ranlevi.com/2020/05/19/paula-leon-podcast-vulnerability/',''],
+ ['קול האקדמיה','עם רלי בריל','למי שרוצה ללמוד פסיכולוגיה, ובכלל על לימודים באקדמיה.','https://www.facebook.com/rellyd/videos/10156486660198457',''],
+ ['קטעים בהיסטוריה','עם יובל מלחי','על כישלונות והצלחות, ואיך הם נראים במבט היסטורי.','https://historia.co.il/2019/12/26/ep348-failures-and-successes/','923608490'],
+ ['פודקאס"ט','אגודת הסטודנטים בטכניון','ספיישל סוף סמסטר על פסיכולוגיה חיובית ומיינדפולנס.','https://share.transistor.fm/s/f47cf272',''],
+ ['Supertools','עם תומי בראב','איך מתמודדים עם העומס הקוגניטיבי שהסמארטפון יוצר.','https://omny.fm/shows/supertools/judith-katz',''],
+ ['פודקאסט על עקבים','עם דנית בן דוד','על הקמת עסק מצליח בעזרת פסיכולוגיה חיובית, ומשברים, כישלונות ודחיות בדרך.','https://podcastonheels.co.il/ep28_judith_katz/','1330321656'],
+ ['HR to GO','עם ליאת לזר','פסיכולוגיה חיובית והיישומים שלה בעולם הארגונים.','https://www.liatlazar.co.il/podcast/%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98-10-%D7%A2%D7%9D-%D7%99%D7%94%D7%95%D7%93%D7%99%D7%AA-%D7%9B%D7%A5-%D7%94%D7%9E%D7%AA%D7%9E%D7%97%D7%94-%D7%91%D7%A4%D7%A1%D7%99%D7%9B%D7%95%D7%9C%D7%95/',''],
+ ['גיקונומי','עם ראם שרמן','"יהודית כץ חיובית": שיחה שגולשת מפסיכולוגיה חיובית לעבודה, משפחה ומה שביניהן.','https://geekonomy.net/2018/04/24/geekonomy198/','1019124387'],
+ ['עוגת שמרים וקפה','עם טל מאור זינגרמן','"הדרך אל האושר": כלים מהפסיכולוגיה החיובית.','https://www.9instyle.com/%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98/%D7%A4%D7%A8%D7%A7-19-%D7%94%D7%93%D7%A8%D7%9A-%D7%90%D7%9C-%D7%94%D7%90%D7%95%D7%A9%D7%A8.html',''],
+ ['פופקורן','עם ליאור פרנקל','"היא חושבת בצורה חיובית": הפעם הראשונה אצל ליאור, על הדרך שעשיתי.','https://frnkl.co/blog-podcast/podcast-35-judithkatz','']
+];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const grid=document.getElementById('grid');
+document.getElementById('n').textContent=ITEMS.length;
+grid.innerHTML=ITEMS.map((a,i)=>{
+  const img=/^https?:/.test(a[4])?'<img src="'+esc(a[4])+'" alt="" loading="lazy">':esc(a[0].replace(/["׳']/g,'').trim().charAt(0));
+  return '<a class="card" href="'+esc(a[3])+'" target="_blank" rel="noopener"><span class="art" data-it="'+(/^\d+$/.test(a[4])?a[4]:'')+'">'+img+'</span><span><h3>'+esc(a[0])+'</h3>'+(a[1]?'<span class="host">'+esc(a[1])+'</span>':'')+'<p>'+esc(a[2])+'</p><span class="go">להאזנה ←</span></span></a>';
+}).join('');
+/* show artwork from Apple Podcasts where we only know the show id */
+const ids=[...new Set([...grid.querySelectorAll('[data-it]')].map(e=>e.dataset.it).filter(Boolean))];
+if(ids.length){fetch('https://itunes.apple.com/lookup?id='+ids.join(',')).then(r=>r.json()).then(j=>{
+  const m={};(j.results||[]).forEach(x=>{m[x.collectionId]=x.artworkUrl600||x.artworkUrl100});
+  grid.querySelectorAll('[data-it]').forEach(e=>{const u=m[e.dataset.it];if(u){const im=new Image();im.alt='';im.loading='lazy';im.onload=()=>{e.textContent='';e.appendChild(im)};im.src=u}});
+}).catch(()=>{})}
+</script>
+</body>
+</html>
