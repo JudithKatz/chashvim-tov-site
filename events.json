@@ -1,13 +1,85 @@
 {
-  "updated": "2026-12-01",
-  "source": "https://www.judithkatz.me/ (בואו לאירועים הקרובים) + https://www.judithkatz.me/events",
-  "all": "https://www.judithkatz.me/events",
-  "events": [
-    {"date":"2026-12-01","time":"21:15","kind":"lecture","title":"איך נחליט?","sub":"החלטות מהירות, הגיוניות ומאושרות","place":"זאפה תל אביב","url":"https://tarbuta.com/product/jud-2/"},
-    {"date":"2026-12-05","kind":"lecture","title":"כוח העל שלי","sub":"איך לזהות את החוזקות שלנו ולהשתמש בהן","place":"מלון הגושרים","url":"https://hagoshrim-hotel.co.il/events/women-26/"},
-    {"date":"2026-12-15","kind":"lecture","title":"האומץ להתגמש","sub":"לחיות טוב כשהחיים משנים תוכניות כל רגע","place":"היכל בעיר, הרצליה","url":"https://katzr.net/3ce4f9"},
-    {"date":"2026-12-22","kind":"conversation","title":"אמנות הזוגיות","guest":"נטאלי בן דוד","sub":"שיחה של יהודית עם נטאלי בן דוד, מול קהל","place":"ירושלים","url":"https://htbeithaam.smarticket.co.il/event/792"},
-    {"date":"2026-12-29","kind":"lecture","title":"איך להספיק פחות, ולחיות יותר","sub":"הרצאה על זמן לאנשים שאין להם זמן","place":"ספריית נתניה","url":"https://www.judithkatz.me/events"},
-    {"date":"2026-12-30","kind":"lecture","title":"איך להספיק פחות, ולחיות יותר","sub":"הרצאה על זמן לאנשים שאין להם זמן","place":"קריית אונו","url":"https://tinyurl.com/ye284y8u"}
-  ]
+ "updated": "2026-12-01",
+ "source": "judithkatz.me (עמוד הבית + /events) + סדרת בית העם TALK בירושלים",
+ "all": "https://www.judithkatz.me/events",
+ "series": {
+  "jerusalem": {
+   "name": "חושבים טוב לייב בירושלים",
+   "place": "בית העם, ירושלים",
+   "when": "ימי שלישי, 20:30",
+   "url": "https://htbeithaam.smarticket.co.il/%D7%91%D7%99%D7%AA_%D7%94%D7%A2%D7%9D_TALK_-_%D7%97%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%98%D7%95%D7%91_%D7%A2%D7%9D_%D7%99%D7%94%D7%95%D7%93%D7%99%D7%AA_%D7%9B%D7%A5",
+   "note": "אפשר מנוי לכל המפגשים או כרטיס בודד"
+  }
+ },
+ "events": [
+  {
+   "date": "2026-12-01",
+   "time": "21:15",
+   "kind": "lecture",
+   "title": "איך נחליט?",
+   "sub": "החלטות מהירות, הגיוניות ומאושרות",
+   "place": "זאפה תל אביב",
+   "url": "https://tarbuta.com/product/jud-2/"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "lecture",
+   "title": "כוח העל שלי",
+   "sub": "איך לזהות את החוזקות שלנו ולהשתמש בהן",
+   "place": "מלון הגושרים",
+   "url": "https://hagoshrim-hotel.co.il/events/women-26/"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "lecture",
+   "title": "האומץ להתגמש",
+   "sub": "לחיות טוב כשהחיים משנים תוכניות כל רגע",
+   "place": "היכל בעיר, הרצליה",
+   "url": "https://katzr.net/3ce4f9"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "20:30",
+   "kind": "conversation",
+   "series": "jerusalem",
+   "title": "אמנות הזוגיות",
+   "guest": "נטאלי בן דוד",
+   "place": "בית העם, ירושלים",
+   "url": "https://htbeithaam.smarticket.co.il/event/792"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "lecture",
+   "title": "איך להספיק פחות, ולחיות יותר",
+   "place": "ספריית נתניה",
+   "url": "https://www.judithkatz.me/events"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "lecture",
+   "title": "איך להספיק פחות, ולחיות יותר",
+   "place": "קריית אונו",
+   "url": "https://tinyurl.com/ye284y8u"
+  },
+  {
+   "date": "2027-01-12",
+   "time": "20:30",
+   "kind": "conversation",
+   "series": "jerusalem",
+   "title": "החלטה מול פחד",
+   "guest": "איתי אנגל",
+   "place": "בית העם, ירושלים",
+   "url": "https://htbeithaam.smarticket.co.il/%D7%91%D7%99%D7%AA_%D7%94%D7%A2%D7%9D_TALK_-_%D7%97%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%98%D7%95%D7%91_%D7%A2%D7%9D_%D7%99%D7%94%D7%95%D7%93%D7%99%D7%AA_%D7%9B%D7%A5"
+  },
+  {
+   "date": "2027-02-16",
+   "time": "20:30",
+   "kind": "conversation",
+   "series": "jerusalem",
+   "title": "בחזרה לילדות",
+   "guest": "נעם חורב",
+   "place": "בית העם, ירושלים",
+   "url": "https://htbeithaam.smarticket.co.il/%D7%91%D7%99%D7%AA_%D7%94%D7%A2%D7%9D_TALK_-_%D7%97%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%98%D7%95%D7%91_%D7%A2%D7%9D_%D7%99%D7%94%D7%95%D7%93%D7%99%D7%AA_%D7%9B%D7%A5"
+  }
+ ]
 }
