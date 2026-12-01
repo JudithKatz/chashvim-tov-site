@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>חושבים טוב · הספר של יהודית כץ</title>
-<meta name="description" content="חושבים טוב: להעז לחיות את החיים המתאימים לך. הספר של יהודית כץ, 75,000 עותקים, זוכה פרס פלטינה.">
+<meta name="description" content="חושבים טוב: להעז לחיות את החיים המתאימים לך. הספר של יהודית כץ, 80,000 עותקים נמכרו, זוכה פרס ספר הזהב ופרס ספר פלטינה.">
 <meta property="og:title" content="חושבים טוב · הספר של יהודית כץ">
-<meta property="og:description" content="להעז לחיות את החיים המתאימים לך. 75,000 עותקים, זוכה פרס פלטינה.">
+<meta property="og:description" content="להעז לחיות את החיים המתאימים לך. 80,000 עותקים נמכרו, זוכה פרס ספר הזהב ופרס ספר פלטינה.">
 <meta property="og:image" content="https://static.wixstatic.com/media/102468_732bd56a00eb486e94da2631adee551a~mv2.jpg/v1/fill/w_600,h_900,al_c,q_85/book.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Heebo:wght@400;600;800;900&display=swap">
@@ -80,6 +80,18 @@ blockquote cite small{display:block;color:var(--mut);font-weight:600}
 .org{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--au),var(--au2));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,4vw,40px)}
 .org p{margin:0;color:var(--mut);max-width:54ch}
 footer{text-align:center;padding:28px 16px 40px;color:var(--mut);font-size:14px}
+.endorse blockquote{font-size:clamp(18px,1.8vw,20px)}
+blockquote cite{display:flex;align-items:center;gap:14px}
+blockquote cite img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px rgba(236,176,120,.55)}
+blockquote cite span{display:block}
+.pull-src b{color:var(--ink)}
+.strip{display:grid;gap:14px;padding:clamp(36px,5vw,56px) 0;border-bottom:1px solid var(--line)}
+.strip.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip.s2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.strip figure{margin:0}
+.strip img{display:block;width:100%;height:clamp(220px,32vw,380px);object-fit:cover;border-radius:var(--r)}
+.strip figcaption{margin-top:8px;font-size:15px;color:var(--mut)}
+@media(max-width:520px){.strip.s3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.strip.s3 figure:last-child{grid-column:1/-1}.strip img{height:200px}}
 :focus-visible{outline:3px solid var(--peach);outline-offset:3px}
 @media(max-width:860px){.hero .grid,.about{grid-template-columns:minmax(0,1fr)}.cover{order:-1}.cover img{width:min(240px,60vw)}.for,.quotes,.buy{grid-template-columns:minmax(0,1fr)}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.vids{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 @media(max-width:520px){.parts{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -91,7 +103,7 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mut);font-size:14px}
     <div class="top"><a href="https://www.judithkatz.me/">→ יהודית כץ</a><a class="buy-link" href="#buy">לרכישת הספר</a></div>
     <div class="grid">
       <div>
-        <div class="badges"><span>75,000 עותקים נמכרו</span><span>זוכה פרס ספר ״פלטינה״</span><span>4.7★ מ־81 קוראים</span></div>
+        <div class="badges"><span>80,000 עותקים כבר נמכרו</span><span>זוכה פרס ״ספר הזהב״</span><span>זוכה פרס ״ספר פלטינה״</span></div>
         <h1>חושבים טוב</h1>
         <p class="sub">להעז לחיות את החיים המתאימים לך</p>
         <p class="lead">מדריך מעשי להתבוננות ולשינוי, שנכתב על בסיס מאות מחקרים בפסיכולוגיה, מדעי המוח, חינוך, יזמות וכלכלה, ועל ליווי של מאות תהליכי שינוי. בשביל מי שמרגיש שהחיים שלו קורים ״על אוטומט״, ורוצה לעצב אותם בעצמו.</p>
@@ -103,10 +115,24 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mut);font-size:14px}
 </header>
 
 <main class="in">
+  <section class="endorse">
+    <p class="k">מה אומרים על הספר</p>
+    <div class="quotes">
+      <blockquote>אומרים שגודל הציפייה כגודל האכזבה. אז אומרים. היו לי ציפיות גבוהות מספר הביכורים של יהודית, והספר עלה על הציפיות. בעזרת סיפורים, מחקרים, שאלות ותשובות, יהודית מעבירה אותנו מסע לחיים מאושרים יותר.<cite><img src="media/p-tal.jpg" alt="ד״ר טל בן שחר" width="64" height="64"><span>ד״ר טל בן שחר<small>מומחה עולמי לפסיכולוגיה חיובית, לימד את הקורס הפופולרי בהרווארד</small></span></cite></blockquote>
+      <blockquote>אהבתי מאוד את החיבור בין הסיפורים לבין התאוריה, את ההפשטה והצניעות שבה הפסיכולוגיה החיובית מנוסחת. בספר הזה מצליחה יהודית כץ לתת כבוד גם לקושי וגם לסובייקטיביות, ועדיין לעורר מחשבה ושינוי תודעתי שמרגיש אפשרי ופרקטי.<cite><img src="media/p-einat.jpg" alt="עינת נתן" width="64" height="64"><span>עינת נתן<small>מדריכת הורים ואשת תקשורת</small></span></cite></blockquote>
+    </div>
+  </section>
+
   <section>
     <p class="pull">״מרצים את כולם, רק לא את עצמם. חוסכים כסף אבל לא זמן, יוצרים ׳קשרים׳ אבל לא קשר, <em>צוברים עושר ולא אושר</em>.״</p>
-    <p class="pull-src">מתוך הפתיחה של הספר</p>
+    <p class="pull-src">מתוך הספר <b>חושבים טוב</b> · להעז לחיות את החיים המתאימים לך</p>
   </section>
+
+  <div class="strip s3">
+    <figure><img src="media/judith-pallet.jpg" alt="יהודית יושבת על משטח של ספרי חושבים טוב בדפוס" width="675" height="900" loading="lazy"><figcaption>יום ההדפסה</figcaption></figure>
+    <figure><img src="media/judith-award.jpg" alt="יהודית מחזיקה את תעודת הפרס על הספר" width="675" height="900" loading="lazy"><figcaption>הפרס על הספר</figcaption></figure>
+    <figure><img src="media/judith-signing.jpg" alt="יהודית חותמת על ספרים" width="1100" height="1007" loading="lazy"><figcaption>חותמת לקוראים</figcaption></figure>
+  </div>
 
   <section>
     <p class="k">למי הספר מתאים</p>
@@ -135,12 +161,17 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mut);font-size:14px}
 
   <section>
     <p class="pull">״החיים באמת קצרים כשמבלים אותם <em>על ׳מצב טיסה׳</em>.״</p>
-    <p class="pull-src">מתוך הספר</p>
+    <p class="pull-src">מתוך הספר <b>חושבים טוב</b> · להעז לחיות את החיים המתאימים לך</p>
   </section>
+
+  <div class="strip s2">
+    <figure><img src="media/book-crate.jpg" alt="ספרי חושבים טוב בארגז עץ" width="1100" height="618" loading="lazy"></figure>
+    <figure><img src="media/judith-reading-lake.jpg" alt="קוראים את חושבים טוב מול נוף הרים ואגם" width="825" height="1100" loading="lazy"></figure>
+  </div>
 
   <section>
     <div class="about">
-      <img src="media/judith-book-30.jpg" alt="יהודית כץ עם ערימת ספרי חושבים טוב" width="1200" height="1800" loading="lazy">
+      <img src="media/judith-bookweek.jpg" alt="יהודית כץ צוחקת בדוכן הספרים בשבוע הספר" width="1100" height="825" loading="lazy">
       <div>
         <p class="k">על הכותבת</p>
         <h2>יהודית כץ</h2>
@@ -158,14 +189,6 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mut);font-size:14px}
       <figure><video src="media/v-first-copies.mp4" poster="media/v-first-copies.jpg" muted loop playsinline autoplay preload="none"></video><figcaption>הארגזים הראשונים מגיעים</figcaption></figure>
       <figure><video src="media/v-signing.mp4" poster="media/v-signing.jpg" muted loop playsinline autoplay preload="none"></video><figcaption>חותמת על ספרים</figcaption></figure>
       <figure><video src="media/v-book-week.mp4" poster="media/v-book-week.jpg" muted loop playsinline autoplay preload="none"></video><figcaption>בשבוע הספר</figcaption></figure>
-    </div>
-  </section>
-
-  <section>
-    <p class="k">מה אומרים על הספר</p>
-    <div class="quotes">
-      <blockquote>אומרים שגודל הציפייה כגודל האכזבה. אז אומרים. היו לי ציפיות גבוהות מספר הביכורים של יהודית, והספר עלה על הציפיות. בעזרת סיפורים, מחקרים, שאלות ותשובות, יהודית מעבירה אותנו מסע לחיים מאושרים יותר.<cite>ד״ר טל בן שחר<small>מומחה עולמי לפסיכולוגיה חיובית</small></cite></blockquote>
-      <blockquote>אהבתי מאוד את החיבור בין הסיפורים לבין התאוריה, את ההפשטה והצניעות שבה הפסיכולוגיה החיובית מנוסחת. בספר הזה מצליחה יהודית כץ לתת כבוד גם לקושי וגם לסובייקטיביות, ועדיין לעורר מחשבה ושינוי תודעתי שמרגיש אפשרי ופרקטי.<cite>עינת נתן<small>מדריכת הורים ואשת תקשורת</small></cite></blockquote>
     </div>
   </section>
 
