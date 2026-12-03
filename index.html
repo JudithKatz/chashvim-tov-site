@@ -458,6 +458,12 @@ html.dark .desc .more-t,html.dark .tools .copyt,html.dark .ep-early a{color:var(
 .latestline small{color:var(--peach);font-weight:700;font-size:14px}
 .latestline u{color:var(--on-dark-muted);text-decoration:none;font-size:14px;white-space:nowrap}
 .latestline:hover u{color:var(--peach)}
+.latest.peach,html.dark .latest.peach{background:var(--peach);border:0}
+.latest.peach .now2{color:#2A0F33}
+.latest.peach .now2 small{color:#5A2A12}
+.latest.peach .now2 b{color:#2A0F33}
+html.dark .latest.peach .now2 i,.latest.peach .now2 i{background:#31113E;color:#fff}
+.latest.peach .now2:hover b{text-decoration:underline}
 </style>
 
 <header class="hero">
@@ -474,7 +480,6 @@ html.dark .desc .more-t,html.dark .tools .copyt,html.dark .ep-early a{color:var(
         <a class="btn ghost" href="https://open.spotify.com/show/1HuNw9tq1ypv6GUEDXhTbz" target="_blank" rel="noopener">ספוטיפיי</a>
         <a class="btn ghost" href="https://youtube.com/playlist?list=PLcN5IwVnBP0BzIoiYBiP8632LEX_BykZ_" target="_blank" rel="noopener">יוטיוב</a>
       </div>
-      <button class="latestline" id="latestBtn"></button>
       <a class="early" href="https://www.youtube.com/channel/UCxqPAF-cgfUZl2K6JW59nfA/join" target="_blank" rel="noopener"><i></i><span><b>חברי מועדון הערוץ ביוטיוב שומעים כל פרק 48 שעות לפני כולם.</b> <u>להצטרפות למועדון ←</u></span></a>
     </div>
     <div class="now"><button class="nowcap" id="nowcap"></button><div class="bars" id="bars" aria-hidden="true"></div></div>
@@ -490,6 +495,8 @@ html.dark .desc .more-t,html.dark .tools .copyt,html.dark .ep-early a{color:var(
   </div>
 </section>
 
+
+<div class="latest peach"><div class="wrap"><button class="now2" id="latestBtn"></button></div></div>
 
 <main class="wrap">
   <section class="sec start" id="startSec" hidden></section>
@@ -1231,7 +1238,7 @@ function renderFeel(){
 function renderLatest(){
   var e=EPS[0];if(!e)return;
   $('latestBtn').dataset.open=e.key;
-  $('latestBtn').innerHTML='<small>הפרק החדש · '+esc(numLabel(e))+'</small> '+esc(e.title)+' <u>לפרטי הפרק ←</u>';
+  $('latestBtn').innerHTML='<i>'+ICON.play+'</i><span><small>הפרק החדש · '+esc(numLabel(e))+'</small><b>'+esc(e.title)+'</b></span>';
 }
 function renderNews(){
   $('newsBox').innerHTML=true?'<iframe src="'+NEWS_IFRAME+'" title="הרשמה לניוזלטר" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation-by-user-activation" loading="lazy"></iframe>':
