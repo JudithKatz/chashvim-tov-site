@@ -1355,7 +1355,9 @@ var audio=$('audio'), cur=null, speeds=[1,1.25,1.5,1.75,2], si=0, lastSave=0;
 var LOGO_SRC=document.querySelector('.brand img').getAttribute('src');
 function setPP(){$('pp').innerHTML=audio.paused?ICON.play:ICON.pause;$('pp').setAttribute('aria-label',audio.paused?'ניגון':'השהיה')}
 function note(html){$('pNote').innerHTML=html;$('pNote').hidden=!html}
-var NOAUDIO='בתצוגה המקדימה הזו השמעה חסומה. באתר עצמו הפרק מתנגן כאן. בינתיים אפשר <a href="'+SPOTIFY+'" target="_blank" rel="noopener">לשמוע בספוטיפיי</a>.';
+var NOAUDIO='לא הצלחנו לטעון את הפרק כרגע. אפשר <a href="'+SPOTIFY+'" target="_blank" rel="noopener">לשמוע אותו בספוטיפיי</a>.';
+/* a rejected play() is usually a blocked autoplay or an interrupted load, not a broken file: only a real media error shows the note */
+function playFail(err){if(err&&err.name==='AbortError')return;setPP();if(audio.error&&audio.error.code!==1)note(NOAUDIO)}
 function playKey(k){
   var e=byKey(k);if(!e)return;
   if(cur&&cur.key===k&&e.url){if(audio.paused)audio.play().catch(function(){});else audio.pause();return}
@@ -1367,7 +1369,7 @@ function playKey(k){
   note('');audio.src=e.url;audio.playbackRate=speeds[si];
   var start=S.pos[k]||0;
   audio.addEventListener('loadedmetadata',function(){if(start&&start<audio.duration-10)audio.currentTime=start},{once:true});
-  audio.play().catch(function(){note(NOAUDIO)});
+  audio.play().catch(playFail);
   try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'חושבים טוב · יהודית כץ'});
     navigator.mediaSession.setActionHandler('seekbackward',function(){audio.currentTime-=15});
     navigator.mediaSession.setActionHandler('seekforward',function(){audio.currentTime+=30})}}catch(x){}
@@ -1380,7 +1382,8 @@ $('speed').addEventListener('click',function(){si=(si+1)%speeds.length;audio.pla
 $('seek').addEventListener('input',function(){if(audio.duration)audio.currentTime=this.value/1000*audio.duration});
 audio.addEventListener('play',function(){setPP();renderList();syncPlay()});
 audio.addEventListener('pause',function(){setPP();if(cur){S.pos[cur.key]=audio.currentTime;save()}renderMe();renderList();syncPlay()});
-audio.addEventListener('error',function(){if(cur&&audio.getAttribute('src'))note(NOAUDIO)});
+audio.addEventListener('error',function(){if(cur&&audio.getAttribute('src')&&audio.error&&audio.error.code!==1)note(NOAUDIO)});
+audio.addEventListener('playing',function(){note('')});
 audio.addEventListener('timeupdate',function(){
   if(!cur||!audio.duration)return;
   $('pCur').textContent=fmtT(audio.currentTime);$('pDur').textContent=fmtT(audio.duration);
