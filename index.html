@@ -454,6 +454,10 @@ html.dark .desc .more-t,html.dark .tools .copyt,html.dark .ep-early a{color:var(
 .evcol h3{margin:0 0 10px;font:800 18px/1.3 'Heebo',sans-serif;color:var(--head)}
 .evall{display:inline-block;margin-top:12px;color:var(--eyebrow);font-weight:700;text-decoration:none}
 @media(max-width:520px){.evlist u{display:none}}
+.latestline{display:block;margin:14px 0 0;padding:0;border:0;background:none;color:var(--on-dark);font:600 16px/1.5 var(--font-display,inherit);text-align:start;cursor:pointer;max-width:60ch}
+.latestline small{color:var(--peach);font-weight:700;font-size:14px}
+.latestline u{color:var(--on-dark-muted);text-decoration:none;font-size:14px;white-space:nowrap}
+.latestline:hover u{color:var(--peach)}
 </style>
 
 <header class="hero">
@@ -468,9 +472,9 @@ html.dark .desc .more-t,html.dark .tools .copyt,html.dark .ep-early a{color:var(
       <div class="cta">
         <button class="btn peach" id="playLatest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l11-7z"/></svg>לפרק החדש</button>
         <a class="btn ghost" href="https://open.spotify.com/show/1HuNw9tq1ypv6GUEDXhTbz" target="_blank" rel="noopener">ספוטיפיי</a>
-        <a class="btn ghost" href="https://podcasts.apple.com/il/podcast/id1189744258" target="_blank" rel="noopener">Apple Podcasts</a>
         <a class="btn ghost" href="https://youtube.com/playlist?list=PLcN5IwVnBP0BzIoiYBiP8632LEX_BykZ_" target="_blank" rel="noopener">יוטיוב</a>
       </div>
+      <button class="latestline" id="latestBtn"></button>
       <a class="early" href="https://www.youtube.com/channel/UCxqPAF-cgfUZl2K6JW59nfA/join" target="_blank" rel="noopener"><i></i><span><b>חברי מועדון הערוץ ביוטיוב שומעים כל פרק 48 שעות לפני כולם.</b> <u>להצטרפות למועדון ←</u></span></a>
     </div>
     <div class="now"><button class="nowcap" id="nowcap"></button><div class="bars" id="bars" aria-hidden="true"></div></div>
@@ -486,13 +490,12 @@ html.dark .desc .more-t,html.dark .tools .copyt,html.dark .ep-early a{color:var(
   </div>
 </section>
 
-<div class="latest"><div class="wrap"><button class="now2" id="latestBtn"></button></div></div>
 
 <main class="wrap">
   <section class="sec start" id="startSec" hidden></section>
     <section class="sec">
     <div class="feel">
-      <p class="eyebrow">שלושה פרקים בשבילך</p><h2>מה הכי מעסיק אותך כרגע?</h2>
+      <p class="eyebrow">שלושה פרקים בשבילך</p><h2>מה הכי חסר לך עכשיו?</h2>
       <div class="chips2" id="feel" role="group" aria-label="מה מעסיק אותך"></div>
       <div class="recs" id="recs" aria-live="polite"></div>
     </div>
@@ -850,17 +853,17 @@ const COMMENTS=[
 ];
 
 const FEEL=[
- {id:'stuck',name:'אני מרגיש/ה תקוע/ה',eps:[[137,'איך יוצאים מלופ בלי מוצא ומחזירים תחושת מסוגלות'],[124,'למה אנחנו נמנעים, ואיך קופצים למים'],[150,'שאלות פשוטות שעוזרות לברר מה באמת רוצים']]},
- {id:'anx',name:'דאגות וחרדה',eps:[[35,'מה קורה במוח כשמפחדים, ואיך מטפלים בפחד בלי להילחם בו'],[187,'דאגנות יתר, מסכים ופרפקציוניזם, וכלים מ־CBT למחר בבוקר'],[97,'מה עושים עם המחשבות המפחידות שכולנו מתביישים בהן']]},
- {id:'couple',name:'קשה לי בזוגיות',eps:[[188,'למה ביקורת מרחיקה, ואיך מושיטים יד באמצע ריב'],[118,'איך יוצאים מהריב שחוזר על עצמו שוב ושוב'],[203,'לפרק את הלופ הזוגי, עם שתי מילים שמחזירות חיבור']]},
- {id:'delay',name:'אני דוחה דברים',eps:[[179,'לפרק משימה מפחידה למשימת "כולה"'],[116,'למה מטרות נשארות סיסמאות, ואיך משנים הרגל'],[79,'איך להתקרב היום למי שרוצים להיות מחר']]},
- {id:'work',name:'שחיקה בעבודה',eps:[[102,'מה זו הצלחה בשבילך, ומה היומן מספר עליה'],[133,'לעשות יותר ממה שחשוב, בפחות זמן'],[154,'אגו, קנאה וקרדיט: הכוחות הנסתרים בעבודה']]},
- {id:'money',name:'כסף מלחיץ אותי',eps:[[196,'לחסוך או לחיות? כסף, חופש והשקעות לעצלנים'],[83,'איך היחס שלנו לכסף משפיע עלינו יותר ממה שנדמה'],[37,'מה באמת קונה אושר, ומה רק נראה ככה']]},
- {id:'critic',name:'הביקורת העצמית לא עוזבת',eps:[[65,'מה עושים עם "בקי", הקול הביקורתי שבראש'],[33,'רומינציה: למה החפירה לא מביאה תובנה'],[109,'חשיבה חיובית בלי נצנצים ובלי אשמה']]},
- {id:'hard',name:'עברתי משהו קשה',eps:[[185,'איך הגוף לומד להרגיש שוב בטוח אחרי טראומה'],[161,'צמיחה פוסט טראומטית: סיפור אישי והמחקר'],[160,'מה עושים עם הדאגות בלילות, ואיך אוספים נקודות קטנות של כוח']]},
+ {id:'stuck',name:'רוצה לצאת מתקיעות',eps:[[137,'איך יוצאים מלופ בלי מוצא ומחזירים תחושת מסוגלות'],[124,'למה אנחנו נמנעים, ואיך קופצים למים'],[150,'שאלות פשוטות שעוזרות לברר מה באמת רוצים']]},
+ {id:'anx',name:'רוצה פחות דאגות',eps:[[35,'מה קורה במוח כשמפחדים, ואיך מטפלים בפחד בלי להילחם בו'],[187,'דאגנות יתר, מסכים ופרפקציוניזם, וכלים מ־CBT למחר בבוקר'],[97,'מה עושים עם המחשבות המפחידות שכולנו מתביישים בהן']]},
+ {id:'couple',name:'רוצה זוגיות קרובה יותר',eps:[[188,'למה ביקורת מרחיקה, ואיך מושיטים יד באמצע ריב'],[118,'איך יוצאים מהריב שחוזר על עצמו שוב ושוב'],[203,'לפרק את הלופ הזוגי, עם שתי מילים שמחזירות חיבור']]},
+ {id:'delay',name:'רוצה להפסיק לדחות',eps:[[179,'לפרק משימה מפחידה למשימת "כולה"'],[116,'למה מטרות נשארות סיסמאות, ואיך משנים הרגל'],[79,'איך להתקרב היום למי שרוצים להיות מחר']]},
+ {id:'work',name:'רוצה ליהנות שוב מהעבודה',eps:[[102,'מה זו הצלחה בשבילך, ומה היומן מספר עליה'],[133,'לעשות יותר ממה שחשוב, בפחות זמן'],[154,'אגו, קנאה וקרדיט: הכוחות הנסתרים בעבודה']]},
+ {id:'money',name:'רוצה שקט עם הכסף',eps:[[196,'לחסוך או לחיות? כסף, חופש והשקעות לעצלנים'],[83,'איך היחס שלנו לכסף משפיע עלינו יותר ממה שנדמה'],[37,'מה באמת קונה אושר, ומה רק נראה ככה']]},
+ {id:'critic',name:'רוצה להיות פחות קשה עם עצמי',eps:[[65,'מה עושים עם "בקי", הקול הביקורתי שבראש'],[33,'רומינציה: למה החפירה לא מביאה תובנה'],[109,'חשיבה חיובית בלי נצנצים ובלי אשמה']]},
+ {id:'hard',name:'רוצה להתחזק אחרי משהו קשה',eps:[[185,'איך הגוף לומד להרגיש שוב בטוח אחרי טראומה'],[161,'צמיחה פוסט טראומטית: סיפור אישי והמחקר'],[160,'מה עושים עם הדאגות בלילות, ואיך אוספים נקודות קטנות של כוח']]},
  {id:'change',name:'רוצה לשנות כיוון',eps:[[193,'לעזוב משהו שנחשב הצלחה בלי להרגיש כישלון'],[150,'איך לברר מה אני באמת רוצה'],[166,'למה עכשיו הוא דווקא זמן טוב להגשים חלום']]},
- {id:'kids',name:'הילדים מוציאים ממני את המיץ',eps:[[72,'סמכות הורית חדשה, בלי צעקות ובלי לוותר'],[87,'איך להיות הורים שמחים יותר, גם לעצמנו'],[23,'איך פותרים קונפליקטים עם הילדים ומגלים אמפתיה']]},
- {id:'energy',name:'אין לי כוח',eps:[[212,'כשה"אין לי כוח" הוא ביולוגיה ולא עצלות'],[32,'מה השינה עושה למוח, ואיך ישנים טוב יותר'],[170,'דופמין: למה ההנאה המהירה משאירה אותנו ריקים']]}
+ {id:'kids',name:'רוצה הורות רגועה יותר',eps:[[72,'סמכות הורית חדשה, בלי צעקות ובלי לוותר'],[87,'איך להיות הורים שמחים יותר, גם לעצמנו'],[23,'איך פותרים קונפליקטים עם הילדים ומגלים אמפתיה']]},
+ {id:'energy',name:'רוצה יותר כוח ואנרגיה',eps:[[212,'כשה"אין לי כוח" הוא ביולוגיה ולא עצלות'],[32,'מה השינה עושה למוח, ואיך ישנים טוב יותר'],[170,'דופמין: למה ההנאה המהירה משאירה אותנו ריקים']]}
 ];
 const TOOLS={
  1:['אופטימיות היא לא משקפיים ורודים: היא נקודת מבט, רגש ועדשה על העתיד','אפשר לתרגל אותה, ממש כמו מיומנות','לשאול: איך אני מסבירה לעצמי את מה שקרה?'],
@@ -1228,7 +1231,7 @@ function renderFeel(){
 function renderLatest(){
   var e=EPS[0];if(!e)return;
   $('latestBtn').dataset.open=e.key;
-  $('latestBtn').innerHTML='<i>'+ICON.play+'</i><span><small>הפרק החדש · '+esc(numLabel(e))+'</small><b>'+esc(e.title)+'</b></span>';
+  $('latestBtn').innerHTML='<small>הפרק החדש · '+esc(numLabel(e))+'</small> '+esc(e.title)+' <u>לפרטי הפרק ←</u>';
 }
 function renderNews(){
   $('newsBox').innerHTML=true?'<iframe src="'+NEWS_IFRAME+'" title="הרשמה לניוזלטר" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation-by-user-activation" loading="lazy"></iframe>':
