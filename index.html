@@ -464,6 +464,8 @@ html.dark .desc .more-t,html.dark .tools .copyt,html.dark .ep-early a{color:var(
 .latest.peach .now2 b{color:#2A0F33}
 html.dark .latest.peach .now2 i,.latest.peach .now2 i{background:#31113E;color:#fff}
 .latest.peach .now2:hover b{text-decoration:underline}
+.search input,html.dark .search input{background:#fff;color:#211330;border-color:#fff}
+.search input::placeholder{color:#7A6A86}
 </style>
 
 <header class="hero">
@@ -1125,7 +1127,7 @@ $('nowcap').addEventListener('click',openSlide);
 /* ---------- sections ---------- */
 function renderGuests(){
   $('guests').innerHTML=GUESTS.map(function(g){var e=byNum(g[2]);if(!e)return '';
-    return '<button class="guest" data-open="'+esc(e.key)+'">'+ph(e,g[0])+'<div class="tx"><b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span></div></button>'}).join('');
+    return '<button class="guest" data-open="'+esc(e.key)+'">'+ph(e,g[0])+'<div class="tx"><b>'+esc(g[0])+'</b></div></button>'}).join('');
 }
 function renderFavs(){
   $('favs').innerHTML=TOPN.map(function(n,i){var e=byNum(n);if(!e)return '';
@@ -1198,8 +1200,7 @@ function row(e){
     '<div class="meta"><span>'+fmtDate(e.date)+'</span><span>'+e.mins+' דק׳</span>'+
     (e.vid?'<span class="vid">'+ICON.tv+'וידאו</span>':'')+
     (!d&&pos>20?'<span class="inprog">עצרת ב־'+fmtT(pos)+'</span>':'')+
-    e.cats.map(function(c){return '<span class="tag">'+catName(c)+'</span>'}).join('')+'</div>'+
-    (e.sum?'<p class="sum">'+esc(e.sum)+'</p>':'')+'</div>'+
+    '</div></div>'+
     '<div class="acts"><button class="play" data-play="'+esc(e.key)+'" aria-label="השמעת הפרק">'+(cur&&cur.key===e.key&&!audio.paused?ICON.pause:ICON.play)+'</button>'+
     '<button class="chk" data-done="'+esc(e.key)+'" aria-pressed="'+d+'" aria-label="'+(d?'שמעתי, לחיצה מבטלת':'סימון כפרק ששמעתי')+'">'+ICON.check+'</button></div></li>';
 }
@@ -1209,7 +1210,7 @@ function card(e){
     '<p class="ct">'+esc(e.title)+'</p><div class="cmeta"><span>'+(e.guest?esc(e.guest)+' · ':'')+e.date.slice(0,4)+'</span>'+
     '<button class="chk" data-done="'+esc(e.key)+'" aria-pressed="'+d+'" aria-label="'+(d?'ראיתי, לחיצה מבטלת':'סימון כפרק שראיתי')+'">'+ICON.check+'</button></div></li>';
 }
-var LIM=12;PG=0;
+var LIM=8;PG=0;
 function renderList(){
   var list=filtered(), watch=F.mode==='watch';
   $('list').hidden=watch;$('grid').hidden=!watch;
@@ -1220,7 +1221,7 @@ function renderList(){
   else $('list').innerHTML=list.length?shown.map(row).join(''):empty;
   var left=list.length-shown.length;$('listMore').hidden=EMBED||left<=0;
   $('pager').hidden=!EMBED||pages<2;$('pgTx').textContent=(PG*12+1)+'–'+Math.min(list.length,PG*12+12)+' מתוך '+list.length;$('pgPrev').disabled=PG<=0;$('pgNext').disabled=PG>=pages-1;
-  $('listMore').textContent='לעוד '+Math.min(left,24)+' פרקים (נשארו '+left+')';
+  $('listMore').textContent='לעוד '+Math.min(left,16)+' פרקים (נשארו '+left+')';
   var label=F.path?(PATHS.filter(function(p){return p.id===F.path})[0].name+' · '):'';
   $('count').textContent=label+(list.length===1?'פרק אחד':list.length+' פרקים')+(watch?' בווידאו':'');
   $('clear').hidden=!(F.q||F.cat||F.path||F.status!=='all');
@@ -1323,7 +1324,7 @@ document.addEventListener('click',function(ev){
   var b=ev.target.closest('button');if(!b||b.id==='reel'||b.id==='nowcap')return;
   if(b.dataset.feel){feelSel=(feelSel===b.dataset.feel&&!EMBED)?null:b.dataset.feel;renderFeel();return}
   if(b.id==='cmMore'){cmAll=true;renderComments();return}
-  if(b.id==='listMore'){LIM+=24;renderList();return}
+  if(b.id==='listMore'){LIM+=16;renderList();return}
   if(b.id==='pgPrev'||b.id==='pgNext'){PG+=b.id==='pgNext'?1:-1;renderList();try{$('count').scrollIntoView({block:'start'})}catch(x){}return}
   if(b.dataset.play!==undefined){playKey(b.dataset.play);return}
   if(b.dataset.share!==undefined){shareEp(b,byKey(b.dataset.share));return}
@@ -1332,18 +1333,18 @@ document.addEventListener('click',function(ev){
   if(b.id==='newsX'){$('newsModal').hidden=true;return}
   if(b.dataset.open!==undefined){openPage(b.dataset.open);return}
   if(b.dataset.done!==undefined){var k=b.dataset.done;if(S.done[k])delete S.done[k];else S.done[k]=1;save();renderMe();renderPaths();renderList();if(openKey)openPage(openKey,true);return}
-  if(b.dataset.cat!==undefined){LIM=12;PG=0;F.cat=(b.dataset.cat&&b.dataset.cat!==F.cat)?b.dataset.cat:null;F.path=null;renderCats();renderPaths();renderList();return}
-  if(b.dataset.path){LIM=12;PG=0;F.path=F.path===b.dataset.path?null:b.dataset.path;renderPaths();renderList();$('library').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.cat!==undefined){LIM=8;PG=0;F.cat=(b.dataset.cat&&b.dataset.cat!==F.cat)?b.dataset.cat:null;F.path=null;renderCats();renderPaths();renderList();return}
+  if(b.dataset.path){LIM=8;PG=0;F.path=F.path===b.dataset.path?null:b.dataset.path;renderPaths();renderList();$('library').scrollIntoView({behavior:'smooth',block:'start'});return}
   var grp=b.parentNode&&b.parentNode.id;
   if(grp==='status'||grp==='sort'||grp==='mode'){
     F[grp]=b.dataset.v;[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b)});
     if(grp==='mode')renderCats();renderList();return}
 });
-$('q').addEventListener('input',function(){F.q=this.value;LIM=12;PG=0;renderList()});
+$('q').addEventListener('input',function(){F.q=this.value;LIM=8;PG=0;renderList()});
 $('clear').addEventListener('click',function(){F.q='';F.cat=null;F.status='all';F.path=null;$('q').value='';
   [].forEach.call($('status').children,function(x){x.setAttribute('aria-pressed',x.dataset.v==='all')});renderCats();renderPaths();renderList()});
 $('playLatest').addEventListener('click',function(){if(EPS[0])playKey(EPS[0].key)});
-$('sortBtn').addEventListener('click',function(){F.sort=F.sort==='new'?'old':'new';$('sortTx').textContent=F.sort==='new'?'מהחדש לישן':'מהישן לחדש';LIM=12;PG=0;renderList()});
+$('sortBtn').addEventListener('click',function(){F.sort=F.sort==='new'?'old':'new';$('sortTx').textContent=F.sort==='new'?'מהחדש לישן':'מהישן לחדש';LIM=8;PG=0;renderList()});
 function syncPlay(){
   var on=cur&&!audio.paused, lt=EPS[0], b=$('playLatest');
   if(lt&&cur&&cur.key===lt.key&&cur.url){
