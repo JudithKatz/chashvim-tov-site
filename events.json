@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-06",
  "source": "judithkatz.me (עמוד הבית + /events) + סדרת בית העם TALK בירושלים",
  "all": "https://www.judithkatz.me/events",
  "series": {
@@ -12,23 +12,6 @@
   }
  },
  "events": [
-  {
-   "date": "2026-12-01",
-   "time": "21:15",
-   "kind": "lecture",
-   "title": "איך נחליט?",
-   "sub": "החלטות מהירות, הגיוניות ומאושרות",
-   "place": "זאפה תל אביב",
-   "url": "https://tarbuta.com/product/jud-2/"
-  },
-  {
-   "date": "2026-12-05",
-   "kind": "lecture",
-   "title": "כוח העל שלי",
-   "sub": "איך לזהות את החוזקות שלנו ולהשתמש בהן",
-   "place": "מלון הגושרים",
-   "url": "https://hagoshrim-hotel.co.il/events/women-26/"
-  },
   {
    "date": "2026-12-15",
    "kind": "lecture",
