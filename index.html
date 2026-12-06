@@ -466,8 +466,13 @@ html.dark .latest.peach .now2 i,.latest.peach .now2 i{background:#31113E;color:#
 .latest.peach .now2:hover b{text-decoration:underline}
 .search input,html.dark .search input{background:#fff;color:#211330;border-color:#fff}
 .search input::placeholder{color:#7A6A86}
+.livebar{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 44px 9px 16px;background:var(--peach);color:#2A0F33;font:700 15px/1.35 'Heebo',sans-serif;text-decoration:none;text-align:center;position:relative}
+.livebar b{font-weight:900}
+.livebar u{text-decoration:underline;white-space:nowrap}
+.livebar .x{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(49,17,62,.12);color:#2A0F33;font-size:16px;cursor:pointer}
 </style>
 
+<a class="livebar" id="liveBar" hidden target="_blank" rel="noopener"></a>
 <header class="hero">
   <nav class="sitenav" aria-label="ניווט"><a href="https://www.judithkatz.me/">← לאתר של יהודית כץ</a><a href="/sponsor/">חסויות</a></nav>
   <button class="stage" id="reel" aria-label="רגעים מהפודקאסט. לחיצה פותחת את הפרק שבתמונה"></button>
@@ -509,6 +514,7 @@ html.dark .latest.peach .now2 i,.latest.peach .now2 i{background:#31113E;color:#
       <div class="recs" id="recs" aria-live="polite"></div>
     </div>
   </section>
+  <section class="sec evwrap" id="evSec" hidden aria-label="אירועים קרובים"></section>
   <section class="sec" id="library">
     <div class="sec-head"><div><p class="eyebrow">הספרייה</p><h2>כל הפרקים</h2></div>
       <div class="tabs" role="group" aria-label="תצוגה" id="mode">
@@ -559,7 +565,6 @@ html.dark .latest.peach .now2 i,.latest.peach .now2 i{background:#31113E;color:#
       <a class="btn" href="/appearances/">לכל ההופעות</a></div>
     <div class="appear" id="appear"></div>
   </section>
-  <section class="sec evwrap" id="evSec" hidden aria-label="אירועים קרובים"></section>
 
   <section class="sec">
     <div class="sec-head"><div><p class="eyebrow">ישבו מול המיקרופון</p><h2>אורחים שהיו כאן</h2></div></div>
@@ -1429,6 +1434,10 @@ loadFeed().then(function(live){EPS=live;LIVE=true;renderAll();var hm2=location.h
   fetch('/events.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
     const up=(j.events||[]).filter(e=>new Date(e.date+'T00:00:00')>=now).sort((a,b)=>a.date.localeCompare(b.date));
     const conv=up.filter(e=>e.kind==='conversation'), lect=up.filter(e=>e.kind!=='conversation');
+    (function(){var n=conv[0];if(!n)return;var days=(new Date(n.date+'T00:00:00')-now)/864e5;var key='livebar-'+n.date;var seen=false;try{seen=!!localStorage.getItem(key)}catch(x){}
+      if(days>21||seen)return;var b=document.getElementById('liveBar');b.href=n.url;
+      b.innerHTML='<span><b>חושבים טוב לייב</b> · '+dm(n.date)+' · '+esc(n.guest?'עם '+n.guest:n.title)+', '+esc(n.place)+' · <u>לכרטיסים</u></span><button class="x" type="button" aria-label="סגירה">✕</button>';
+      b.hidden=false;b.querySelector('.x').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();b.hidden=true;try{localStorage.setItem(key,'1')}catch(x){}});})();
     if(!up.length) return;
     let left='';
     if(conv.length){
