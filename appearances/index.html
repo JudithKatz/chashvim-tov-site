@@ -357,5 +357,30 @@ if(ids.length){fetch('https://itunes.apple.com/lookup?id='+ids.join(',')).then(r
   grid.querySelectorAll('[data-it]').forEach(e=>{const u=m[e.dataset.it];if(u){const im=new Image();im.alt='';im.onload=()=>{e.textContent='';e.appendChild(im)};im.src=u}});
 }).catch(()=>{})}
 </script>
+<!-- GoatCounter: privacy-friendly analytics, no cookies -->
+<script>
+window.goatcounter={path:function(p){return location.host+p}};
+(function(){
+function ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n.slice(0,200),title:n,event:true})}catch(e){}}
+window.gcEv=ev;
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a,button');if(!t)return;
+ var h=t.getAttribute('href')||'',x=(t.textContent||'').trim().replace(/\s+/g,' ').slice(0,60);
+ if(t.dataset.feel)return ev('נושא: '+x);
+ if(t.dataset.news)return ev('ניוזלטר: פתיחת הרשמה');
+ if(t.id==='liveBar')return ev('פס לייב: לחיצה');
+ if(/keter-books/.test(h))return ev('ספר: הזמנת מודפס');
+ if(/e-vrit/.test(h))return ev('ספר: דיגיטלי');
+ if(/book\.judithkatz\.me/.test(h)&&location.host.indexOf('book.')!==0)return ev('מעבר לעמוד הספר');
+ if(t.closest('#evSec')&&/^https?:/.test(h))return ev('אירועים: '+x);
+ if(/spotify\.com/.test(h))return ev('יציאה: ספוטיפיי');
+ if(/youtube\.com|youtu\.be/.test(h))return ev('יציאה: יוטיוב');
+ if(/apple\.com/.test(h))return ev('יציאה: אפל פודקאסטס');
+ if(/^mailto:/.test(h))return ev('יצירת קשר: מייל');
+ if(/wa\.me|whatsapp/.test(h))return ev('יצירת קשר: וואטסאפ');
+},true);
+var played={};document.addEventListener('playing',function(e){if(e.target.tagName!=='AUDIO')return;var k=((document.getElementById('pTitle')||{}).textContent||'').trim();if(!k||played[k])return;played[k]=1;ev('השמעה: '+k.slice(0,90))},true);
+})();
+</script>
+<script data-goatcounter="https://chashvimtov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
