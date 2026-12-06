@@ -1428,7 +1428,7 @@ EPS=fromSnapshot();
 if(EMBED&&!feelSel&&FEEL[0])feelSel=FEEL[0].id;
 renderAll();
 var hm=(location.hash||'').match(/^#ep(\d{1,3})$/);if(hm){var he=byNum(+hm[1]);if(he)openPage(he.key)}
-loadFeed().then(function(live){EPS=live;LIVE=true;renderAll();var hm2=location.hash.match(/^#ep(\d+)/);if(hm2&&!openKey){var he2=byNum(+hm2[1]);if(he2)openPage(he2.key)}}).catch(function(){});
+loadFeed().then(function(live){EPS=live;LIVE=true;renderAll();if(openKey&&byKey(openKey))openPage(openKey,true);var hm2=location.hash.match(/^#ep(\d+)/);if(hm2&&!openKey){var he2=byNum(+hm2[1]);if(he2)openPage(he2.key)}}).catch(function(){});
 })();
 </script>
 
