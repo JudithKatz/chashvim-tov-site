@@ -576,8 +576,8 @@ function gc(n){try{window.goatcounter&&goatcounter.count&&goatcounter.count({pat
 
 /* logos */
 (function(){
-  const loc=LOGOS_LOCAL.map(n=>'<img src="media/logos/'+n+'.png" alt="'+n+'" loading="lazy">');
-  const wm=LOGOS_WM.map(([f,n])=>'<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=300" alt="'+esc(n)+'" loading="lazy" onerror="this.remove()">');
+  const loc=LOGOS_LOCAL.map(n=>'<img src="media/logos/'+n+'.png" alt="'+n+'">');
+  const wm=LOGOS_WM.map(([f,n])=>'<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=300" alt="'+esc(n)+'" onerror="this.remove()">');
   const all=loc.concat(wm); const h=Math.ceil(all.length/2);
   const a=all.slice(0,h).join(''), b=all.slice(h).join('');
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches; $('logoA').innerHTML=still?a:a+a; $('logoB').innerHTML=still?b:b+b;
