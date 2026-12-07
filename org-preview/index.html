@@ -114,6 +114,19 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .pubcard li span{color:var(--onDark2)}
 .pubcard li i{background:var(--peach);color:#2A1206}
 
+.paths{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
+@media (max-width:1000px){.paths{grid-template-columns:1fr 1fr}}
+.paths button{all:unset;cursor:pointer;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:3px}
+.paths button b{font-family:var(--h);font-weight:800;font-size:17px}
+.paths button span{font-size:14px;color:var(--ink2);line-height:1.35}
+.paths button[aria-checked="true"]{background:var(--aub);border-color:var(--aub);color:var(--cream2)}
+.paths button[aria-checked="true"] span{color:var(--onDark2)}
+.paths button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pathnote:empty{display:none}
+.pathnote{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--peach);border-radius:12px;padding:16px 18px;font-size:17px}
+.pathnote ul{margin:8px 0 0;padding-inline-start:20px}
+.pathnote a{font-family:var(--h);font-weight:700}
+[data-p].off{display:none!important}
 /* logos */
 .logos{background:var(--paper);padding:44px 0 40px;border-bottom:1px solid var(--line)}
 .logos p{font-family:var(--h);font-weight:700;font-size:15px;color:var(--ink2);text-align:center;margin:0 0 22px}
@@ -372,7 +385,7 @@ footer a{color:var(--onDark2)}
     <div class="formats">
       <div><b>הרצאה</b><span>מפגש פרקטי ומלא כלים. פרונטלי עד שעה וחצי, בזום כשעה.</span></div>
       <div><b>סדנת עומק</b><span>קבוצה מצומצמת, תרגול ומקרים מהשטח. 3 או 6 שעות.</span></div>
-      <div><b>סדרת מפגשים</b><span>רצף הרצאות וסדנאות סביב אתגר אחד של הארגון.</span></div>
+      <div><b>סדרה או חבילה שנתית</b><span>שלושה מפגשים סביב אתגר אחד, או שריון תאריכים לכל השנה ללקוחות חוזרים.</span></div>
       <div><b>כנסים ומליאות</b><span>הרצאת פתיחה או מליאה לכנסים גדולים ואירועי לקוחות.</span></div>
       <div><b>פודקאסט לייב</b><span>שיחה מול קהל עם אורח, או עם מישהו מהארגון.</span></div>
       <div><b>ליווי מנהלים</b><span>אימון וייעוץ אישי או קבוצתי למנהלים.</span></div>
@@ -412,8 +425,16 @@ footer a{color:var(--onDark2)}
 
 <section class="sec req" id="request">
   <div class="wrap">
-    <h2>בקשה להרצאה</h2>
-    <p class="lede">כמה פרטים, וניצן חוזרת אליכם עם זמינות והצעה. כל השדות חוץ מהשם והטלפון לא חובה, אבל הם חוסכים סבב שאלות.</p>
+    <h2>בואו נדבר</h2>
+    <p class="lede">ספרו לנו מי אתם, ונכוון אתכם למה שהכי מתאים. כל השדות חוץ מהשם והטלפון לא חובה, אבל הם חוסכים סבב שאלות.</p>
+    <div class="paths" role="radiogroup" aria-label="מי פונה" id="paths">
+      <button type="button" data-path="org" aria-checked="true" role="radio"><b>ארגון או חברה</b><span>הרצאה או סדנה לעובדים ולמנהלים</span></button>
+      <button type="button" data-path="public" aria-checked="false" role="radio"><b>אירוע לקהל הרחב</b><span>עירייה, ספרייה, מתנ״ס, מרכז קהילתי</span></button>
+      <button type="button" data-path="small" aria-checked="false" role="radio"><b>קהילה או עמותה</b><span>קבוצה קטנה או תקציב מצומצם</span></button>
+      <button type="button" data-path="me" aria-checked="false" role="radio"><b>אני רוצה לבוא לשמוע</b><span>הרצאות פתוחות ועדכון כשיהודית מגיעה לעיר שלך</span></button>
+      <button type="button" data-path="agency" aria-checked="false" role="radio"><b>סוכנות מרצים</b><span>ביו, תמונות, קטלוג ותקצירים</span></button>
+    </div>
+    <div class="pathnote" id="pathNote"></div>
     <div class="reqgrid">
       <div>
         <h3 style="font-size:22px;font-weight:800">מה בחרתם</h3>
@@ -423,15 +444,19 @@ footer a{color:var(--onDark2)}
       <form id="form" novalidate>
         <label>שם מלא *<input name="name" required autocomplete="name"></label>
         <label>טלפון *<input name="phone" required type="tel" autocomplete="tel" inputmode="tel"></label>
-        <label>ארגון<input name="org" autocomplete="organization"></label>
-        <label>תפקיד<input name="role" autocomplete="organization-title"></label>
+        <label data-p="org public small agency">ארגון<input name="org" autocomplete="organization"></label>
+        <label data-p="org public small agency">תפקיד<input name="role" autocomplete="organization-title"></label>
+        <label data-p="org" class="full">סוג הארגון<select name="otype"><option value="">בחירה</option><option>הייטק וטכנולוגיה</option><option>פארמה, בריאות ורפואה</option><option>תעשייה ופיננסים</option><option>משרד ממשלתי או רשות</option><option>חינוך ואקדמיה</option><option>אחר</option></select></label>
         <label class="full">מייל<input name="email" type="email" autocomplete="email"></label>
-        <label>תאריך משוער<input name="date" type="date"></label>
-        <label>כמה משתתפים?<select name="size"><option value="">בחירה</option><option>עד 30</option><option>30–80</option><option>80–200</option><option>200–500</option><option>500+</option></select></label>
-        <div class="full"><label style="margin-bottom:6px">פורמט</label><div class="seg"><label><input type="radio" name="fmt" value="פרונטלי"> פרונטלי</label><label><input type="radio" name="fmt" value="זום"> זום</label><label><input type="radio" name="fmt" value="סדנה"> סדנה</label><label><input type="radio" name="fmt" value="עוד לא יודעים" checked> עוד לא יודעים</label></div></div>
-        <label>עיר / מקום<input name="place"></label>
-        <label>שפה<select name="lang"><option>עברית</option><option>אנגלית</option></select></label>
-        <label class="full">מה חשוב לכם שיקרה במפגש?<textarea name="msg" rows="3"></textarea></label>
+        <label data-p="me" class="full">באיזו עיר תשמחו שיהודית תרצה?<input name="city" placeholder="למשל באר שבע"></label>
+        <label data-p="org public small agency">תאריך משוער<input name="date" type="date"></label>
+        <label data-p="org public small agency">כמה משתתפים?<select name="size"><option value="">בחירה</option><option>עד 30</option><option>30–80</option><option>80–200</option><option>200–500</option><option>500+</option></select></label>
+        <div class="full" data-p="org small agency"><label style="margin-bottom:6px">פורמט</label><div class="seg"><label><input type="radio" name="fmt" value="פרונטלי"> פרונטלי</label><label><input type="radio" name="fmt" value="זום"> זום</label><label><input type="radio" name="fmt" value="סדנה"> סדנה</label><label><input type="radio" name="fmt" value="עוד לא יודעים" checked> עוד לא יודעים</label></div></div>
+        <label data-p="org public small agency">עיר / מקום<input name="place"></label>
+        <label data-p="org agency">שפה<select name="lang"><option>עברית</option><option>אנגלית</option></select></label>
+        <label data-p="org public small agency" class="full">מה האירוע או המטרה?<input name="goal" placeholder="למשל: כנס מנהלים שנתי, יום האישה, צוות אחרי תקופה עמוסה"></label>
+        <label data-p="org public small" class="full">תקציב משוער (לא חובה)<input name="budget" placeholder="עוזר לנו להציע את המסלול הנכון"></label>
+        <label class="full">משהו נוסף שחשוב שנדע?<textarea name="msg" rows="3"></textarea></label>
         <div class="send">
           <button class="btn ink" type="submit" data-via="wa">שליחה בוואטסאפ</button>
           <button class="btn" type="submit" data-via="mail" style="color:var(--aub)">שליחה במייל</button>
@@ -544,7 +569,7 @@ const NEEDS=[
 const OCC=[{id:'conf',t:'כנס או מליאה'},{id:'mgr',t:'פורום מנהלים'},{id:'fun',t:'יום כיף או גיבוש'},{id:'wellness',t:'Wellness ורווחה'},{id:'women',t:'יום האישה'},{id:'start',t:'פתיחת שנה'},{id:'after',t:'אחרי תקופת חירום'}];
 const VIDS=[['7afqGbP_qiQ','תפסיקו לחכות לאושר, תיצרו אותו','TEDx AllianceHS'],['l7bv6WwfEmg','The Courage to Create Your Life','TEDx RamatAviv'],['9JRJKoZQ88Q','איך נחליט מהר ומאושר יותר?','הרצאה קצרה'],['sRBeuSFHI1Q','איך נפסיק לדחות למחר','אוניברסיטת תל אביב'],['Gv5XEMp8qlY','זמן הוא המשאב הכי יקר','חדשות הבוקר, ערוץ 12'],['LzucsuSE0Rk','איך להשתחרר מביקורת עצמית','חדשות הבוקר, ערוץ 12'],['hv4FGKhGWXA','אמור לי מי חבריך ואומר לך מי אתה','״חושבים טוב״ עם אייל דורון'],['7U_AiRAQHlQ','אני של היום, אני של מחר','ספוקן וורד']];
 const LOGOS_LOCAL=['google','intel','meta','samsung','pfizer','wix','siemens','paypal','mobileye','checkpoint','astrazeneca','nice','dell','stratasys','leumi','kaltura'];
-const LOGOS_WM=[['Amdocs logo.svg','Amdocs'],['Teva logo.svg','Teva'],['Rafael Advanced Defense Systems Logo.svg','רפאל'],['Bank Hapoalim logo.svg','בנק הפועלים'],['Tnuva.svg','תנובה'],['Salesforce.com logo.svg','Salesforce'],['Oracle logo.svg','Oracle'],['Cyberark-logo-dark.svg','CyberArk'],['Ernst & Young logo (2019).svg','EY'],['Merck Sharp & Dohme (MSD).svg','MSD'],['Applied Materials Logo.svg','Applied Materials'],['Intuit logo 2022.svg','Intuit'],['ServiceNow logo.svg','ServiceNow'],['Etoro logo.svg','eToro'],['Technion logo.svg','הטכניון'],['Discount Bank, Ltd logo.svg','בנק דיסקונט'],['Boehringer Ingelheim Logo RGB Dark Green.svg','Boehringer Ingelheim'],['Dropbox logo 2017.svg','Dropbox'],['Takeda Pharmaceutical Company logo.svg','Takeda']];
+const LOGOS_WM=[['Microsoft logo (2012).svg','Microsoft'],['Apple logo black.svg','Apple'],['Logo playtika.png','Playtika'],['Elbit Systems logo.svg','אלביט'],['Logo Novo Norkisk.png','Novo Nordisk'],['Cellcom logo English 2022.png','סלקום'],['Amdocs logo.svg','Amdocs'],['Teva logo.svg','Teva'],['Rafael Advanced Defense Systems Logo.svg','רפאל'],['Bank Hapoalim logo.svg','בנק הפועלים'],['Tnuva.svg','תנובה'],['Salesforce.com logo.svg','Salesforce'],['Oracle logo.svg','Oracle'],['Cyberark-logo-dark.svg','CyberArk'],['Ernst & Young logo (2019).svg','EY'],['Merck Sharp & Dohme (MSD).svg','MSD'],['Applied Materials Logo.svg','Applied Materials'],['Intuit logo 2022.svg','Intuit'],['ServiceNow logo.svg','ServiceNow'],['Etoro logo.svg','eToro'],['Technion logo.svg','הטכניון'],['Discount Bank, Ltd logo.svg','בנק דיסקונט'],['Boehringer Ingelheim Logo RGB Dark Green.svg','Boehringer Ingelheim'],['Dropbox logo 2017.svg','Dropbox'],['Takeda Pharmaceutical Company logo.svg','Takeda']];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
 function gc(n){try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:('ארגונים: '+n).slice(0,200),title:n,event:true})}catch(e){}}
@@ -659,26 +684,43 @@ function bk(){const n=+$('bk').value;$('bkn').textContent=n;$('bkt').innerHTML=(
 $('bk').addEventListener('input',bk);bk();
 $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספרים לבקשה');$('bkadd').textContent='✓ נוסף לבקשה'});
 
+/* paths */
+const PATHS={
+ org:{lead:'פנייה להרצאה לארגון',note:''},
+ public:{lead:'פנייה לאירוע לקהל הרחב',note:'<b>לאירועים לתושבים ולקהל הרחב</b> אנחנו עובדים במחיר קבוע לאירוע, ומספקים חומרי שיווק מוכנים: ביו, תמונות וטקסט להזמנה (בערכה למארגנים, למטה).'},
+ small:{lead:'פנייה מקהילה או עמותה',note:'<b>גם בתקציב מצומצם יש אפשרויות:</b><ul><li>הרצאה בזום, שחוסכת נסיעה והפקה</li><li>צפייה בהרצאה מוקלטת לקבוצה שלכם</li><li>ספרים לקבוצה, 49 ₪ לעותק</li><li>הצטרפות להרצאה פתוחה באזור שלכם (<a href="#public">ההרצאות הקרובות</a>)</li></ul>'},
+ me:{lead:'רשימת המתנה לפי עיר',note:'<b>רוצים לבוא לשמוע?</b> כאן <a href="#public">ההרצאות הפתוחות הקרובות</a>. ואם יהודית עוד לא מגיעה לעיר שלכם, השאירו פרטים ונעדכן כשיהיה אירוע קרוב אליכם. בינתיים יש <a href="https://podcast.judithkatz.me/">את הפודקאסט</a> ו<a href="https://book.judithkatz.me/">את הספר</a>.'},
+ agency:{lead:'פנייה מסוכנות מרצים',note:'<b>לסוכנויות:</b> הביו, התמונות, הקטלוג העדכני והרשימה הטכנית נמצאים ב<a href="#kit">ערכה למארגנים</a>. לכל הרצאה יש גם קישור ישיר עם תקציר והמלצות, שאפשר לשלוח ללקוח.'}};
+let PATH='org';
+function setPath(k){PATH=k;document.querySelectorAll('[data-path]').forEach(b=>b.setAttribute('aria-checked',b.dataset.path===k));
+  $('pathNote').innerHTML=PATHS[k].note;document.querySelectorAll('#form [data-p]').forEach(el=>el.classList.toggle('off',el.dataset.p.split(' ').indexOf(k)<0));
+  document.querySelector('#request .reqgrid>div').style.display=(k==='me')?'none':'';gc('מסלול פנייה: '+PATHS[k].lead)}
+$('paths').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)setPath(b.dataset.path)});
+setPath('org');
 /* form */
 let via='wa';
 document.querySelectorAll('#form [data-via]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
 $('form').addEventListener('submit',e=>{
   e.preventDefault();const f=new FormData(e.target);
   if(!f.get('name')||!f.get('phone')){$('formNote').textContent='צריך רק שם וטלפון כדי שנוכל לחזור אליכם.';e.target.querySelector(f.get('name')?'[name=phone]':'[name=name]').focus();return}
+  const em=(f.get('email')||'').trim();if(em&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$('formNote').textContent='נראה שיש טעות בכתובת המייל. כדאי לבדוק אותה, כדי שהתשובה שלנו תגיע.';e.target.querySelector('[name=email]').focus();return}
   const lect=S.sel.map(id=>L.find(x=>x.id===id).t);
-  const lines=['היי ניצן, פנייה להרצאה מהאתר:','',
+  const on=n=>{const el=e.target.querySelector('[name='+n+']');const w=el&&el.closest('[data-p]');return !w||!w.classList.contains('off')};
+  const g=n=>on(n)?(f.get(n)||''):'';
+  const lines=['היי ניצן, '+PATHS[PATH].lead+' מהאתר:','',
    'שם: '+f.get('name'),'טלפון: '+f.get('phone'),
-   f.get('org')?'ארגון: '+f.get('org'):'',f.get('role')?'תפקיד: '+f.get('role'):'',f.get('email')?'מייל: '+f.get('email'):'',
-   'הרצאות שעניינו אותי: '+(lect.length?lect.join(', '):'עוד לא בחרתי'),
-   F.need?'האתגר: '+NEEDS.find(x=>x.id===F.need).t:'',F.occ?'סוג אירוע: '+OCC.find(x=>x.id===F.occ).t:'',
-   f.get('date')?'תאריך משוער: '+f.get('date').split('-').reverse().join('.'):'',
-   f.get('size')?'משתתפים: '+f.get('size'):'','פורמט: '+f.get('fmt'),
-   f.get('place')?'מקום: '+f.get('place'):'','שפה: '+f.get('lang'),
+   g('org')?'ארגון: '+g('org'):'',g('role')?'תפקיד: '+g('role'):'',g('otype')?'סוג ארגון: '+g('otype'):'',em?'מייל: '+em:'',g('city')?'עיר: '+g('city'):'',
+   PATH==='me'?'':'הרצאות שעניינו אותי: '+(lect.length?lect.join(', '):'עוד לא בחרתי'),
+   g('goal')?'האירוע או המטרה: '+g('goal'):'',g('budget')?'תקציב משוער: '+g('budget'):'',
+   F.need&&PATH!=='me'?'האתגר: '+NEEDS.find(x=>x.id===F.need).t:'',F.occ&&PATH!=='me'?'סוג אירוע: '+OCC.find(x=>x.id===F.occ).t:'',
+   g('date')?'תאריך משוער: '+g('date').split('-').reverse().join('.'):'',
+   g('size')?'משתתפים: '+g('size'):'',g('fmt')?'פורמט: '+g('fmt'):'',
+   g('place')?'מקום: '+g('place'):'',g('lang')&&g('lang')!=='עברית'?'שפה: '+g('lang'):'',
    S.books?'ספרים: '+S.books+' עותקים':'',
-   f.get('msg')?'\nמה חשוב לנו: '+f.get('msg'):''].filter(Boolean).join('\n');
+   f.get('msg')?'\nעוד: '+f.get('msg'):''].filter(Boolean).join('\n');
   gc('שליחת בקשה: '+via);
   if(via==='wa')window.open('https://wa.me/972505260526?text='+encodeURIComponent(lines),'_blank','noopener');
-  else location.href='mailto:office@judithkatz.me?subject='+encodeURIComponent('פנייה להרצאה'+(f.get('org')?' · '+f.get('org'):''))+'&body='+encodeURIComponent(lines);
+  else location.href='mailto:office@judithkatz.me?subject='+encodeURIComponent(PATHS[PATH].lead+(g('org')?' · '+g('org'):''))+'&body='+encodeURIComponent(lines);
   $('formNote').textContent='נפתחה הודעה מוכנה. רק ללחוץ שליחה, וניצן תחזור אליכם.';
 });
 sync();
