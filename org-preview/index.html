@@ -431,7 +431,7 @@ footer a{color:var(--onDark2)}
       <button type="button" data-path="org" aria-checked="true" role="radio"><b>ארגון או חברה</b><span>הרצאה או סדנה לעובדים ולמנהלים</span></button>
       <button type="button" data-path="public" aria-checked="false" role="radio"><b>אירוע לקהל הרחב</b><span>עירייה, ספרייה, מתנ״ס, מרכז קהילתי</span></button>
       <button type="button" data-path="small" aria-checked="false" role="radio"><b>קהילה או עמותה</b><span>קבוצה קטנה או תקציב מצומצם</span></button>
-      <button type="button" data-path="me" aria-checked="false" role="radio"><b>אני רוצה לבוא לשמוע</b><span>הרצאות פתוחות ועדכון כשיהודית מגיעה לעיר שלך</span></button>
+      <button type="button" data-path="me" aria-checked="false" role="radio"><b>אני רוצה לבוא לשמוע</b><span>הרצאות פתוחות לקהל והרצאות אונליין</span></button>
       <button type="button" data-path="agency" aria-checked="false" role="radio"><b>סוכנות מרצים</b><span>ביו, תמונות, קטלוג ותקצירים</span></button>
     </div>
     <div class="pathnote" id="pathNote"></div>
@@ -448,7 +448,8 @@ footer a{color:var(--onDark2)}
         <label data-p="org public small agency">תפקיד<input name="role" autocomplete="organization-title"></label>
         <label data-p="org" class="full">סוג הארגון<select name="otype"><option value="">בחירה</option><option>הייטק וטכנולוגיה</option><option>פארמה, בריאות ורפואה</option><option>תעשייה ופיננסים</option><option>משרד ממשלתי או רשות</option><option>חינוך ואקדמיה</option><option>אחר</option></select></label>
         <label class="full">מייל<input name="email" type="email" autocomplete="email"></label>
-        <label data-p="me" class="full">באיזו עיר תשמחו שיהודית תרצה?<input name="city" placeholder="למשל באר שבע"></label>
+        <label data-p="me">עיר<input name="city" placeholder="למשל באר שבע"></label>
+        <label data-p="me">איש קשר במתנ״ס או בספרייה (לא חובה)<input name="contact" placeholder="שם וטלפון או מייל"></label>
         <label data-p="org public small agency">תאריך משוער<input name="date" type="date"></label>
         <label data-p="org public small agency">כמה משתתפים?<select name="size"><option value="">בחירה</option><option>עד 30</option><option>30–80</option><option>80–200</option><option>200–500</option><option>500+</option></select></label>
         <div class="full" data-p="org small agency"><label style="margin-bottom:6px">פורמט</label><div class="seg"><label><input type="radio" name="fmt" value="פרונטלי"> פרונטלי</label><label><input type="radio" name="fmt" value="זום"> זום</label><label><input type="radio" name="fmt" value="סדנה"> סדנה</label><label><input type="radio" name="fmt" value="עוד לא יודעים" checked> עוד לא יודעים</label></div></div>
@@ -689,7 +690,7 @@ const PATHS={
  org:{lead:'פנייה להרצאה לארגון',note:''},
  public:{lead:'פנייה לאירוע לקהל הרחב',note:'<b>לאירועים לתושבים ולקהל הרחב</b> אנחנו עובדים במחיר קבוע לאירוע, ומספקים חומרי שיווק מוכנים: ביו, תמונות וטקסט להזמנה (בערכה למארגנים, למטה).'},
  small:{lead:'פנייה מקהילה או עמותה',note:'<b>גם בתקציב מצומצם יש אפשרויות:</b><ul><li>הרצאה בזום, שחוסכת נסיעה והפקה</li><li>צפייה בהרצאה מוקלטת לקבוצה שלכם</li><li>ספרים לקבוצה, 49 ₪ לעותק</li><li>הצטרפות להרצאה פתוחה באזור שלכם (<a href="#public">ההרצאות הקרובות</a>)</li></ul>'},
- me:{lead:'רשימת המתנה לפי עיר',note:'<b>רוצים לבוא לשמוע?</b> כאן <a href="#public">ההרצאות הפתוחות הקרובות</a>. ואם יהודית עוד לא מגיעה לעיר שלכם, השאירו פרטים ונעדכן כשיהיה אירוע קרוב אליכם. בינתיים יש <a href="https://podcast.judithkatz.me/">את הפודקאסט</a> ו<a href="https://book.judithkatz.me/">את הספר</a>.'},
+ me:{lead:'פנייה ממשתתף/ת',note:'<b>רוצים לבוא לשמוע?</b><ul><li><a href="#public">ההרצאות הפתוחות הקרובות</a>, עם קישור לכרטיסים</li><li><b>הרצאות אונליין פתוחות:</b> אפשר להצטרף מכל מקום. הן מתפרסמות בניוזלטר, <a href="https://podcast.judithkatz.me/#news">להצטרפות</a></li><li><b>רוצים את יהודית בעיר שלכם?</b> ספרו עליה למתנ״ס, לספרייה או לוועד, או השאירו כאן את פרטי איש הקשר שם ואנחנו נפנה אליהם</li></ul>'},
  agency:{lead:'פנייה מסוכנות מרצים',note:'<b>לסוכנויות:</b> הביו, התמונות, הקטלוג העדכני והרשימה הטכנית נמצאים ב<a href="#kit">ערכה למארגנים</a>. לכל הרצאה יש גם קישור ישיר עם תקציר והמלצות, שאפשר לשלוח ללקוח.'}};
 let PATH='org';
 function setPath(k){PATH=k;document.querySelectorAll('[data-path]').forEach(b=>b.setAttribute('aria-checked',b.dataset.path===k));
@@ -709,7 +710,7 @@ $('form').addEventListener('submit',e=>{
   const g=n=>on(n)?(f.get(n)||''):'';
   const lines=['היי ניצן, '+PATHS[PATH].lead+' מהאתר:','',
    'שם: '+f.get('name'),'טלפון: '+f.get('phone'),
-   g('org')?'ארגון: '+g('org'):'',g('role')?'תפקיד: '+g('role'):'',g('otype')?'סוג ארגון: '+g('otype'):'',em?'מייל: '+em:'',g('city')?'עיר: '+g('city'):'',
+   g('org')?'ארגון: '+g('org'):'',g('role')?'תפקיד: '+g('role'):'',g('otype')?'סוג ארגון: '+g('otype'):'',em?'מייל: '+em:'',g('city')?'עיר: '+g('city'):'',g('contact')?'איש קשר מקומי: '+g('contact'):'',
    PATH==='me'?'':'הרצאות שעניינו אותי: '+(lect.length?lect.join(', '):'עוד לא בחרתי'),
    g('goal')?'האירוע או המטרה: '+g('goal'):'',g('budget')?'תקציב משוער: '+g('budget'):'',
    F.need&&PATH!=='me'?'האתגר: '+NEEDS.find(x=>x.id===F.need).t:'',F.occ&&PATH!=='me'?'סוג אירוע: '+OCC.find(x=>x.id===F.occ).t:'',
