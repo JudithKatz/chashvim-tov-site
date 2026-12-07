@@ -424,7 +424,7 @@ html.dark .btn.solid,html.dark .btn.main,html.dark .ep-actions .btn.main{backgro
 html.dark .play,html.dark .latest .now2 i,html.dark .start .resume .play{background:var(--peach);color:#2A1206}
 html.dark .tabs button[aria-pressed="true"]{background:var(--peach);color:#2A1206}
 html.dark .rec{background:var(--surface);color:var(--ink)}
-html.dark .feel,html.dark .sponsor{background:linear-gradient(135deg,#3A1449,#22092B);border:1px solid rgba(255,255,255,.08)}
+html.dark .sponsor{background:linear-gradient(135deg,#3A1449,#22092B);border:1px solid rgba(255,255,255,.08)}
 html.dark .latest{background:#22092B;border-color:rgba(255,255,255,.08)}
 html.dark .chip{background:transparent;border-color:rgba(255,255,255,.22);color:var(--ink)}
 html.dark .chip[aria-pressed="true"]{background:var(--peach);border-color:var(--peach);color:#2A1206}
@@ -481,6 +481,22 @@ html.dark .latest.peach .now2 i,.latest.peach .now2 i{background:#31113E;color:#
 .livebar b{font-weight:900}
 .livebar u{text-decoration:underline;white-space:nowrap}
 .livebar .x{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(49,17,62,.12);color:#2A0F33;font-size:16px;cursor:pointer}
+
+/* v2: cream band for the topic picker */
+html{overflow-x:clip}
+.feelband{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);background:#F7E8D0;margin-top:36px;padding-block:52px 56px}
+.feelband .feel{background:none;border:0;padding:0;color:#31113E}
+html .feelband .feel h2{color:#31113E;font-size:clamp(30px,4.4vw,48px)}
+.feelband .chips2{margin-top:20px}
+.feelband .chips2 button{border:1.5px solid rgba(49,17,62,.28);background:#FFF4DF;color:#31113E}
+.feelband .chips2 button:hover{border-color:#31113E}
+.feelband .chips2 button[aria-pressed="true"]{background:#31113E;color:#FFF4DF;border-color:#31113E}
+.feelband .recshint{margin:22px 0 0;color:#4A3557;font-size:15px}
+.feelband .recshint:empty{display:none}
+html .feelband .rec{background:#FFFDF7;color:#31113E;box-shadow:0 1px 0 rgba(49,17,62,.08);border:1px solid rgba(49,17,62,.12)}
+.feelband .rec .tx b{color:#31113E}
+.feelband .rec .tx small,.feelband .rec .tx span{color:#4A3557}
+.feelband + .sec{padding-top:56px}
 </style>
 
 <a class="livebar" id="liveBar" hidden target="_blank" rel="noopener"></a>
@@ -518,16 +534,20 @@ html.dark .latest.peach .now2 i,.latest.peach .now2 i{background:#31113E;color:#
 
 <main class="wrap">
   <section class="sec start" id="startSec" hidden></section>
-    <section class="sec">
+    <section class="sec feelband">
     <div class="feel">
-      <p class="eyebrow">שלושה פרקים בשבילך</p><h2>מה הכי חסר לך עכשיו?</h2>
+      <h2>מה הכי חסר לך עכשיו?</h2>
       <div class="chips2" id="feel" role="group" aria-label="מה מעסיק אותך"></div>
+      <p class="recshint" id="recsHint"></p>
       <div class="recs" id="recs" aria-live="polite"></div>
     </div>
   </section>
   <section class="sec evwrap" id="evSec" hidden aria-label="אירועים קרובים"></section>
+  <section class="sec">
+    <a class="bookline" href="https://book.judithkatz.me/"><img src="https://static.wixstatic.com/media/102468_732bd56a00eb486e94da2631adee551a~mv2.jpg/v1/fill/w_180,h_270,al_c,q_85/book.jpg" alt="כריכת הספר חושבים טוב" width="72" height="108" loading="lazy"><span><small>הספר של יהודית</small><b>חושבים טוב</b><i>להעז לחיות את החיים המתאימים לך</i></span><em>רב־מכר על איך מפסיקים לחכות לרגע הנכון ומתחילים לבנות חיים שמתאימים לנו, בעזרת כלים מעשיים מהפסיכולוגיה החיובית.</em><u>לפרטים על הספר ←</u></a>
+  </section>
   <section class="sec" id="library">
-    <div class="sec-head"><div><p class="eyebrow">הספרייה</p><h2>כל הפרקים</h2></div>
+    <div class="sec-head"><div><h2>כל הפרקים</h2></div>
       <div class="tabs" role="group" aria-label="תצוגה" id="mode">
         <button data-v="listen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>להאזנה <small id="cAll"></small></button>
         <button data-v="watch" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>לצפייה <small id="cVid"></small></button>
@@ -554,35 +574,32 @@ html.dark .latest.peach .now2 i,.latest.peach .now2 i{background:#31113E;color:#
     <div class="pager" id="pager" hidden><button type="button" id="pgPrev">הקודמים &#8594;</button><span id="pgTx"></span><button type="button" id="pgNext">&#8592; הבאים</button></div>
   </section>
   <section class="sec">
-    <div class="sec-head"><div><p class="eyebrow">מאז 2016</p><h2>הפרקים שהכי האזנתם להם</h2></div></div>
+    <div class="sec-head"><div><h2>הפרקים שהכי האזנתם להם</h2></div></div>
     <ol class="favs" id="favs"></ol>
   </section>
 
       <section class="sec">
     <div class="news">
-      <div><p class="eyebrow">הניוזלטר</p><h2>הכלים מהפודקאסט, ישר למייל</h2>
+      <div><h2>הכלים מהפודקאסט, ישר למייל</h2>
         <p>יותר מ־19,000 איש מקבלים ממני כלים פרקטיים מהמקום שבו המחקר והשטח נפגשים, וגם עדכון על כל פרק חדש.</p></div>
       <div class="box" id="newsBox"></div>
     </div>
   </section>
   <section class="sec" aria-label="מה כתבתם לנו">
-    <div class="sec-head"><div><p class="eyebrow">מיוטיוב ומספוטיפיי</p><h2>מה כתבתם לנו</h2></div></div>
+    <div class="sec-head"><div><h2>מה כתבתם לנו</h2></div></div>
   </section>
 </main>
 <div class="rail" id="rail"></div>
 <main class="wrap">
   <section class="sec">
-    <div class="sec-head"><div><p class="eyebrow">מהצד השני של המיקרופון</p><h2>יהודית מתארחת</h2></div>
+    <div class="sec-head"><div><h2>יהודית מתארחת</h2></div>
       <a class="btn" href="/appearances/">לכל ההופעות</a></div>
     <div class="appear" id="appear"></div>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><div><p class="eyebrow">ישבו מול המיקרופון</p><h2>אורחים שהיו כאן</h2></div></div>
+    <div class="sec-head"><div><h2>אורחים שהיו כאן</h2></div></div>
     <div class="guests" id="guests"></div>
-  </section>
-  <section class="sec">
-    <a class="bookline" href="https://book.judithkatz.me/"><img src="https://static.wixstatic.com/media/102468_732bd56a00eb486e94da2631adee551a~mv2.jpg/v1/fill/w_180,h_270,al_c,q_85/book.jpg" alt="כריכת הספר חושבים טוב" width="72" height="108" loading="lazy"><span><small>הספר של יהודית</small><b>חושבים טוב</b><i>להעז לחיות את החיים המתאימים לך</i></span><em>רב־מכר על איך מפסיקים לחכות לרגע הנכון ומתחילים לבנות חיים שמתאימים לנו, בעזרת כלים מעשיים מהפסיכולוגיה החיובית.</em><u>לפרטים על הספר ←</u></a>
   </section>
   <section class="sec">
     <a class="bookline" href="https://www.youtube.com/channel/UCxqPAF-cgfUZl2K6JW59nfA/join" target="_blank" rel="noopener"><span class="yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><small>מועדון הערוץ ביוטיוב</small><b>שומעים לפני כולם</b></span><em>חברי מועדון הערוץ ביוטיוב שומעים כל פרק 48 שעות לפני כולם.</em><u>להצטרפות למועדון ←</u></a>
@@ -1007,7 +1024,7 @@ const APPEAR_ALL='/appearances/';
 const YT_STATIC=new Set(["PRithqhLMDc", "AsbWAfBZZRw", "YJ4Rus4XdXA", "2tRy-dlihLA", "kldlnZ9pTWs", "44slki2J3gY", "01NqY7vgKJI", "0a-v4AYRGLA", "dJZqnpZkv7A", "6VtfaKVx2Cc", "Je3_hDYGbc8", "HbpXvUWjraY", "nlrhuJ4bom0", "tWmYZFQDlDI", "NAlW2RPW_qA", "6GY9p5vHor4", "CJnGjsQidys", "0FkDlvYyylI", "lSu9_ZE7XLY", "NGzFH8m6Fg0", "htQfKvJrMUQ", "P0wzBZ_78dk", "U1f5jM-dQY0", "4LXsUP-f__8", "-_SxEK7O2Ew", "_rIaj_1MhGA", "aL_QJf6cA0Y", "KMcF05g8ZYc", "sh-8Sn18ZqU", "fENWu2vP3Ao", "QmBMqMzsKkM", "eKTNsFpFH_k", "fsyAwcOTYZA", "uMXYctvK904", "mwaba031cf4", "1pDW_Mqlg-M", "8xUcu-kDQKc", "khZL8eOjHlE", "GAwZU4LOKyU", "nnGUDLuLwNc", "CG9nnKDf0gY", "DvTC4zvMAZQ", "kGhMYlNOGcI", "uS5jxlECOso", "8hAi-NCARy0", "O_k2yUyM0d4", "-dJisoYk9xU", "Uu03cLMKjp8", "HNPRGEpBMH4", "GxMEKj8hopE", "j2OzNo8stFo", "AiQiVIfoEnI", "YQGlHRmi1kM", "0doW6YwYe-o", "UUtL8Ohu0hI", "ZXAfWSiAVAc", "QY4lvbu0pQo", "W_wCT5APPJk", "D3sWH75DcUA", "DsqKZ5xEDBE", "pZLm24YvzWk", "pa8QMXYgVao", "CWCTHVGKjNk", "CtYUZO4Wyjo", "lmMYKXdOVSA", "cJAqFirwkwY", "mzVcfEVQAms", "W2dTPy1hsMA", "ACQ7FP6EdYM", "nulh6wndjjU", "3_5Kk8tJTbI", "f1ro0O0NBMc", "zFbTaWMJEkc", "Vgp9yJJbXow", "3-VSJQRGBaY", "QxqRI29xE8I", "TLc-YNd3ya8", "V-aKSdzxcVo", "bXdCdPwoBIo", "4c_PQOsVBhw", "IEhrfrxtf1Q", "Lh1nb6DqWiM", "WWWlGzwSuUQ", "esbQ4Iuc8DA", "g_YrMO1OMrg", "z9iuum48XWw", "ZDPvl5zRGo4", "hj8eVanaTB8", "7bfOvICvxAE", "JOUCPsuC6c4", "dY6m1XLjdSk", "zmarOI7sc1w", "IbHzip-dEMs", "4donun_9VJk", "eNNmGjnDnsg", "yfsYVhkef_4", "vTtII3Xt23g", "PhkXTnvZPPk", "6FlazlwVvBs", "LJ4m_FQmxSU", "3r0voF-wUlo", "TOaiGiy7k58", "z7ASKIxOTTE", "ThTUwI8eR1U", "KcgSx_ZppXM", "pAE-gpptcbk", "W0b9yB0iw_c", "jIroqhIZvqk", "xw2H9p8ruXM", "HmNlY3t46bo", "YyeJzTWEVcc", "2o3RcymYACw", "PM930D14hwo", "RCtbULjG99w", "fLGXszncabA", "Vnd1cfk18YA", "TK4NNEy4Y30", "Q16o1ex4rwY", "m_qQ-uJ70o0", "8meTTVLqJx8", "xrZDmujJaZw", "SdBMVviFciY", "dkThOstTs4o", "2FHv6fGtDiw", "wzAFvLTIZ48", "Rto4k05HkQs", "NBaSdfEtYZo", "-BwnJ4J70X4", "n00mfhvoThc", "seT2P-gby_A", "Saq3yTHAz7Q", "XLXflA86BJU", "XklzyoiRucs", "evIw6XDJYS4", "fdd0031V0sU", "iTm077JaMQM", "mhgsUNvXa1s", "FkBqCj5ULdU", "XRgPV1qoiH8", "wrwTktjUe_U", "t8G8lFOXwS4", "5I_byvgnMhA", "nI6gDZJd1bA","rS9fPNv2A04"]);
 
 const TOPN=[81,1,27,25,43];
-const PHOTOS=[["hero/setup.mp4", "מאחורי הקלעים", 0, "ככה מקימים את הסט", "38% 50%", 8100], ["hero/h12.jpg", "יהודית כץ", 0, "מאחורי המיקרופון", "50% 35%"], ["hero/h72.jpg", "", 198, "", "50% 40%"], ["hero/engel2.jpg", "", 147, "", "50% 28%"], ["hero/h9.jpg", "מסיבת הפודקאסט", 0, "2024", "50% 40%"], ["hero/shapira.jpg", "", 157, "", "50% 30%"], ["hero/h76.jpg", "", 193, "", "22% 50%"], ["hero/h44.jpg", "", 188, "", "50% 40%"], ["hero/h64.jpg", "", 178, "", "28% 45%"], ["hero/h47.jpg", "", 171, "", "50% 35%"], ["hero/h14.jpg", "יהודית כץ", 0, "מאחורי המיקרופון", "50% 12%"]];
+const PHOTOS=[["/hero/setup.mp4", "מאחורי הקלעים", 0, "ככה מקימים את הסט", "38% 50%", 8100], ["/hero/h12.jpg", "יהודית כץ", 0, "מאחורי המיקרופון", "50% 35%"], ["/hero/h72.jpg", "", 198, "", "50% 40%"], ["/hero/engel2.jpg", "", 147, "", "50% 28%"], ["/hero/h9.jpg", "מסיבת הפודקאסט", 0, "2024", "50% 40%"], ["/hero/shapira.jpg", "", 157, "", "50% 30%"], ["/hero/h76.jpg", "", 193, "", "22% 50%"], ["/hero/h44.jpg", "", 188, "", "50% 40%"], ["/hero/h64.jpg", "", 178, "", "28% 45%"], ["/hero/h47.jpg", "", 171, "", "50% 35%"], ["/hero/h14.jpg", "יהודית כץ", 0, "מאחורי המיקרופון", "50% 12%"]];
 
 </script>
 <script>
@@ -1184,7 +1201,7 @@ function renderStart(r){
   if(r&&!S.done[r.key]&&(S.pos[r.key]||0)>20){
     var pct=r.mins?Math.min(100,Math.round(S.pos[r.key]/(r.mins*60)*100)):0;
     h='<p class="eyebrow">ברוכים השבים</p><h2>להמשיך מאיפה שעצרת</h2><div class="resume"><button class="play" data-play="'+esc(r.key)+'" aria-label="המשך האזנה">'+ICON.play+'</button><div class="t"><small>'+esc(numLabel(r))+(r.guest?' · '+esc(r.guest):'')+' · נשארו בערך '+Math.max(1,Math.round(r.mins-S.pos[r.key]/60))+' דק׳</small><b>'+esc(r.title)+'</b><div class="pg"><i style="width:'+pct+'%"></i></div></div><button class="btn" data-open="'+esc(r.key)+'">לעמוד הפרק</button></div>';
-  } else if(!S.last&&!Object.keys(S.done).length){
+  } else if(false){
     var cards=START.map(function(x){var e=byNum(x[0]);if(!e)return '';return '<button class="rec" data-open="'+esc(e.key)+'">'+ph(e,e.guest||numLabel(e))+'<div class="tx"><small>'+esc(numLabel(e))+(e.guest?' · '+esc(e.guest):'')+'</small><b>'+esc(e.title)+'</b><span>'+esc(x[1])+'</span></div></button>'}).join('');
     h=cards?'<p class="eyebrow">חדשים בחושבים טוב?</p><h2>שלושה פרקים להתחיל בהם</h2><div class="recs">'+cards+'</div>':'';
   }
@@ -1255,8 +1272,9 @@ var feelSel=null;
 function renderFeel(){
   $('feel').innerHTML=FEEL.map(function(f){return '<button data-feel="'+f.id+'" aria-pressed="'+(feelSel===f.id)+'">'+esc(f.name)+'</button>'}).join('');
   var f=FEEL.filter(function(x){return x.id===feelSel})[0];
-  $('recs').innerHTML=f?f.eps.map(function(r){var e=byNum(r[0]);if(!e)return '';
-    return '<button class="rec" data-open="'+esc(e.key)+'">'+ph(e,e.guest||numLabel(e))+'<div class="tx"><small>'+esc(numLabel(e))+(e.guest?' · '+esc(e.guest):'')+'</small><b>'+esc(e.title)+'</b><span>'+esc(r[1])+'</span></div></button>'}).join(''):'';
+  $('recsHint').textContent=f?'':'לא בטוחים? הנה שלושה פרקים טובים להתחלה:';
+  $('recs').innerHTML=(f?f.eps:START).map(function(r){var e=byNum(r[0]);if(!e)return '';
+    return '<button class="rec" data-open="'+esc(e.key)+'">'+ph(e,e.guest||numLabel(e))+'<div class="tx"><small>'+esc(numLabel(e))+(e.guest?' · '+esc(e.guest):'')+'</small><b>'+esc(e.title)+'</b><span>'+esc(r[1])+'</span></div></button>'}).join('');
 }
 function renderLatest(){
   var e=EPS[0];if(!e)return;
@@ -1467,7 +1485,7 @@ loadFeed().then(function(live){var oe=openKey&&byKey(openKey);EPS=live;LIVE=true
     const right=lect.length?'<div class="evcol"><h3>הרצאות קרובות</h3><ul class="evlist">'+lect.slice(0,4).map(e=>
       '<li><a href="'+esc(e.url)+'" target="_blank" rel="noopener"><span class="d">'+dm(e.date)+'</span><span><b>'+esc(e.title)+'</b><small>'+esc(e.place)+'</small></span><u>לכרטיסים ←</u></a></li>').join('')+'</ul><a class="evall" href="'+esc(j.all)+'" target="_blank" rel="noopener">לכל האירועים ←</a></div>':'';
     const s=document.getElementById('evSec'); s.hidden=false;
-    s.innerHTML='<div class="sec-head"><div><p class="eyebrow">אירועים קרובים</p><h2>להיפגש מחוץ לאוזניות</h2></div></div><div class="evgrid">'+(left?'<div>'+left+'</div>':'')+right+'</div>';
+    s.innerHTML='<div class="sec-head"><div><h2>להיפגש מחוץ לאוזניות</h2></div></div><div class="evgrid">'+(left?'<div>'+left+'</div>':'')+right+'</div>';
   }).catch(()=>{});
 })();
 </script>
