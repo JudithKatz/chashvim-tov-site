@@ -59,6 +59,61 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .hero .proof{margin-top:30px;font-family:var(--h);font-size:15px;color:var(--onDark2);display:flex;flex-wrap:wrap;gap:6px 22px}
 .hero .proof b{color:var(--peach);font-weight:800}
 
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .dl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:var(--h);font-weight:700;font-size:15px;color:var(--onDark);text-decoration:underline;text-underline-offset:4px}
+/* wall */
+.wall{overflow:hidden;margin-top:48px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wall .row{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
+.wall:hover .row{animation-play-state:paused}
+.wall img{height:300px;width:auto;border-radius:14px;object-fit:cover}
+@media (max-width:760px){.wall img{height:200px}}
+@media (prefers-reduced-motion:reduce){.wall .row{animation:none}.wall{overflow-x:auto}}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-start}
+.drawer[hidden]{display:none}
+.drawer .bg{position:absolute;inset:0;background:rgba(20,4,26,.6)}
+.drawer .pane{position:relative;width:min(720px,100%);height:100%;overflow-y:auto;background:var(--cream);color:var(--ink);box-shadow:0 0 60px rgba(0,0,0,.35);animation:dIn .28s ease-out}
+@keyframes dIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.pane .hd{background:var(--aub);color:var(--cream2);padding:34px 32px 28px;position:relative}
+.pane .hd .x{all:unset;cursor:pointer;position:absolute;top:14px;left:16px;font-family:var(--h);font-weight:800;color:var(--cream2);padding:6px 10px}
+.pane .hd .x:focus-visible{outline:3px solid var(--gold)}
+.pane .hd .w{font-family:var(--h);font-weight:700;font-size:14px;color:var(--peach)}
+.pane .hd h2{font-size:clamp(34px,5vw,50px);font-weight:900;margin:8px 0 6px;color:#fff}
+.pane .hd p{margin:0;font-family:var(--h);font-weight:500;font-size:19px;color:var(--onDark2)}
+.pane .bd{padding:28px 32px 40px}
+.pane .bd h3{font-size:22px;font-weight:900;margin:30px 0 10px}
+.pane .bd p{margin:0 0 12px;font-size:18px}
+.pane .bd ul{margin:0;padding-inline-start:22px;font-size:18px}
+.pane .bd li{margin:4px 0}
+.pane .media{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;margin-top:6px}
+.pane .media iframe,.pane .media img{width:100%;height:100%;border:0;object-fit:cover;display:block}
+.pane .when{background:var(--cream2);border-inline-start:4px solid var(--peach);padding:12px 16px;border-radius:8px;font-size:17px;margin:18px 0 0}
+.pane blockquote{margin:0 0 14px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.pane blockquote p{margin:0;font-size:17px}
+.pane blockquote cite{display:block;margin-top:8px;font-style:normal;font-family:var(--h);font-weight:700;font-size:14px;color:var(--ink2)}
+.pane .cta{position:sticky;bottom:0;background:var(--cream);border-top:1px solid var(--line);padding:14px 32px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pane .cta .add{all:unset;cursor:pointer;font-family:var(--h);font-weight:800;font-size:16px;border-radius:999px;padding:12px 22px;background:var(--aub);color:var(--cream2)}
+.pane .cta .add[aria-pressed="true"]{background:#2E7D4F}
+.pane .cta a{font-family:var(--h);font-weight:700;font-size:15px}
+/* public events */
+.pub{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;margin-top:34px;align-items:start}
+@media (max-width:860px){.pub{grid-template-columns:1fr}}
+.pub ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pub li a{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.pub li .d{font-family:var(--h);font-weight:900;font-size:22px;color:var(--aub)}
+.pub li b{font-family:var(--h);font-weight:800;font-size:19px;display:block}
+.pub li span{font-size:15px;color:var(--ink2)}
+.pub li i{font-style:normal;font-family:var(--h);font-weight:800;font-size:15px;background:var(--aub);color:var(--cream2);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.pub li a:hover b{text-decoration:underline}
+.pubcard{background:var(--aub);color:var(--cream2);border-radius:var(--r);padding:26px}
+.pubcard h3{font-size:24px;font-weight:900;color:#fff}
+.pubcard p{color:var(--onDark2);margin:8px 0 0}
+.pubcard ul{border-top-color:var(--lineD);margin-top:14px}
+.pubcard li a{border-bottom-color:var(--lineD)}
+.pubcard li .d{color:var(--peach)}
+.pubcard li span{color:var(--onDark2)}
+.pubcard li i{background:var(--peach);color:#2A1206}
+
 /* logos */
 .logos{background:var(--paper);padding:44px 0 40px;border-bottom:1px solid var(--line)}
 .logos p{font-family:var(--h);font-weight:700;font-size:15px;color:var(--ink2);text-align:center;margin:0 0 22px}
@@ -238,12 +293,12 @@ footer a{color:var(--onDark2)}
 <header class="top"><div class="wrap">
   <a class="brand" href="https://www.judithkatz.me/">יהודית כץ</a>
   <nav aria-label="ניווט בעמוד">
-    <a href="#finder">מה מתאים לכם</a><a href="#catalog">ההרצאות</a><a href="#formats">דרכי עבודה</a><a href="#faq">שאלות</a><a href="#kit">למארגנים</a>
+    <a href="#finder">מה מתאים לכם</a><a href="#catalog">ההרצאות</a><a href="#formats">דרכי עבודה</a><a href="#public">הרצאות פתוחות</a><a href="#faq">שאלות</a><a href="#kit">למארגנים</a>
   </nav>
 </div></header>
 
 <section class="hero">
-  <img src="media/stage.jpg" alt="יהודית כץ על במה מול אולם מלא">
+  <video id="heroV" src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline autoplay preload="auto" aria-label="יהודית כץ מרצה מול קהל"></video>
   <div class="wrap">
     <h1>הרצאות וסדנאות לארגונים</h1>
     <p class="sub">מחקר, סיפורים וכלים מעשיים שעוזרים לאנשים ולצוותים לקבל החלטות, להסתגל לשינוי ולעבוד טוב יותר בלי להישחק.</p>
@@ -251,6 +306,7 @@ footer a{color:var(--onDark2)}
       <a class="btn solid" href="#finder">מה הארגון שלכם צריך עכשיו?</a>
       <a class="btn" href="https://wa.me/972505260526?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A6%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%A8%D7%A6%D7%90%D7%94%20%D7%A9%D7%9C%20%D7%99%D7%94%D7%95%D7%93%D7%99%D7%AA%20%D7%9C%D7%90%D7%A8%D7%92%D7%95%D7%9F%20%D7%A9%D7%9C%D7%A0%D7%95" target="_blank" rel="noopener">לדבר עם ניצן בוואטסאפ</a>
     </div>
+    <a class="dl" href="media/judith-katz-catalog-2026.pdf" download="יהודית כץ - קטלוג לארגונים 2026-2027.pdf">להורדת הקטלוג המלא (PDF)</a>
     <div class="proof"><span><b>1,000+</b> הרצאות וסדנאות</span><span>רב-המכר <b>״חושבים טוב״</b></span><span><b>״פודקאסט השנה״</b> 5 שנים ברציפות</span></div>
   </div>
 </section>
@@ -304,14 +360,8 @@ footer a{color:var(--onDark2)}
     </div>
   </div>
   <div class="wrap">
-    <div class="strip">
-      <img src="media/l6.jpg" alt="יהודית על במת כנס מעצבי מוצר" loading="lazy" style="object-position:50% 25%">
-      <img src="media/l10.jpg" alt="הרצאה במובילאיי" loading="lazy">
-      <img src="media/l31.jpg" alt="קהל גדול באולם" loading="lazy">
-      <img src="media/l21.jpg" alt="יהודית בוועידת המחר של ישראל היום" loading="lazy">
-      <img src="media/l17.jpg" alt="הרצאה בוויקס" loading="lazy" style="object-position:50% 35%">
-    </div>
-    <p class="cred">צילום הבמה: פלג אלקלעי</p>
+    <div class="wall" aria-label="רגעים מהרצאות"><div class="row" id="wall"></div></div>
+    <p class="cred" style="text-align:center">חלק מצילומי הבמה: פלג אלקלעי</p>
   </div>
 </section>
 
@@ -346,6 +396,16 @@ footer a{color:var(--onDark2)}
     <h2>רוצים להתרשם לפני?</h2>
     <p class="lede">הרצאות TEDx, קטעים מטלוויזיה ומהרצאות. לחיצה פותחת את הסרטון כאן.</p>
     <div class="vids" id="vids"></div>
+  </div>
+</section>
+<section class="sec" id="public" style="background:var(--paper)">
+  <div class="wrap">
+    <h2>הרצאות פתוחות לקהל</h2>
+    <p class="lede">רוצים לשמוע את יהודית לפני שמזמינים לארגון? אפשר לבוא להרצאה פתוחה, או לשיחה מול קהל בסדרה ״חושבים טוב לייב״.</p>
+    <div class="pub">
+      <ul id="pubList"><li style="padding:16px 0;color:var(--ink2)">טוען את ההרצאות הקרובות…</li></ul>
+      <div class="pubcard" id="pubSeries"><h3>חושבים טוב לייב בירושלים</h3><p>שיחות מול קהל עם אורחים, בבית העם בירושלים.</p></div>
+    </div>
   </div>
 </section>
 <div class="vbox" id="vbox" hidden role="dialog" aria-modal="true" aria-label="סרטון"><div class="in"><button type="button" id="vclose">סגירה ✕</button><iframe id="vframe" title="סרטון" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>
@@ -408,6 +468,7 @@ footer a{color:var(--onDark2)}
       <div class="kcard"><h3>תמונות להזמנה ולפרסום</h3><p>לחיצה פותחת את התמונה בגודל מלא להורדה.</p>
         <div class="shots"><a href="media/l6.jpg" download><img src="media/l6.jpg" alt="יהודית על במה, צילום פלג אלקלעי" loading="lazy" style="object-position:50% 20%"></a><a href="media/l21.jpg" download><img src="media/l21.jpg" alt="יהודית מרצה" loading="lazy"></a><a href="https://book.judithkatz.me/media/judith-about.jpg?v=106" download target="_blank" rel="noopener"><img src="https://book.judithkatz.me/media/judith-about.jpg?v=106" alt="פורטרט של יהודית" loading="lazy"></a></div>
       </div>
+      <div class="kcard"><h3>הקטלוג המלא</h3><p>כל ההרצאות ועולמות התוכן בקובץ אחד, להעברה למקבלי ההחלטות.</p><a class="copy" href="media/judith-katz-catalog-2026.pdf" download="יהודית כץ - קטלוג לארגונים 2026-2027.pdf" style="text-decoration:none">להורדת הקטלוג (PDF)</a></div>
       <div class="kcard"><h3>רשימה טכנית</h3><ul>
         <li>פרונטלי: מסך או מקרן עם חיבור HDMI, מיקרופון אלחוטי, ומים על הבמה.</li>
         <li>יהודית מגיעה כ-45 דקות לפני לבדיקה טכנית.</li>
@@ -424,6 +485,7 @@ footer a{color:var(--onDark2)}
   <span><a href="https://www.judithkatz.me/">judithkatz.me</a> · <a href="https://podcast.judithkatz.me/">הפודקאסט</a> · <a href="https://book.judithkatz.me/">הספר</a> · <a href="mailto:office@judithkatz.me">office@judithkatz.me</a> · 050-5260526</span>
 </div></footer>
 
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="bg" data-dclose="1"></div><div class="pane" id="pane"></div></div>
 <div class="tray" id="tray" hidden><b id="trayN">0</b><span>בבקשה שלכם</span><button type="button" id="trayGo">לסיום הבקשה</button></div>
 
 <script>
@@ -450,6 +512,26 @@ const L=[
  {id:'elephant',w:'w5',t:'לדבר על הפיל שבחדר',s:'איך להתכונן לשיחות שהופכות לנו את הבטן?',d:'הדנ״א של שיחות קשות לפי חוקרי הרווארד, ואיך עוברים מתפיסת מלחמה לתפיסת למידה.',what:['מה הופך שיחה קשה לקשה','להתכונן לשיחה עם כמה שאלות פשוטות','תרגול שיחות קשות'],pop:0,need:{talk:5,team:2},occ:{mgr:4},when:'פופולרית למנהלים לפני סבב הערכות, שיחות שכר או שינויים בצוות'},
  {id:'feedback',w:'w5',t:'אנחנו צריכים לדבר',s:'מדריך למבקר ולמבוקר בעולם של דעות',d:'איך להפוך את הרגע הלא נעים של קבלת ביקורת לרגע של צמיחה, ואיך לתת משוב שבאמת מקדם.',what:['להפריד בין תוכן הביקורת לסגנון','לזהות תגובות אוטומטיות לביקורת','לתרגל מתן משוב אפקטיבי'],pop:0,need:{talk:5,team:1},occ:{mgr:3},when:'פופולרית לפני עונת משובים'},
  {id:'favor',w:'w5',t:'תעשו לי טובה',s:'איך לגרום לאנשים לעזור לכם (כי הם רוצים)?',d:'מה באמת מניע אנשים להירתם, ואיך מבקשים עזרה בצורה ברורה ואמיצה בלי לשרוף את היחסים.',what:['מה מניע אנשים לעזור','תבנית קצרה לבקשה אפקטיבית','מנהיגות בלי סמכות'],pop:0,need:{team:5,talk:2},occ:{conf:1},when:'פופולרית לצוותים שעובדים בין מחלקות'}];
+const X={
+ flex:{long:['גמישות פיזית היא היכולת לנוע בחופשיות, להתכופף בלי להישבר. גמישות מנטלית היא אותו דבר, רק בתוך הראש: להחליף זווית, להתנסות, להגיב אחרת, ולא להיבהל כשהמציאות שוב משנה תוכניות.','עולם העבודה של היום הוא שיעור יוגה בלי חימום. טכנולוגיות מחליפות שיטות, תפקידים נולדים ונעלמים, והמוח שלנו, שאוהב ודאות, מגיב ביותר דאגה, יותר כיבוי שריפות, או בקיפאון. בהרצאה נחדד את מעגל ההשפעה, נלמד לעצב תפקיד בצעדים יומיומיים, ונעבור לניסויים קטנים: מהלך אחד שאפשר לבדוק השבוע, ללמוד ממנו ולשפר.'],vid:'l7bv6WwfEmg',img:'l6',q:[['The Circle of Influence and Startup Mindset were such perfect examples to share with our managers. You made them both relatable and actionable, offering real tools managers can take back to their teams tomorrow morning.','Tamar Rapaport-Dagim, COO & CFO, Amdocs']]},
+ decide:{long:['עם מי להתחתן? איפה לגור? במה לעבוד? וכמובן ההחלטה הנוראית מכולן: מה להזמין לצהריים. ההחלטות שנקבל בכל רגע יקבעו מה נעשה, איך נחיה, ומי נהיה בסופו של דבר.','ואנחנו מחליטים במרחב בעייתי: חוסר ודאות, רגש מול שכל, עייפות, לחצים והשוואות. בהרצאה נגלה מה מייחד את מי שמחליטים טוב, לאילו מלכודות מחשבתיות אנחנו נופלים שוב ושוב, ואיך מקבלים החלטות מהירות, הגיוניות ומאושרות יותר.'],vid:'9JRJKoZQ88Q',img:'l0',q:[['תודה על הרצאה מרתקת, מעשירה ומעל הכל פרקטית. היכולת לגעת בהטיות השונות, להסביר את המקור שלהן ולהדגים אותן באופן שמפיל אסימונים מאפשרת לכל משתתף לזהות את עצמו.','מירי חסון, סטרטסיס'],['יהודית התאימה את ההרצאה בדיוק למה שביקשנו. קיבלנו כלים וחומר למחשבה, והתגובות היו חיוביות מאוד.','אראל שרף, Dropbox'],['העובדים מצאו אותה מעניינת ורלוונטית לחייהם האישיים והעסקיים. המשובים שקיבלנו היו מצוינים.','עדי אוצ׳ניק, HP Scitex']]},
+ super:{long:['כשהיינו קטנים לימדו אותנו לתקן חולשות ולהיות טובים בהכול. לוקח זמן להבין שבתחרות הזאת תמיד נהיה פחות. המחקרים מוכיחים מזמן: עבודה על החולשות לא הופכת אותנו למצטיינים או למאושרים, וטיפוח החוזקות דווקא כן.','רוב האנשים לא יודעים לענות מה מקפיץ אותם מהמיטה ומעניק להם אנרגיה. בהרצאה נפסיק להתיישר לפי קריטריון אחד, נזהה את כוחות העל שלנו, ונתחיל להסתכל על עצמנו ועל אחרים דרך חוזקות.'],img:'l21',q:[['הרצאה מרתקת עם כלים פרקטיים על איך להשתמש בחוזקות שלנו, וגם מהי בכלל חוזקה. אינטראקטיבית וסוחפת, עם המון דוגמאות, מחקרים והתנסות עצמית. הייתי מזמינה אותה שוב.','אורי אמיר, Redefine Meat'],['אני, שבדרך כלל בודקת את עצמי דרך ״מה לשפר בי?״, מצאתי את עצמי בוחנת מה כן קיים בי, מה חזק ומה כבר טוב.','חן, מכבי שירותי בריאות'],['לשעה אחת התנתקנו כולנו מהניידים ופשוט היינו שם לגמרי.','מורן יונגר, Targetcall']]},
+ voice:{long:['יש לנו המון מחשבות אוטומטיות: ״ככה זה צריך להיות״, ״אנשים הם כאלה וכאלה״, ״למה אני תמיד כזה״. אנחנו שולפים אותן כל כך מהר, שלא שמים לב איך ברגע כתבנו סיפור, לפעמים דוקומנטרי ולא פעם מדע בדיוני.','המשקפיים שדרכם אנחנו רואים את העולם יכולים לקדם אותנו, אבל גם לתקוע אותנו במקומות שלא רצינו להיות בהם. בהרצאה נלמד לזהות מחשבות מזיקות, להטיל בהן ספק ולנקות את זגוגיות המשקפיים.'],vid:'LzucsuSE0Rk',img:'l12',q:[['יהודית הרצתה אצלנו לצוות גלובלי של 50 איש. ההרצאה הייתה מרתקת, סוחפת, קלילה ומתאימה לכולם.','ליאת, Facebook'],['בדיוק מה שחיפשנו: שילוב של למידה אישית עם השתתפות וחשיבה של העובדים. הדוגמאות היו אמיתיות, מלוות בהומור, עם כלים פרקטיים ליומיום.','אורלי מלכה, משרד הבריאות'],['הרצאה שפותחת אפיקי מחשבה חדשים, וגרמה לנו להסתכל על ההתנהגויות, הרגשות והמחשבות שלנו מזווית אחרת ומרעננת.','רמה פיליפס, אסותא']]},
+ happy:{long:['כמה קל לדבר על משימות, פוליטיקה ורכילות, וכמה קשה לעצור ולשאול איך אנחנו באמת חיים. איך זה שאנחנו מסמנים ״וי״ על הכול ועדיין מרגישים שמשהו חסר?','ספוילר: חיפשנו אושר במקומות הלא נכונים. אין טעם לרדוף אחריו, צריך לטפח אותו בפעולות קטנות ובהרגלים יומיומיים. במפגש נצלול לפסיכולוגיה החיובית, ננפץ מיתוסים ונאסוף כלים שמתחילים לעבוד כבר מחר.'],vid:'7afqGbP_qiQ',img:'l31',q:[['הצטיידנו בכלים פרקטיים להגברת תחושת האושר ביומיום, בעבודה ובבית. שמחנו לראות קהל גדול ששבר שגרת עבודה מהבית והגיע למשרד.','עילית, סימנס תוכנה'],['באופן אישי התחלתי לתרגל אתמול עם הילדים את הכרת התודה. נראה לי שזה יהפוך לטקס קבוע בארוחת הערב.','ענבל בר סיני, Allscripts'],['בתור ארגון שעוסק בקניין רוחני, הבנו שאמנם אין לאושר ״פטנט״, אבל בהחלט אפשר לשנות הרגלים.','תמר, קבוצת לוצאטו']]},
+ meaning:{long:['משמעות היא המשהו החמקמק שיכול לגרום לנו לקפוץ מהמיטה בשמחה, או לא לצאת ממנה בכלל. איך זה שרופאה יכולה להרגיש חוסר משמעות בעבודה, בעוד המנקה לידה מרגישה תחושת שליחות?','בהרצאה נחקור איך אנחנו מוצאים ויוצרים משמעות, איך ארגונים יכולים להעניק לעובדים תחושת משמעות (ואיך הם עלולים לפגוע בה), ומה עשו הארגונים הגדולים בעולם כשהמצב היה ממש קשה.'],img:'l10',q:[['כבר לאחר ההרצאה שמעתי מנהלים ומנהלות משתמשים בטרמינולוגיה שיהודית הציגה.','אלה, אדמה מכתשים'],['שעה שונה ומעוררת מחשבה, שהשאירה אותנו עם תובנות על שגרת היומיום שלנו בעבודה. אני ממליץ בחום לכל ארגון.','אביחי בליצקי, מנהל שיווק, מלם תים'],['הפתיחה הייתה מרגשת. הקהל היה מגוון מאוד, וכולם הקשיבו קשב רב והיו מרותקים.','מלי, מועצה אזורית גוש עציון']]},
+ notordered:{long:['״אפשר ליטול מאיתנו הכול, כמעט, חוץ מדבר אחד: את החופש להחליט איך להגיב למצבי החיים שלנו״ (ויקטור פראנקל). גמישות נפשית היא היכולת לנהל את עצמנו מבפנים כשהמציאות בחוץ היא לא זאת שהזמנו.','במפגש נדבר וגם נתרגל יחד כלים ומחקרים שמחזקים אותנו בזמנים מאתגרים: איך ליצור רגיעה בתוך הסערה, לתת מקום למה שמרגישים לצד הצורך לתפקד, ולמה הכאן והעכשיו הוא עוגן שכדאי לחזור אליו.'],img:'l30',q:[['ההרצאה הייתה מעניינת, מעשירה ויישומית, וזכתה למשובים מצוינים מעובדי תנובה. רכשנו כלים פשוטים ויעילים לחיזוק יכולת ההתמודדות בתקופה מורכבת.','יפית מרכדו קטן, מנהלת פיתוח ארגוני, מטה תנובה'],['העובדים תרגלו, שיתפו ויצאו מחוזקים אחרי 60 דקות.','דניאל טאבין רותם, Redis Labs'],['ההרצאה של יהודית פשוט מעוררת השראה. היא מספקת כלים פרקטיים להתמודדות עם אירועי חיים שונים.','נמרוד, Check Point (הרצאה באנגלית לעובדים באסיה)']]},
+ battery:{long:['יש צוותים שלא נדרשים רק ״להחזיק מעמד״ בתקופות לחץ, אלא להמשיך לספק ביצוע גבוה, דיוק ועמידה בציפיות. הבעיה היא שלחץ מתמשך לא תמיד נראה כמו משבר: לפעמים הוא נראה כמו עייפות מצטברת, פחות רוחב פס וירידה שקטה בחדות.','בהרצאה נבחן מה קורה למוח כשהציפייה לתפקוד מלא חוזרת לפני שהקיבולת חזרה, ונציע כלים ניהוליים פרקטיים: צמצום עומס מיותר, יצירת איי שליטה והסרת חיכוך שמאט אנשים טובים.'],img:'l26',q:[['תודה על שעה של נשימה, ורגע עצרנו את טרפת היומיום ונתת לנו כלים להתמודדות.','דנית, קמהדע']]},
+ procr:{long:['כשאנשים מגיעים להרצאה על דחיינות, יש דבר שרק אני יודעת: שבוע לפני, אף אחד לא קנה כרטיס. יום לפני, 110 כרטיסים. ובערב ההרצאה, מיליון הודעות כי נגמרו הכרטיסים. מי מבקש? הדחיינים, כמובן.','דחיינות כרונית פוגעת בביצועים ומורידה את הביטחון. זו הרצאה פרקטית על כל מה שהבטחתם ולא קרה, עם השיטות הכי יעילות מהמחקר ומהשטח, העמוקות, המצחיקות, ואלה שלא ישאירו לכם ברירה אלא לעשות. ועכשיו.'],vid:'sRBeuSFHI1Q',img:'l17',q:[['הרצאה מרתקת ופרקטית, עם מגוון כלים שעוזרים לצאת ממעגל הדחיינות. שיטות שכבר התחלנו להטמיע ביום-יום שלנו.','Mixtiles'],['מעבר לתוכן המעולה, יש משהו בדרך שבה יהודית מעבירה אותו שגורם לניצוץ להידלק בעיניים של המאזינים.','מועדון האושר']]},
+ time:{long:['זמן הוא המשאב היקר ביותר, יותר מכסף. כסף אפשר להפסיד ולהרוויח מחדש, אבל זמן שעבר לא יחזור. ובכל זאת, אנחנו קמצנים בכסף ונדיבים בזמן.','הסיפור של ניהול זמן לא מתחיל בלחסוך עשר דקות בין פגישות, אלא בשאלה איך אנחנו חיים ולמה אנחנו בוחרים להקדיש את עצמנו. במפגש נלמד לחשוב כמו מקצוענים, להגיד ״לא״ מהסיבות הנכונות, ולהשקיע זמן במה שחשוב באמת.'],vid:'Gv5XEMp8qlY',img:'l32',q:[]},
+ habit:{long:['אתם קמים, מצחצחים שיניים, מכינים קפה ומתניעים את הרכב, הכול על אוטומט. הרגלים מכתיבים 47% מהפעולות שלנו, כל כך הרבה שכדאי לעצור ולבדוק איך הם מעצבים אותנו.','הרגלים נפלאים ונוראיים מאותה סיבה: כל מה שלימדנו אותם, הם פשוט יעשו. בהרצאה נלמד איך משנים הרגל ישן, יוצרים חדש, ועושים שינוי שמחזיק ויהפוך בהדרגה לטייס האוטומטי החדש.'],img:'l0',q:[['ההרצאה נתנה נקודת מבט חדשה על נושא ההרגלים וכיצד אפשר להחליף אותם בשגרה שטובה לנו יותר. לא יכולים לחכות להרצאה הבאה.','טלי שחם, Yes-פלאפון-בזק בינלאומי']]},
+ mind:{long:['אנחנו עובדים עשר שעות ביום, מג׳נגלים בין התראות לדאגות, בין ילדים לחובות, ואפילו לאכול כמו בני אדם אין לנו זמן. מעבדות המחקר ברחבי העולם חושפות שלתרגול מיינדפולנס יש השפעות מרהיבות: יותר אושר, פחות לחץ, יותר ריכוז.','מיינדפולנס הוא תרגול פשוט אבל לא קל: לכוון את תשומת הלב לכאן ולעכשיו, בסקרנות וללא שיפוטיות. בהרצאה נבין מה קורה במוח ונתרגל יחד בדרכים מגוונות.'],img:'l12',q:[['בשעה אחת הצלחת להתחבר לעובדים ולהעביר תכנים משמעותיים, כולל תרגול מודרך קצר ואפקטיבי. המדד הכי מדויק היה העלייה במספר המשתתפים בזום במהלך השעה.','ליאת עדי-בר, ראש תחום רווחה, הדרכה ופיתוח עובדים, הטכניון'],['בזכותך הצלחתי לעשות 2 דקות מיינדפולנס, מה שלא סבלתי מעולם.','מגי עזר, Pfizer']]},
+ write:{long:['למה אנחנו מרגישים צורך לדבר על החוויות שלנו, על מה שכבר עברנו ממילא? כי אנחנו זקוקים לסיפור. סיפורים עוזרים לנו להבין את עצמנו, למצוא משמעות וגם לשחרר.','זו לא סדנה לכתיבת רומן, אלא כתיבה של עצמנו. המחקר מגלה שכתיבה עוזרת לפרוק מתח, ליצור תחושת קוהרנטיות ולקבל פרספקטיבה על המחשבות האוטומטיות שלנו. בסדנה פרקטית נתרגל יחד כתיבה מבפנים.'],img:'l26',q:[['אני מופתע מאוד מהדברים שהצלחתי להגיע אליהם בכמה תרגילים קצרים. אין ספק שנפלו אצלי כמה אסימונים.','משתתף בסדנת כתיבה']]},
+ elephant:{long:['אם זה לא היה כל כך קשה, כבר היינו מדברים על זה. אז אנחנו דוחים את השיחה, מתפשרים, ובסוף זה מתפוצץ: הטונים עולים, האשמות נורות, והמצב באמת מחמיר. שיחות קשות מחכות לנו במשרד, בארוחת שישי ובפינת הקפה.','חוקרים מהרווארד פיצחו את המפתח: כל השיחות הקשות קשות מאותה סיבה, כי הן נוגעות עמוק בשאלות כמו ״מי אני?״. במפגש נלמד מה הופך שיחה לקשה, איך מתכוננים אליה, ואיך עוברים מתפיסת מלחמה לתפיסת למידה.'],img:'l10',q:[]},
+ feedback:{long:['דמיינו מציאות שבה לא הייתם מקבלים ביקורת מאף אחד, אף פעם. נשמע כיף? המוח מגיב לביקורת כאילו היא איום ממשי, והפחד ממנה משאיר כישרונות במגירה. אבל בלי ביקורת, איך נתפתח?','במפגש נחשוף את המנגנונים הפסיכולוגיים ואת הכלים הפרקטיים: איך לקבל ביקורת בצורה בונה, להפריד בין התוכן לסגנון, ואיך לתת משוב שבאמת מקדם את האחר.'],img:'l21',q:[['הרצאה מלאת ערך ומדויקת עבורנו, בדיוק בזמן, רגע לפני סיכומי שנה וההערכות השנתיות בבנק. קיבלנו כלים ישימים ומשמעותיים.','יערה, בנק הפועלים']]},
+ favor:{long:['כולנו צריכים עזרה כדי להזיז דברים בעבודה. אבל יש אנשים שתמיד נענים להם בחיוך, ויש כאלה שצריכים ״לרדוף״ אחרי כל דבר. האמת היא שרוב האנשים לא מתנגדים לעזור, הם מתנגדים לתחושה שמפעילים אותם.','בהרצאה נחליף את השאלה ״איך גורמים לאנשים לעשות?״ בשאלה ״איך בונים תנאים שבהם אנשים רוצים להיות איתכם על המגרש?״, ונלמד לבקש עזרה בצורה ברורה ואמיצה, בלי מניפולציות ובלי לשרוף את היחסים.'],img:'l17',q:[]}};
+const GEN=[['בשעה וחצי של הרצאה מרתקת, מצחיקה ומעוררת השראה, זכינו למשובים מעולים. ההצלחה התחילה בשיחת תיאום הציפיות, שבה הבנו מיד מה ההרצאה הנכונה עבורנו.','בינה, Boehringer Ingelheim'],['ההרצאה התאימה לכולם, בין אם הם מתחברים לפסיכולוגיה חיובית ובין אם פחות.','נס בוגנים, Riskified']];
+const WALL=['l6','l31','l10','l21','l26','l12','l0','l30','l17','l32'];
+
 const NEEDS=[
  {id:'change',t:'יש שינוי גדול או אי-ודאות',s:'מבנה חדש, טכנולוגיה, מציאות שזזה'},
  {id:'load',t:'הצוות עמוס ושחוק',s:'הציפיות חזרו, הכוחות עוד לא'},
@@ -492,8 +574,7 @@ function card(x,cls,tag){
   return '<article class="lc '+(cls||'')+'">'+(tag?'<span class="tag">'+tag+'</span>':(x.pop===1?'<span class="tag">★ מהמוזמנות ביותר</span>':''))+
    '<span class="w">'+esc(wn)+(x.workshop?' · סדנה':'')+'</span><h4>'+esc(x.t)+'</h4><p class="s">'+esc(x.s)+'</p><p class="d">'+esc(x.d)+'</p>'+
    (x.when?'<p class="when">'+esc(x.when)+'</p>':'')+
-   '<ul class="what" hidden>'+x.what.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>'+
-   '<div class="row"><button type="button" class="add" data-add="'+x.id+'" aria-pressed="false">להוספה לבקשה</button><button type="button" class="more" aria-expanded="false">מה יקרה בהרצאה?</button></div></article>';
+   '<div class="row"><button type="button" class="add" data-add="'+x.id+'" aria-pressed="false">להוספה לבקשה</button><button type="button" class="more" data-open="'+x.id+'">לקריאה על ההרצאה</button></div></article>';
 }
 
 /* finder */
@@ -513,7 +594,8 @@ document.addEventListener('click',e=>{
   const n=e.target.closest('[data-need]');if(n){F.need=F.need===n.dataset.need?null:n.dataset.need;renderResult();if(F.need)gc('צורך: '+NEEDS.find(x=>x.id===F.need).t);return}
   const o=e.target.closest('[data-occ]');if(o){F.occ=F.occ===o.dataset.occ?null:o.dataset.occ;renderResult();return}
   const a=e.target.closest('[data-add]');if(a){toggle(a.dataset.add);return}
-  const m=e.target.closest('.lc .more');if(m){const ul=m.closest('.lc').querySelector('.what');const open=ul.hidden;ul.hidden=!open;m.setAttribute('aria-expanded',open);m.textContent=open?'פחות':'מה יקרה בהרצאה?';return}
+  const op=e.target.closest('[data-open]');if(op){openL(op.dataset.open);return}
+  if(e.target.closest('[data-dclose]')){closeL();return}
   const rm=e.target.closest('[data-rm]');if(rm){toggle(rm.dataset.rm);return}
   if(e.target.closest('[data-rmbooks]')){S.books=0;sync();return}
   const c=e.target.closest('[data-copy]');if(c){const t=$(c.dataset.copy).textContent;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{c.textContent='הועתק ✓';setTimeout(()=>c.textContent='העתקת הטקסט',1800)});gc('ערכת מדיה: העתקה');return}
@@ -521,7 +603,42 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#vclose')||e.target.id==='vbox'){$('vframe').src='';$('vbox').hidden=true;return}
   if(e.target.closest('#trayGo')){location.hash='request';return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vbox').hidden){$('vframe').src='';$('vbox').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('vbox').hidden){$('vframe').src='';$('vbox').hidden=true}else if(!$('drawer').hidden)closeL()});
+/* lecture page */
+let lastF=null;
+function openL(id,noHash){
+  const x=L.find(l=>l.id===id);if(!x)return;const e=X[id]||{};const w=WORLDS.find(v=>v.id===x.w);
+  lastF=document.activeElement;
+  const qs=(e.q&&e.q.length?e.q:[]).concat(e.q&&e.q.length>1?[]:GEN.slice(0,e.q&&e.q.length?1:2));
+  const media=e.vid?'<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/'+e.vid+'?rel=0" title="סרטון: '+esc(x.t)+'" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>':(e.img?'<div class="media"><img src="media/'+e.img+'.jpg" alt=""></div>':'');
+  $('pane').innerHTML='<div class="hd"><button type="button" class="x" data-dclose="1" aria-label="סגירה">סגירה ✕</button><span class="w">'+esc(w.name)+(x.workshop?' · סדנה':'')+'</span><h2 id="dTitle">'+esc(x.t)+'</h2><p>'+esc(x.s)+'</p></div>'+
+   '<div class="bd">'+media+(e.long||[x.d]).map(t=>'<p style="margin-top:18px">'+esc(t)+'</p>').join('')+
+   (x.when?'<p class="when">'+esc(x.when)+'</p>':'')+
+   '<h3>מה יקרה ב'+(x.workshop?'סדנה':'הרצאה')+'?</h3><ul>'+x.what.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+
+   '<h3>פורמט</h3><p>'+(x.workshop?'סדנה של 3 או 6 שעות, בקבוצה מצומצמת.':'הרצאה פרונטלית עד שעה וחצי, או כשעה בזום. אפשר גם כסדנת עומק של 3 או 6 שעות.')+' בעברית או באנגלית.</p>'+
+   '<h3>מה אמרו</h3>'+qs.map(q=>'<blockquote><p>״'+esc(q[0])+'״</p><cite>'+esc(q[1])+'</cite></blockquote>').join('')+
+   '</div><div class="cta"><button type="button" class="add" data-add="'+x.id+'" aria-pressed="false">להוספה לבקשה</button><a href="https://wa.me/972505260526?text='+encodeURIComponent('היי ניצן, אשמח לשמוע על ההרצאה ״'+x.t+'״ לארגון שלנו')+'" target="_blank" rel="noopener">לשאול את ניצן על ההרצאה בוואטסאפ</a></div>';
+  $('drawer').hidden=false;document.body.style.overflow='hidden';sync();
+  $('pane').scrollTop=0;$('pane').querySelector('.x').focus();
+  if(!noHash)history.replaceState(null,'','#l-'+id);
+  gc('הרצאה נפתחה: '+x.t);
+}
+function closeL(){$('drawer').hidden=true;$('pane').innerHTML='';document.body.style.overflow='';if(location.hash.indexOf('#l-')===0)history.replaceState(null,'',location.pathname);if(lastF)lastF.focus()}
+if(location.hash.indexOf('#l-')===0)setTimeout(()=>openL(location.hash.slice(3),true),50);
+/* wall */
+(function(){const still=matchMedia('(prefers-reduced-motion: reduce)').matches;const h=WALL.map(n=>'<img src="media/'+n+'.jpg" alt="" loading="lazy">').join('');$('wall').innerHTML=still?h:h+h;
+  if(still){const v=$('heroV');if(v){v.removeAttribute('autoplay');v.pause()}}})();
+/* public events */
+fetch('/events.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+  const today=new Date().toISOString().slice(0,10);
+  const ev=(j.events||[]).filter(e=>e.date>=today).sort((a,b)=>a.date<b.date?-1:1);
+  const fmt=d=>{const p=d.split('-');return (+p[2])+'.'+(+p[1])};
+  const li=e=>'<li><a href="'+esc(e.url||j.all)+'" target="_blank" rel="noopener"><span class="d">'+fmt(e.date)+'</span><span><b>'+esc(e.guest?'עם '+e.guest+': '+e.title:e.title)+'</b><span>'+esc(e.place||'')+(e.time?' · '+e.time:'')+'</span></span><i>לכרטיסים</i></a></li>';
+  const lect=ev.filter(e=>!e.series), ser=ev.filter(e=>e.series);
+  $('pubList').innerHTML=lect.length?lect.slice(0,6).map(li).join(''):'<li style="padding:16px 0">כרגע אין הרצאות פתוחות קרובות. <a href="'+esc(j.all)+'">לכל האירועים</a></li>';
+  const s=j.series&&j.series.jerusalem;
+  if(s)$('pubSeries').innerHTML='<h3>'+esc(s.name)+'</h3><p>'+esc(s.place)+' · '+esc(s.when)+'. '+esc(s.note||'')+'</p>'+(ser.length?'<ul>'+ser.slice(0,3).map(li).join('')+'</ul>':'')+'<a class="btn solid" style="margin-top:16px" href="'+esc(s.url)+'" target="_blank" rel="noopener">לכל השיחות בסדרה</a>';
+}).catch(()=>{$('pubList').innerHTML='<li style="padding:16px 0"><a href="https://www.judithkatz.me/events">לכל האירועים הקרובים</a></li>'});
 
 /* catalog tabs */
 $('tabs').innerHTML='<button role="tab" data-tab="all" aria-selected="true">הכול</button>'+WORLDS.map(w=>'<button role="tab" data-tab="'+w.id+'" aria-selected="false">'+esc(w.name)+'</button>').join('');
