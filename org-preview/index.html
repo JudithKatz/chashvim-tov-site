@@ -177,6 +177,29 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .hint{font-weight:400;color:var(--ink2);font-size:13px}
 .seg .sep{width:1px;background:var(--line);margin:0 4px}
 .pane .lead1{font-family:var(--h);font-weight:500;font-size:20px!important;margin-top:20px!important}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.gift{background:var(--paper);border-radius:16px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.gift h3{font-size:22px;font-weight:800}.gift p{color:var(--ink2);flex:1;margin:0}
+@media (max-width:860px){.gifts{grid-template-columns:1fr}}
+#gifts .bookcalc{margin-top:34px}
+.reels{display:flex;width:100%;max-width:100%;min-width:0;contain:inline-size;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 8px;margin-top:8px;scrollbar-width:thin}
+.reel{flex:0 0 clamp(200px,22vw,250px);scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;cursor:pointer;border:0;padding:0;color:#fff;text-align:right}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .cap{position:absolute;inset:auto 0 0 0;padding:40px 14px 14px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);font-family:var(--h);font-weight:700;font-size:15px;line-height:1.3}
+.reel .cap small{display:block;font-weight:500;font-size:13px;opacity:.8}
+.reel .pl{position:absolute;top:12px;inset-inline-start:12px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--aub);display:grid;place-items:center;font-size:16px}
+.reel.on .pl{opacity:0}
+.morev{margin-top:46px;font-size:22px;color:#fff}
+.newsw{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:860px){.newsw{grid-template-columns:1fr}}
+.ntabs{display:grid;gap:10px;margin-top:22px}
+.ntabs button{all:unset;cursor:pointer;display:block;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+.ntabs button[aria-selected=true]{background:var(--aub);color:#fff;border-color:var(--aub)}
+.ntabs b{display:block;font-family:var(--h);font-size:19px}.ntabs span{font-size:15px;opacity:.85}
+.ntabs button:focus-visible{outline:3px solid var(--peach)}
+.nbox form{display:grid;grid-template-columns:1fr;gap:12px;max-width:440px}.nbox form button{justify-self:start}.nbox label{display:grid;gap:6px;font-family:var(--h);font-weight:700;font-size:14px}
+.nbox input{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+#nPub iframe{width:100%;height:420px;border:0;border-radius:14px;background:#fff}
 /* logos */
 .logos{background:var(--paper);padding:44px 0 40px;border-bottom:1px solid var(--line)}
 .logos p{font-family:var(--h);font-weight:700;font-size:15px;color:var(--ink2);text-align:center;margin:0 0 22px}
@@ -451,8 +474,21 @@ footer a{color:var(--onDark2)}
       <li><b>סדרה או חבילה שנתית</b><span>כמה מפגשים סביב אתגר אחד</span></li>
       <li><b>פודקאסט לייב</b><span>שיחה מול קהל עם אורח</span></li>
       <li><b>ליווי מנהלים</b><span>אישי או קבוצתי</span></li>
+      <li><b>הרצאה מוקלטת</b><span>צפייה לכל העובדים, עם גישה לחודש</span></li>
     </ul>
-    <div class="bookcalc">
+  </div>
+</section>
+
+<section class="sec" id="gifts" style="background:var(--cream)">
+  <div class="wrap">
+    <h2>מתנה לעובדים</h2>
+    <p class="lede">לחג, ליום הולדת, ללידה או לסיום פרויקט. מתנה שממשיכה לעבוד גם אחרי שפותחים אותה.</p>
+    <div class="gifts">
+      <div class="gift"><h3>הספר ״חושבים טוב״</h3><p>רב-המכר, לכל עובד או לצוות שלם. 45 ₪ + מע״מ לעותק, ובהזמנות גדולות המחיר יורד.</p><a class="btn ink" href="#bookcalc">כמה עותקים?</a></div>
+      <div class="gift"><h3>כרטיסים להרצאה פתוחה</h3><p>לפנק את הצוות בערב הרצאה של יהודית, באחת ההרצאות הפתוחות הקרובות.</p><button class="btn ink" type="button" data-gift="כרטיסים להרצאה פתוחה כמתנה לעובדים">לבקשת הצעה</button></div>
+      <div class="gift"><h3>הרצאה מוקלטת</h3><p>גישה לצפייה בהרצאה מלאה של יהודית, לכל העובדים, למשך חודש. מתאים גם לצוותים מפוזרים.</p><button class="btn ink" type="button" data-gift="הרצאה מוקלטת לעובדים">לבקשת הצעה</button></div>
+    </div>
+    <div class="bookcalc" id="bookcalc">
       <img src="https://static.wixstatic.com/media/102468_732bd56a00eb486e94da2631adee551a~mv2.jpg/v1/fill/w_300,h_450,al_c,q_85/book.jpg" alt="כריכת הספר חושבים טוב" loading="lazy">
       <div>
         <h3>ספר לכל משתתף</h3>
@@ -469,7 +505,9 @@ footer a{color:var(--onDark2)}
 <section class="sec dark" aria-label="סרטונים">
   <div class="wrap">
     <h2>רוצים להתרשם לפני?</h2>
-    <p class="lede">הרצאות TEDx, קטעים מטלוויזיה ומהרצאות. לחיצה פותחת את הסרטון כאן.</p>
+    <p class="lede">חצי דקה מהבמה, מהטלוויזיה ומהכלים. לחיצה מפעילה עם סאונד.</p>
+    <div class="reels" id="reels"></div>
+    <h3 class="morev">הרצאות מלאות וקטעים ארוכים</h3>
     <div class="vids" id="vids"></div>
   </div>
 </section>
@@ -514,7 +552,7 @@ footer a{color:var(--onDark2)}
         <label data-p="me">איש קשר במתנ״ס או בספרייה<input name="contact"></label>
         <label data-p="org public small agency">תאריך משוער<input name="date" type="date"></label>
         <label data-p="org public small agency">כמה משתתפים?<select name="size"><option value="">בחירה</option><option>עד 30</option><option>30–50</option><option>50–250</option><option>יותר מ-250</option></select></label>
-        <div class="full" data-p="org small agency"><label style="margin-bottom:6px">מה מעניין אתכם? <span class="hint">אפשר לסמן כמה, או לא לסמן בכלל</span></label><div class="seg"><label><input type="checkbox" name="fmt" value="הרצאה"> הרצאה</label><label><input type="checkbox" name="fmt" value="סדנה"> סדנה</label><span class="sep"></span><label><input type="checkbox" name="mode" value="פרונטלי"> פרונטלי</label><label><input type="checkbox" name="mode" value="אונליין"> אונליין</label><span class="sep"></span><label><input type="checkbox" name="lang" value="עברית"> עברית</label><label><input type="checkbox" name="lang" value="אנגלית"> אנגלית</label></div></div>
+        <div class="full" data-p="org small agency"><label style="margin-bottom:6px">מה מעניין אתכם? <span class="hint">אפשר לסמן כמה, או לא לסמן בכלל</span></label><div class="seg"><label><input type="checkbox" name="fmt" value="הרצאה"> הרצאה</label><label><input type="checkbox" name="fmt" value="סדנה"> סדנה</label><label><input type="checkbox" name="fmt" value="הרצאה מוקלטת"> מוקלטת</label><span class="sep"></span><label><input type="checkbox" name="mode" value="פרונטלי"> פרונטלי</label><label><input type="checkbox" name="mode" value="אונליין"> אונליין</label><span class="sep"></span><label><input type="checkbox" name="lang" value="עברית"> עברית</label><label><input type="checkbox" name="lang" value="אנגלית"> אנגלית</label></div></div>
         <label data-p="org public small agency">עיר / מקום<input name="place"></label>
         <label data-p="org public small agency">מה האירוע או המטרה?<input name="goal"></label>
         <label data-p="org public small">תקציב משוער<input name="budget"></label>
@@ -522,7 +560,7 @@ footer a{color:var(--onDark2)}
         <div class="send">
           <button class="btn ink" type="submit" data-via="send">שליחת הפנייה</button>
           <button class="btn" type="submit" data-via="wa" style="color:var(--aub)">או בוואטסאפ לניצן</button>
-          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0">
         </div>
         <p class="note" id="formNote"></p>
       </form>
@@ -542,6 +580,23 @@ footer a{color:var(--onDark2)}
       <details><summary>הצוות עמוס, יש לנו רק שעה. זה שווה את זה?</summary><p>ההרצאות בנויות בדיוק בשביל זה: מחקר אחד ברור, סיפור שזוכרים, וכלי אחד או שניים שאפשר להפעיל כבר למחרת. ״100% ציפיות, 40% סוללה״ ו״איך להספיק פחות ולחיות יותר״ נכתבו במיוחד לצוותים בעומס.</p></details>
       <details><summary>מגיעים לכל הארץ?</summary><p>כן, מקריית שמונה ועד אילת, וגם לחו״ל. לאזורים מרוחקים מתווספת עלות נסיעה, וניצן תפרט אותה בהצעה.</p></details>
       <details><summary>מה צריך להכין מבחינה טכנית?</summary><p>מסך או מקרן, מיקרופון, ובחלק מההרצאות דף ועט לכל משתתף לתרגולים. רשימה מלאה מחכה בערכה למארגנים, כאן למטה.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="news" style="background:var(--cream2)">
+  <div class="wrap newsw">
+    <div>
+      <h2>להישאר בקשר</h2>
+      <p class="lede">שני ניוזלטרים, תבחרו מה מתאים לכם.</p>
+      <div class="ntabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-n="org"><b>לארגונים</b><span>הרצאות חדשות, תאריכים פנויים ורעיונות לאירועים. כמה פעמים בשנה.</span></button>
+        <button type="button" role="tab" aria-selected="false" data-n="pub"><b>לקהל הרחב</b><span>כלים מהפודקאסט ומהמחקר, ישר למייל. 19,000 מנויים.</span></button>
+      </div>
+    </div>
+    <div class="nbox">
+      <form id="nOrg"><label>שם<input name="name" required autocomplete="name"></label><label>מייל<input name="email" type="email" required autocomplete="email"></label><label>ארגון ותפקיד<input name="org"></label><button class="btn ink" type="submit">להצטרפות</button><p class="note" id="nNote"></p></form>
+      <div id="nPub" hidden></div>
     </div>
   </div>
 </section>
@@ -757,6 +812,18 @@ $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספ�
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){run(en.target);io.unobserve(en.target)}}),{threshold:.4});els.forEach(e=>{e.textContent='0';io.observe(e)})}else els.forEach(run);
  $('shots').innerHTML=SHOTS.map(([f,c])=>'<a href="media/'+f+'.jpg" download><img src="media/'+f+(f.startsWith('kit/')?'_t':'')+'.jpg" alt="'+esc(c)+'" loading="lazy"><span>'+esc(c)+'</span></a>').join('');
 })();
+/* gifts, reels, newsletter */
+document.querySelectorAll('[data-gift]').forEach(b=>b.addEventListener('click',()=>{setPath('org');const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes(b.dataset.gift))m.value=(m.value?m.value+'\n':'')+'מתנה לעובדים: '+b.dataset.gift+'. כמות משוערת: ';gc('מתנה: '+b.dataset.gift);$('request').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.querySelector('#form [name=name]').focus({preventScroll:true}),600)}));
+const REELS=[['stage1','האומץ להתגמש','על הבמה, כנס UXI'],['tv','מה זה בכלל אומץ?','שיעור פרטי, חדשות 12'],['orgs','הזמנה אישית','מיהודית לארגונים'],['stage2','צעד קטן בתוך מעגל ההשפעה','על הבמה, כנס UXI'],['odds','מה הסיכוי שאתם קיימים?','מתוך הרילז']];
+$('reels').innerHTML=REELS.map(([f,t,s])=>'<button type="button" class="reel" data-reel="'+f+'" aria-label="הפעלה: '+esc(t)+'"><video src="media/reels/'+f+'.mp4" poster="media/reels/'+f+'.jpg" playsinline preload="none"></video><span class="pl" aria-hidden="true">▶</span><span class="cap">'+esc(t)+'<small>'+esc(s)+'</small></span></button>').join('');
+$('reels').addEventListener('click',e=>{const r=e.target.closest('.reel');if(!r)return;const v=r.querySelector('video');
+ document.querySelectorAll('.reel').forEach(o=>{if(o!==r){o.querySelector('video').pause();o.classList.remove('on')}});
+ if(v.paused){v.muted=false;v.play();r.classList.add('on');gc('ריל: '+r.dataset.reel)}else{v.pause();r.classList.remove('on')}});
+document.querySelectorAll('.ntabs [data-n]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ntabs [data-n]').forEach(o=>o.setAttribute('aria-selected',o===b));const pub=b.dataset.n==='pub';$('nOrg').hidden=pub;$('nPub').hidden=!pub;
+ if(pub&&!$('nPub').innerHTML)$('nPub').innerHTML='<iframe src="https://embed.vp4.me/LandingPage,5dd94ef9-7756-4e2d-85b4-e893b5278e92,595400.aspx" title="הרשמה לניוזלטר" loading="lazy" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation-by-user-activation"></iframe>'}));
+$('nOrg').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+ fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({path:'news',name:f.get('name'),email:f.get('email'),org:f.get('org')||''})}).catch(()=>{});
+ $('nNote').textContent='נרשמתם. נתראה במייל.';e.target.querySelector('button').disabled=true;gc('ניוזלטר ארגונים');try{window.jkTrack&&jkTrack('CompleteRegistration',{content_name:'news-org'})}catch(_){}});
 /* paths */
 const PATHS={
  org:{lead:'פנייה להרצאה לארגון',note:''},
