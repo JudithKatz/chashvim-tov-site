@@ -634,6 +634,7 @@ const LOGOS_LOCAL=['google','intel','meta','samsung','pfizer','wix','siemens','p
 const LOGOS_WM=[['Microsoft logo (2012).svg','Microsoft'],['Apple logo black.svg','Apple'],['Logo playtika.png','Playtika'],['Elbit Systems logo.svg','אלביט'],['Logo Novo Norkisk.png','Novo Nordisk'],['Cellcom logo English 2022.png','סלקום'],['Amdocs logo.svg','Amdocs'],['Teva logo.svg','Teva'],['Rafael Advanced Defense Systems Logo.svg','רפאל'],['Bank Hapoalim logo.svg','בנק הפועלים'],['Tnuva.svg','תנובה'],['Salesforce.com logo.svg','Salesforce'],['Oracle logo.svg','Oracle'],['Cyberark-logo-dark.svg','CyberArk'],['Ernst & Young logo (2019).svg','EY'],['Merck Sharp & Dohme (MSD).svg','MSD'],['Applied Materials Logo.svg','Applied Materials'],['Intuit logo 2022.svg','Intuit'],['ServiceNow logo.svg','ServiceNow'],['Etoro logo.svg','eToro'],['Technion logo.svg','הטכניון'],['Discount Bank, Ltd logo.svg','בנק דיסקונט'],['Boehringer Ingelheim Logo RGB Dark Green.svg','Boehringer Ingelheim'],['Dropbox logo 2017.svg','Dropbox'],['Takeda Pharmaceutical Company logo.svg','Takeda']];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.jkTrack)jkTrack('Contact',{content_name:'whatsapp'})});
 function gc(n){try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:('ארגונים: '+n).slice(0,200),title:n,event:true})}catch(e){}}
 
 /* logos */
@@ -792,6 +793,7 @@ $('form').addEventListener('submit',e=>{
    S.books?'ספרים: '+S.books+' עותקים':'',
    f.get('msg')?'\nעוד: '+f.get('msg'):''].filter(Boolean).join('\n');
   gc('שליחת בקשה: '+via);
+  try{window.jkTrack&&jkTrack(PATH==='me'?'Contact':'Lead',{content_name:PATH})}catch(_){}
   if(via==='wa')window.open('https://wa.me/972505260526?text='+encodeURIComponent(lines),'_blank','noopener');
   else location.href='mailto:office@judithkatz.me?subject='+encodeURIComponent(PATHS[PATH].lead+(g('org')?' · '+g('org'):''))+'&body='+encodeURIComponent(lines);
   $('formNote').textContent='נפתחה הודעה מוכנה. רק ללחוץ שליחה, וניצן תחזור אליכם.';
@@ -800,5 +802,6 @@ sync();
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}};</script>
 <script data-goatcounter="https://chashvimtov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/px.js" defer></script>
 </body>
 </html>
