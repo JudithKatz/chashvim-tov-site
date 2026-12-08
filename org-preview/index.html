@@ -169,11 +169,11 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .acc details>div{padding:0 0 24px;color:var(--onDark2);font-size:17px}
 .acc details>div p{margin:0 0 12px;max-width:75ch}
 .acc ul{margin:0;padding-inline-start:20px}
-.shots{grid-template-columns:repeat(4,1fr)!important;gap:10px}
-.shots a{aspect-ratio:auto!important;position:relative}
-.shots img{height:180px!important}
-.shots span{display:block;font-size:13px;color:var(--onDark2);margin-top:6px;font-family:var(--h)}
-@media (max-width:760px){.shots{grid-template-columns:1fr 1fr!important}}
+#kit .shots{display:block;columns:4 220px;column-gap:14px}
+#kit .shots a{display:block;break-inside:avoid;margin:0 0 18px;aspect-ratio:auto;border-radius:10px;overflow:visible;text-decoration:none}
+#kit .shots img{display:block;width:100%;height:auto;border-radius:10px;object-fit:initial}
+#kit .shots span{display:block;font-size:14px;color:var(--onDark2);margin-top:8px;font-family:var(--h)}
+#kit .shots a:hover span{color:#fff}
 .hint{font-weight:400;color:var(--ink2);font-size:13px}
 .seg .sep{width:1px;background:var(--line);margin:0 4px}
 .pane .lead1{font-family:var(--h);font-weight:500;font-size:20px!important;margin-top:20px!important}
@@ -520,8 +520,9 @@ footer a{color:var(--onDark2)}
         <label data-p="org public small">תקציב משוער<input name="budget"></label>
         <label class="full">משהו נוסף שחשוב שנדע?<textarea name="msg" rows="3"></textarea></label>
         <div class="send">
-          <button class="btn ink" type="submit" data-via="wa">שליחה בוואטסאפ</button>
-          <button class="btn" type="submit" data-via="mail" style="color:var(--aub)">שליחה במייל</button>
+          <button class="btn ink" type="submit" data-via="send">שליחת הפנייה</button>
+          <button class="btn" type="submit" data-via="wa" style="color:var(--aub)">או בוואטסאפ לניצן</button>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         </div>
         <p class="note" id="formNote"></p>
       </form>
@@ -770,7 +771,7 @@ function setPath(k){PATH=k;document.querySelectorAll('[data-path]').forEach(b=>b
 $('paths').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)setPath(b.dataset.path)});
 setPath('org');
 /* form */
-let via='wa';
+let via='send';const HOOK='https://script.google.com/macros/s/AKfycbykTPR9a3XHrSQWwj82tjTzyFEMlGrliT3ZWhAT87goFZZe5KtwOyyhvUuAvPztYmCN/exec';
 document.querySelectorAll('#form [data-via]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
 $('form').addEventListener('submit',e=>{
   e.preventDefault();const f=new FormData(e.target);
@@ -794,9 +795,14 @@ $('form').addEventListener('submit',e=>{
    f.get('msg')?'\nעוד: '+f.get('msg'):''].filter(Boolean).join('\n');
   gc('שליחת בקשה: '+via);
   try{window.jkTrack&&jkTrack(PATH==='me'?'Contact':'Lead',{content_name:PATH})}catch(_){}
-  if(via==='wa')window.open('https://wa.me/972505260526?text='+encodeURIComponent(lines),'_blank','noopener');
-  else location.href='mailto:office@judithkatz.me?subject='+encodeURIComponent(PATHS[PATH].lead+(g('org')?' · '+g('org'):''))+'&body='+encodeURIComponent(lines);
-  $('formNote').textContent='נפתחה הודעה מוכנה. רק ללחוץ שליחה, וניצן תחזור אליכם.';
+  const d={path:PATH,name:f.get('name'),phone:f.get('phone'),email:em,org:g('org'),role:g('role'),otype:g('otype'),city:g('city')||g('contact'),
+   date:g('date')?g('date').split('-').reverse().join('.'):'',size:g('size'),
+   fmt:on('fmt')?f.getAll('fmt').concat(f.getAll('mode')).join(', '):'',lang:on('fmt')?f.getAll('lang').join(', '):'',place:g('place'),
+   goal:[g('goal'),F.need&&PATH!=='me'?'אתגר: '+NEEDS.find(x=>x.id===F.need).t:'',F.occ&&PATH!=='me'?'אירוע: '+OCC.find(x=>x.id===F.occ).t:''].filter(Boolean).join(' · '),
+   budget:g('budget'),lectures:PATH==='me'?'':lect.join(', '),books:S.books?String(S.books):'',msg:f.get('msg')||'',website:f.get('website')||''};
+  fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).catch(()=>{});
+  if(via==='wa'){window.open('https://wa.me/972505260526?text='+encodeURIComponent(lines),'_blank','noopener');$('formNote').textContent='נפתחה הודעה מוכנה בוואטסאפ. רק ללחוץ שליחה.';}
+  else{$('formNote').textContent='הפנייה נשלחה. ניצן תחזור אליכם תוך יום עבודה'+(em?', ובינתיים שלחנו לכם אישור למייל.':'.');e.target.querySelector('[data-via=send]').disabled=true;}
 });
 sync();
 </script>
