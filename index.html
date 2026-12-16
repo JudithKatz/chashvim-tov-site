@@ -409,6 +409,7 @@ html.embed #cmMore{display:none}
 .ep-sub button[aria-pressed="true"]{color:var(--done)}
 .ep-sub svg{width:14px;height:14px}
 .tools .copyt{margin-top:10px;border:0;background:none;padding:0;color:var(--head);font-family:var(--font-display);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline}
+.spon{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:rgba(232,176,120,.14);font-size:15px;line-height:1.65}.spon p{margin:0 0 6px}.spon .sl{display:block;margin-top:4px}.spon p:last-child{margin:0}.spon a{color:var(--head);font-weight:700;text-decoration:underline}html.dark .spon a{color:var(--peach)}
 .desc p{margin:0;white-space:pre-line}
 .desc[data-clamp] p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .desc .more-t{margin-top:6px;border:0;background:none;padding:0;color:var(--head);font-family:var(--font-display);font-weight:700;font-size:15px;cursor:pointer;text-decoration:underline}
@@ -1104,6 +1105,18 @@ window.__LOGO=document.querySelector('.brand img').getAttribute('src');
 function fromSnapshot(){return SNAPSHOT.map(function(r){return parse(r[1],r[2],r[3],r[4],r[5],'','')})}
 function durMin(d){if(!d)return 0;var p=d.split(':').map(Number);if(p.length===3)return Math.round(p[0]*60+p[1]+p[2]/60);if(p.length===2)return Math.round(p[0]+p[1]/60);return Math.round(p[0]/60)}
 function summaryOf(t){var L=(t||'').split('\n'),out=[];for(var i=0;i<L.length;i++){var x=L[i].trim();if(/^[*_=\-–—~•·.]{3,}/.test(x)||/^(עריכה|עורך|עורכת|צילום|הפקה|הפיק|מפיק|מוזיקה|לינקים|קישורים|הפרק בשיתוף|בשיתוף|בחסות|תודה ל|להצטרפות|הצטרפו|רוצים לתת חסות|לחסויות|אירועים|הרצאות|להזמנת|לפרטים|מוזמנים|האזינו|עקבו|אתר הבית|לאתר|לרכישת|להרצאת|לינק|לספר של|לעמוד)/.test(x)||/https?:|www\.|bit\.ly|goo\.gl|youtu\.be/.test(x))break;out.push(L[i])}return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()||t}
+function sponsorOf(h){try{if(!/הפרק בשיתוף|בחסות/.test(h||''))return '';
+ var d=document.createElement('div');d.innerHTML=h;var kids=[].slice.call(d.children),out=[],on=false;
+ for(var i=0;i<kids.length;i++){var k=kids[i],tx=(k.textContent||'').replace(/\s+/g,' ').trim();
+  if(!on){if(/^(הפרק בשיתוף|הפרק בחסות|בחסות)/.test(tx))on=true;else continue}
+  else if(!tx||/^[*_\-–—~]{3,}/.test(tx)||k.querySelector('strong')||!k.querySelector('a'))break;
+  out.push(k);if(out.length>=3)break}
+ function san(n){if(n.nodeType===3)return esc(n.textContent);if(n.nodeName==='BR')return '<br>';
+  var inner=[].map.call(n.childNodes,san).join('');
+  if(n.nodeName==='A'){var u=n.getAttribute('href')||'';return /^https:\/\//.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener sponsored">'+inner+'</a>':inner}
+  if(n.nodeName==='LI')return '<span class="sl">'+inner.replace(/(<br>)+$/,'')+'</span>';
+  return inner}
+ return out.map(function(k){return '<p>'+san(k).replace(/(&nbsp;|\u00a0|\s)+$/,'')+'</p>'}).join('')}catch(x){return ''}}
 function clean(h){var d=document.createElement('div');d.innerHTML=h.replace(/<\/(p|div|li)>/gi,'\n').replace(/<br\s*\/?>/gi,'\n');return (d.textContent||'').replace(/[ \t ]+/g,' ').replace(/\n\s*\n+/g,'\n\n').trim()}
 function fromFeed(xml){
   var doc=new DOMParser().parseFromString(xml,'application/xml');
@@ -1115,7 +1128,7 @@ function fromFeed(xml){
     if(full.length>6000)full=full.slice(0,6000).replace(/\s\S*$/,'')+'…';
     var s=full.replace(/\s+/g,' ');if(s.length>170)s=s.slice(0,170).replace(/\s\S*$/,'')+'…';
     var d=new Date(g(it,'pubDate'));
-    return parse(g(it,'title'),isNaN(d)?'':d.toISOString().slice(0,10),durMin(g(it,'itunes:duration')),s,g(it,'itunes:episodeType'),enc?enc.getAttribute('url'):'',full);
+    var _e=parse(g(it,'title'),isNaN(d)?'':d.toISOString().slice(0,10),durMin(g(it,'itunes:duration')),s,g(it,'itunes:episodeType'),enc?enc.getAttribute('url'):'',full);_e.sponsor=sponsorOf(g(it,'description'));return _e;
   }).filter(function(e){return e.date});
 }
 function loadFeed(){
@@ -1321,7 +1334,7 @@ function openPage(k,quiet){
     '<div class="info"><p class="eyebrow">'+esc(numLabel(e))+' · '+fmtDate(e.date)+' · '+e.mins+' דק׳</p><h1 id="epTitle">'+esc(e.title)+'</h1>'+
       (e.guest?'<p class="gst">עם '+esc(e.guest)+'</p>':'')+
       (e.num&&TOOLS[e.num]?'<div class="tools"><h3>מה לוקחים מהפרק</h3><ul>'+TOOLS[e.num].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><button class="copyt" data-copytools="'+esc(e.key)+'">שמירת הכלים</button></div>':'')+
-      '<div class="desc"><p>'+esc(summaryOf(e.full||e.sum))+'</p></div>'+
+      '<div class="desc"><p>'+esc(summaryOf(e.full||e.sum))+'</p></div>'+(e.sponsor?'<div class="spon">'+e.sponsor+'</div>':'')+
       '<div class="toolmail"><p>רוצים כלים פרקטיים מהפודקאסט ועדכון על כל פרק חדש, ישר למייל? יותר מ־19,000 איש כבר שם.</p><button class="btn solid" data-news="1">להצטרפות לניוזלטר</button></div>'+
       
       (rel.length?'<div class="more"><h3>עוד בנושא</h3><ul>'+rel.map(function(x){return '<li><button class="open" data-open="'+esc(x.key)+'">'+ph(x,x.guest||numLabel(x),'',1)+'<b>'+esc(x.title)+'</b></button></li>'}).join('')+'</ul></div>':'')+
