@@ -14,8 +14,12 @@ jobs:
         run: |
           curl -fsSL --retry 3 https://feeds.simplecast.com/w2pVTj5d -o feed.new
           [ "$(grep -c '<item>' feed.new)" -gt 50 ] && mv feed.new feed.xml
+      - name: Fetch YouTube channel feed
+        run: |
+          curl -fsSL --retry 3 'https://www.youtube.com/feeds/videos.xml?channel_id=UCxqPAF-cgfUZl2K6JW59nfA' -o yt.new || true
+          [ -s yt.new ] && grep -q '<entry>' yt.new && mv yt.new yt.xml || rm -f yt.new
       - name: Commit if changed
         run: |
           git config user.name "feed-bot"; git config user.email "feed-bot@users.noreply.github.com"
-          git add feed.xml
+          git add feed.xml yt.xml 2>/dev/null || git add feed.xml
           git diff --cached --quiet || (git commit -m "Update feed mirror" && git push)
