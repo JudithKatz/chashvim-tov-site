@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-20",
  "source": "judithkatz.me (עמוד הבית + /events) + סדרת בית העם TALK בירושלים",
  "all": "https://www.judithkatz.me/events",
  "series": {
@@ -13,20 +13,13 @@
  },
  "events": [
   {
-   "date": "2026-12-15",
-   "kind": "lecture",
-   "title": "האומץ להתגמש",
-   "sub": "לחיות טוב כשהחיים משנים תוכניות כל רגע",
-   "place": "היכל בעיר, הרצליה",
-   "url": "https://katzr.net/3ce4f9"
-  },
-  {
    "date": "2026-12-22",
    "time": "20:30",
    "kind": "conversation",
    "series": "jerusalem",
    "title": "אמנות הזוגיות",
    "guest": "נטאלי בן דוד",
+   "sub": "איך מפסיקים לריב על אותם הדברים ומרגישים שוב קרובים",
    "place": "בית העם, ירושלים",
    "url": "https://htbeithaam.smarticket.co.il/event/792"
   },
@@ -34,6 +27,7 @@
    "date": "2026-12-29",
    "kind": "lecture",
    "title": "איך להספיק פחות, ולחיות יותר",
+   "sub": "הרצאה על זמן לאנשים שמרגישים שהחיים הפכו למרדף",
    "place": "ספריית נתניה",
    "url": "https://www.sifrianet.org.il/html5/EventProLookup.taf?_id=46589&did=1124&G="
   },
@@ -41,8 +35,17 @@
    "date": "2026-12-30",
    "kind": "lecture",
    "title": "איך להספיק פחות, ולחיות יותר",
-   "place": "קריית אונו",
+   "sub": "הרצאה על זמן לאנשים שמרגישים שהחיים הפכו למרדף",
+   "place": "מתנ״ס קריית אונו",
    "url": "https://tinyurl.com/ye284y8u"
+  },
+  {
+   "date": "2027-01-09",
+   "kind": "lecture",
+   "title": "האומץ להתגמש",
+   "sub": "כלים לשינוי בעולם עבודה שזז מהר",
+   "place": "אונליין",
+   "url": "https://lp.vp4.me/1981"
   },
   {
    "date": "2027-01-12",
@@ -51,8 +54,25 @@
    "series": "jerusalem",
    "title": "החלטה מול פחד",
    "guest": "איתי אנגל",
+   "sub": "על אומץ, אינטואיציה והבחירה לצאת לדרך",
    "place": "בית העם, ירושלים",
    "url": "https://htbeithaam.smarticket.co.il/event/793"
+  },
+  {
+   "date": "2027-01-29",
+   "kind": "lecture",
+   "title": "איך נחליט?",
+   "sub": "איך תקבלו החלטות הגיוניות, מהירות ומאושרות יותר?",
+   "place": "בית ציוני אמריקה, ת״א",
+   "url": "https://tarbuta.com/product/decisions/"
+  },
+  {
+   "date": "2027-02-02",
+   "kind": "lecture",
+   "title": "למה לא עכשיו?",
+   "sub": "איך לנצח את הדחיינות שכולנו מתמודדים איתה?",
+   "place": "ספריית נתניה",
+   "url": "https://tinyurl.com/3bda4su6"
   },
   {
    "date": "2027-02-16",
@@ -61,8 +81,17 @@
    "series": "jerusalem",
    "title": "בחזרה לילדות",
    "guest": "נעם חורב",
+   "sub": "על הילדים שהיינו והילדים שבנו",
    "place": "בית העם, ירושלים",
    "url": "https://htbeithaam.smarticket.co.il/event/794"
+  },
+  {
+   "date": "2027-02-23",
+   "kind": "lecture",
+   "title": "סדנת כתיבה ככלי פסיכולוגי מרפא",
+   "sub": "לכתוב את עצמנו ולמצוא משמעות, שחרור וחיבור לטוב",
+   "place": "מרכז נגה, הרצליה",
+   "url": "https://cx2tzlb.s.gy/ahBLZI"
   }
  ]
 }
