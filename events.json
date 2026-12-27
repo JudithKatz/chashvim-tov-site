@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-27",
  "source": "judithkatz.me (עמוד הבית + /events) + סדרת בית העם TALK בירושלים",
  "all": "https://www.judithkatz.me/events",
  "series": {
@@ -12,17 +12,6 @@
   }
  },
  "events": [
-  {
-   "date": "2026-12-22",
-   "time": "20:30",
-   "kind": "conversation",
-   "series": "jerusalem",
-   "title": "אמנות הזוגיות",
-   "guest": "נטאלי בן דוד",
-   "sub": "איך מפסיקים לריב על אותם הדברים ומרגישים שוב קרובים",
-   "place": "בית העם, ירושלים",
-   "url": "https://htbeithaam.smarticket.co.il/event/792"
-  },
   {
    "date": "2026-12-29",
    "kind": "lecture",
